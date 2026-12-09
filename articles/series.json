@@ -291,6 +291,50 @@
           "tag": "Money Trap"
         }
       ]
+    },
+    "when-competition-shows-up": {
+      "title": "When Competition Shows Up",
+      "dek": "Short pages on what happened to a household bill when a second seller arrived: what the change fixed, what it didn't, and the markets where a second seller can't arrive at all.",
+      "landing": "when-competition-shows-up",
+      "teaser": "what happens to a bill when a second seller arrives",
+      "featured": "2026-12-31",
+      "parts": [
+        {
+          "slug": "the-eyeglass-rule",
+          "label": "Eyeglasses"
+        },
+        {
+          "slug": "hearing-aids-otc",
+          "label": "Hearing aids"
+        },
+        {
+          "slug": "nine-of-ten-prescriptions",
+          "label": "Generic drugs"
+        },
+        {
+          "slug": "the-ten-cent-minute",
+          "label": "Long-distance calls"
+        },
+        {
+          "slug": "flying-got-cheap",
+          "label": "Airlines"
+        },
+        {
+          "slug": "when-the-bundle-broke",
+          "label": "Streaming"
+        },
+        {
+          "slug": "the-pipe-with-no-substitute",
+          "label": "Water and other pipes"
+        }
+      ],
+      "related": [
+        {
+          "slug": "when-the-cable-guy-got-nice",
+          "label": "Cable: when the cable guy got nice",
+          "tag": "Who Owns the Wires"
+        }
+      ]
     }
   }
 }
