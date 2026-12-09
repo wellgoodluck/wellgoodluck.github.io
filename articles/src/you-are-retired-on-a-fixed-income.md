@@ -2,7 +2,7 @@
 title: You're Retired on a Fixed Income
 dek: Inflation is the number that reaches you first and hardest, and the raise that answers it arrives a year late. The Fed reaches your savings in days.
 date: 2026-10-28
-updated: 2026-11-23
+updated: 2026-12-07
 kind: path
 order: 3
 also: Social Security, seniors
@@ -36,7 +36,7 @@ Savings accounts, money market funds and short-term Treasury bills follow the Fe
 
 ## The 10-year, through bonds
 
-CDs, bond funds and annuity payouts are priced off Treasury yields of matching length, and a bond's price moves opposite to its yield. In 2022 the 10-year yield went from 1.5% to 4% and a typical intermediate bond fund lost about 13%, the worst year on record for an asset class sold as the safe part of a portfolio. The same mechanism works in reverse: at 5% the 10-year now pays more than at any time since 2007, which is why annuity quotes and CD rates are the highest many retirees have seen since they started saving. [The 10-year yield](what-is-the-10-year-yield.html) explains what sets it; it is not the Fed, and it rose through the Fed's 2024 cuts. {{check ten_year.value >= 4.75 "the 10-year at about 5%"}} {{check ten_year.highest_since <= 2008-12-31 "the 10-year still the highest since 2007"}}
+CDs, bond funds and annuity payouts are priced off Treasury yields of matching length, and a bond's price moves opposite to its yield. In 2022 the 10-year yield went from 1.5% to 4% and a typical intermediate bond fund lost about 13%, the worst year on record for an asset class sold as the safe part of a portfolio. The same mechanism works in reverse: at about 5% the 10-year pays about as much as at any time since 2007, which is why annuity quotes and CD rates are the highest many retirees have seen since they started saving. [The 10-year yield](what-is-the-10-year-yield.html) explains what sets it; it is not the Fed, and it rose through the Fed's 2024 cuts. {{check ten_year.value >= 4.75 "the 10-year at about 5%"}} 
 
 {{chart id=fed_funds range=10y ov=real_fed_funds caption="The Fed funds rate and the same rate after inflation. Below zero, cash lost ground to prices; that was most of 2009–2015 and 2020–2022."}}
 

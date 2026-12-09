@@ -2,6 +2,7 @@
 title: How a True Number Can Mislead, and the Questions That Catch It
 dek: Most numbers quoted in an argument about the economy are accurate. What misleads is the frame around them: where the clock starts, which dollars, which measure, what pace. Seven questions catch most of it, and the almanac's own data shows each one cutting both ways.
 date: 2026-10-30
+updated: 2026-12-07
 kind: concept
 label: True numbers that mislead
 hook: the questions to ask of any number in an argument
@@ -59,7 +60,7 @@ Most things have more than one official measure, often from the same agency and 
 
 ## At what pace?
 
-The U.S. reports quarterly growth as if the quarter's pace kept up for a year. The third quarter's 3.4% means the economy grew 0.84% in those three months. Europe reports the quarter itself. For the second quarter of 2026, the first U.S. estimate was 1.5% and Eurostat's first estimate for the euro area was 0.4%. The U.S. looked nearly four times as fast. In like terms it grew 0.37% to the euro area's 0.4%. (The U.S. figure has since been revised to 2.2%.)
+The U.S. reports quarterly growth as if the quarter's pace kept up for a year. The first estimate of the third quarter, 3.4%, meant the economy grew 0.84% in those three months (the second estimate, [4.3%](https://www.bea.gov/data/gdp/gross-domestic-product), means 1.06%). Europe reports the quarter itself. For the second quarter of 2026, the first U.S. estimate was 1.5% and Eurostat's first estimate for the euro area was 0.4%. The U.S. looked nearly four times as fast. In like terms it grew 0.37% to the euro area's 0.4%. (The U.S. figure has since been revised to 2.2%.)
 
 Monthly figures can be stretched the same way. Consumer prices rose 0.65% in September 2026 alone, about 8% at an annual pace, while the rise over the year was 3.7%. "Inflation is running at 8%" and "inflation is 3.7%" both described that month.
 
@@ -73,7 +74,7 @@ The first estimate of most numbers comes from a sample. It is revised as late re
 
 ## Who was driving?
 
-A number moving during someone's term is not the same as that person moving it. Short-term interest rates are set by the Fed, and its moves take a year or more to reach hiring. Tax and spending laws need Congress and often take a year or more to reach paychecks. The price of oil is set on a world market; what a president can do about it, and how much that moves a gallon, is on [the gas page](what-sets-the-price-of-gas.html). And the business cycle is mostly inherited. Every president since Reagan who took office with unemployment above 6% left it lower, and every one who took office with it below 6% has seen it rise, the current term included so far. {{check unemployment.value > 4.0 "the current term's unemployment above its January 2025 start of 4.0%"}}
+A number moving during someone's term is not the same as that person moving it. Short-term interest rates are set by the Fed, and its moves take a year or more to reach hiring. Tax and spending laws need Congress and often take a year or more to reach paychecks. The price of oil is set on a world market; what a president can do about it, and how much that moves a gallon, is on [the gas page](what-sets-the-price-of-gas.html). And the business cycle is mostly inherited. Every president since Reagan who took office with unemployment above 6% left it lower, and every one who took office with it below 6% saw it rise. The current term began at 4.0% in January 2025; the rate rose as high as 4.5% in November 2025 and was back at [4.0% in November 2026](https://fred.stlouisfed.org/series/UNRATE).
 
 **Ask:** when did the policy take effect, and what else changed at the same time?
 
