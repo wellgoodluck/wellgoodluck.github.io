@@ -127,10 +127,11 @@ fed_cycles = [
     {"start": "2019-07-31", "end": "2020-03-15", "label": "Cuts", "kind": "ease", "note": "2.25–2.50% to 0–0.25%"},
     {"start": "2022-03-16", "end": "2023-07-26", "label": "Hikes", "kind": "tighten", "note": "0–0.25% to 5.25–5.50%, the fastest since the early 1980s"},
     {"start": "2024-09-18", "end": "2025-12-10", "label": "Cuts", "kind": "ease", "note": "5.25–5.50% to 3.50–3.75%"},
+    {"start": "2026-09-16", "end": None, "label": "Hikes", "kind": "tighten", "note": "3.50–3.75% to 4.00–4.25% so far"},
 ]
-# A cycle needs two or more moves (the lane's rule). The Sep 16, 2026 hike (3.50–3.75% to 3.75–4.00%) is one move so
-# far: it shows as the "First hike since 2023" event. If the Fed raises again, add
-# {"start": "2026-09-16", "end": None, "label": "Hikes", "kind": "tighten", "note": "3.50–3.75% to <new range>"}.
+# A cycle needs two or more moves (the lane's rule). The Sep 16, 2026 hike was one move, shown only as the "First hike
+# since 2023" event; the Dec 9, 2026 hike (to 4.00–4.25%, 12–0) made it a cycle, still under way. Update the note's
+# range at each further hike, and set "end" to the date of the last hike once the committee holds or cuts for good.
 
 # ---- Events -------------------------------------------------------------------
 RULE = ("An event is listed if it visibly moved at least one indicator on this site within three months, "
@@ -285,14 +286,14 @@ overlays = [
      "value": 2, "applies_to": ["cpi", "core_cpi"],
      "note": "The target is set on PCE inflation, which usually runs a few tenths below the CPI shown here. Turn on the PCE companion to see the index the target actually applies to.",
      "source": {"label": "Federal Reserve", "url": "https://www.federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals.pdf"}},
-    {"id": "fomc_longrun_ffr", "type": "line", "group": "Reference lines", "label": "FOMC longer-run Fed funds estimate (3.2%)",
-     "value": 3.2, "applies_to": ["fed_funds"], "as_of": "September 2026",
-     "note": "Median of FOMC participants' estimates of the rate consistent with full employment and 2% inflation, from the September 2026 projections. An estimate, revised quarterly.",
-     "source": {"label": "FOMC Summary of Economic Projections", "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm"}},
+    {"id": "fomc_longrun_ffr", "type": "line", "group": "Reference lines", "label": "FOMC longer-run Fed funds estimate (3.4%)",
+     "value": 3.4, "applies_to": ["fed_funds"], "as_of": "December 2026",
+     "note": "Median of FOMC participants' estimates of the rate consistent with full employment and 2% inflation, from the December 2026 projections (3.2% in September). An estimate, revised quarterly.",
+     "source": {"label": "FOMC Summary of Economic Projections", "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"}},
     {"id": "fomc_longrun_unrate", "type": "line", "group": "Reference lines", "label": "FOMC longer-run unemployment estimate (4.2%)",
-     "value": 4.2, "applies_to": ["unemployment"], "as_of": "September 2026",
-     "note": "Median FOMC estimate of the unemployment rate consistent with stable inflation, September 2026 projections. Compare the CBO's estimate under companion series.",
-     "source": {"label": "FOMC Summary of Economic Projections", "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm"}},
+     "value": 4.2, "applies_to": ["unemployment"], "as_of": "December 2026",
+     "note": "Median FOMC estimate of the unemployment rate consistent with stable inflation, December 2026 projections (unchanged from September). Compare the CBO's estimate under companion series.",
+     "source": {"label": "FOMC Summary of Economic Projections", "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"}},
     {"id": "cbo_debt_2056", "type": "line", "group": "Reference lines", "label": "CBO projection for 2056 (175%)",
      "value": 175, "applies_to": ["debt"], "as_of": "March 2026",
      "note": "Where the Congressional Budget Office projects debt held by the public under current law. A projection, revised each year; the 2025 record was 99%.",

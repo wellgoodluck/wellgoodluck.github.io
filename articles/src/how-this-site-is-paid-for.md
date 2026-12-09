@@ -2,7 +2,7 @@
 title: How This Site Is Paid For
 dek: What it costs, who pays, and what it will not do.
 date: 2026-10-28
-updated: 2026-11-09
+updated: 2026-12-09
 kind: page
 ---
 
@@ -16,13 +16,13 @@ One person, out of pocket. There is no sponsor, no institution behind it, and no
 
 ## What it will not do
 
-No ads, and no tracking of who you are: the site sets no cookies and loads nothing from an advertising company. No sponsored articles, no affiliate links, no paywall, no selling of anything. The numbers come from the agencies that publish them, with a link beside each one, and nothing on the site is placed there because someone paid for it.
+No ads, and no tracking of who you are: the site sets no cookies and loads nothing from an advertising company. No sponsored articles, no affiliate links, no paywall, no selling of anything. The numbers come from the agencies that publish them, with a link beside each one, and nothing on the site is placed there because someone paid for it. Requests from companies or their agencies to add a link or mention a product, paid or not, are turned down.
 
 ## How visits are counted
 
-The site counts page views with [GoatCounter](https://www.goatcounter.com), an open-source counter run on donations. When a page loads, your browser sends GoatCounter the page's address, the site that linked you here if any, and your screen width; GoatCounter works out a rough location and the kind of browser from the request. It [never stores your IP address](https://www.goatcounter.com/help/sessions) and recognizes a returning visit for eight hours at most, so it cannot follow anyone from one day to the next or onto other sites. Charts embedded in other pages are not counted. On the home page it also counts clicks on a few links, the same way and with nothing more about you, to see which parts of that page get used. On articles it counts uses of the share, copy and print buttons the same way, under the article's name, to see which articles readers pass on. On every page it counts presses of the Subscribe buttons for the weekly email, the one near the top and the one at the bottom, to see whether readers find them; it never sees the address you type.
+The site counts page views with [GoatCounter](https://www.goatcounter.com), an open-source counter run on donations. When a page loads, your browser sends GoatCounter the page's address, the site that linked you here if any, and your screen width; GoatCounter works out a rough location and the kind of browser from the request. It [never stores your IP address](https://www.goatcounter.com/help/sessions) and recognizes a returning visit for eight hours at most, so it cannot follow anyone from one day to the next or onto other sites. Charts embedded in other pages are not counted. On the home page it also counts clicks on a few links, the same way and with nothing more about you, to see which parts of that page get used. On articles it counts uses of the share, copy and print buttons the same way, under the article's name, to see which articles readers pass on. It also counts clicks on an article's "Try it with your own numbers" link, to see whether readers go on from the article to its tool. On every page it counts presses of the Subscribe buttons for the weekly email, the one near the top and the one at the bottom, to see whether readers find them; it never sees the address you type.
 
-What the counts show is which pages get read, which parts of the home page get used, which articles get passed on, whether the sign-up form gets found, and which sites send readers here. To stop your own visits being counted in a browser, open [this link](../#toggle-goatcounter) in it; opening it again turns counting back on. Ad blockers usually stop the count too.
+What the counts show is which pages get read, which parts of the home page get used, which articles get passed on, whether readers go on to the tools, whether the sign-up form gets found, and which sites send readers here. To stop your own visits being counted in a browser, open [this link](../#toggle-goatcounter) in it; opening it again turns counting back on. Ad blockers usually stop the count too.
 
 ## The weekly email
 

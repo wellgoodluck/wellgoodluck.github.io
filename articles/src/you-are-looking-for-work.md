@@ -2,6 +2,7 @@
 title: You're Looking for Work
 dek: In a market where few people are laid off and few are hired, the person between jobs carries most of the cost. Three numbers say how long the wait is likely to be, and two programs decide what it costs.
 date: 2026-10-29
+updated: 2026-12-09
 kind: path
 order: 6
 tile: openings_ratio
@@ -48,7 +49,7 @@ Finding a job is not the same as getting back to where you were. Of the 3.3 mill
 
 ## The Fed is cooling hiring on purpose
 
-The Fed raised its rate in September and held it at 3.75–4% on October 28, with two of the twelve voting members wanting another increase. Its aim is to keep the oil shock from spreading into wages and prices, and the channel it works through is hiring: higher rates mean fewer expansions and fewer new positions. For someone already employed, that shows up as a smaller raise. For someone looking, it shows up as fewer openings. [The fed funds rate](what-is-the-fed-funds-rate.html) traces the lag, and [supply vs. demand](supply-vs-demand.html) is the argument about whether an oil shock calls for it at all.
+The Fed raised its rate in September, held it in October with two of the twelve voting members wanting another increase, and raised it again on December 9, to 4–4.25%. Its aim is to keep the oil shock from spreading into wages and prices, and the channel it works through is hiring: higher rates mean fewer expansions and fewer new positions. For someone already employed, that shows up as a smaller raise. For someone looking, it shows up as fewer openings. [The fed funds rate](what-is-the-fed-funds-rate.html) traces the lag, and [supply vs. demand](supply-vs-demand.html) is the argument about whether an oil shock calls for it at all.
 
 ## Where you come out ahead
 

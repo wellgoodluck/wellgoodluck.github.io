@@ -2,7 +2,7 @@
 title: What the Unemployment Rate Is, and Who It Doesn't Count
 dek: A headcount of people looking for work, taken from 60,000 households. It is the most watched number in the economy, and it leaves out everyone who stopped looking.
 date: 2026-10-28
-updated: 2026-10-29
+updated: 2026-12-09
 kind: concept
 tile: unemployment, prime_age_employment
 label: Unemployment rate
@@ -30,7 +30,7 @@ The count is useful because the door is where the pressure is. But it only count
 
 **Benefits: by state formula.** Extended unemployment benefits switch on when a state's own rate crosses set thresholds, so the state figure, not the national one, decides how long a check lasts.
 
-**Interest rates: through the Fed.** A rising rate is the strongest argument for cuts; a falling one with inflation above target is the argument for hikes. The committee publishes the rate it considers normal (4.2% as of September 2026) and reads the gap.
+**Interest rates: through the Fed.** A rising rate is the strongest argument for cuts; a falling one with inflation above target is the argument for hikes. The committee publishes the rate it considers normal (4.2% as of December 2026) and reads the gap.
 
 **Your kids and your neighbors: unevenly.** The national rate hides a spread. Teenagers run about three times the national figure, workers without a high school diploma well above it, Black workers roughly twice the white rate in every cycle on record. A 4% headline means something different in each of those lines.
 
@@ -71,7 +71,7 @@ A party has a door. The labor force doesn't. People drift between looking and no
 - [BLS, How the Government Measures Unemployment](https://www.bls.gov/cps/cps_htgm.htm), the definitions and the survey.
 - [BLS, Alternative measures of labor underutilization (Table A-15)](https://www.bls.gov/news.release/empsit.t15.htm), U-1 through U-6.
 - [FRED: Unemployment rate (UNRATE)](https://fred.stlouisfed.org/series/UNRATE), [U-6 (U6RATE)](https://fred.stlouisfed.org/series/U6RATE), [Prime-age employment-population ratio (LNS12300060)](https://fred.stlouisfed.org/series/LNS12300060), [Sahm rule (SAHMREALTIME)](https://fred.stlouisfed.org/series/SAHMREALTIME), [CBO natural rate (NROU)](https://fred.stlouisfed.org/series/NROU).
-- [FOMC Summary of Economic Projections, September 2026](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm), the longer-run estimate.
+- [FOMC Summary of Economic Projections, December 2026](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm), the longer-run estimate.
 - [Sahm, "Direct Stimulus Payments to Individuals" (Hamilton Project, 2019)](https://www.hamiltonproject.org/publication/policy-proposal/direct-stimulus-payments-to-individuals/), where the rule was proposed; [FRED: Real-time Sahm rule indicator (SAHMREALTIME)](https://fred.stlouisfed.org/series/SAHMREALTIME), its record since 1959, including late 1976 and 2024.
 
 ## Corrections

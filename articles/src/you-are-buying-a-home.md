@@ -28,7 +28,7 @@ Turn it around and the rate sets the price you can pay. The $2,181 that carries 
 
 Paying points at closing lowers the rate: a point is interest paid up front. In 2023 more than half of single-family loans carried some ([CFPB](https://www.consumerfinance.gov/about-us/newsroom/cfpb-report-finds-significant-drop-in-annual-mortgage-applications-and-originations-in-2023)).
 
-{{tool rate-change-payment example=none text="Runs the same arithmetic on your own price, down payment and rate."}}
+{{tool rate-change-payment example="It opens with this article's $320,000 loan, at this week's rate." text="Runs the same arithmetic on your own price, down payment and rate."}}
 
 ## The price
 

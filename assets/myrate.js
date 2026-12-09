@@ -36,7 +36,7 @@
     { k: "carpay", label: "Car payment (loan or lease)", nm: "your car payment", more: 1, own: "opt", hint: "A loan payment doesn't change. If you got a different car this year, leave this line out, since that's a change in what you buy." },
     { k: "transit", label: "Buses, trains and flights", nm: "buses, trains and flights", more: 1 },
     { k: "cloth", label: "Clothing and shoes", nm: "clothing and shoes", more: 1 },
-    { k: "child", label: "Child care", nm: "child care", more: 1 },
+    { k: "child", label: "Child care", nm: "child care", more: 1, pre: 1, hint: "Day care and preschool. A year ago starts at what the national price change implies; replace it with yours." },
     { k: "own1", label: "Your own line", nm: "your own line", more: 1, own: "need", named: 1, hint: 'Name it if you like, such as "internet" or "health insurance".' },
     { k: "own2", label: "Your own line", nm: "your own line", more: 1, own: "need", named: 1 },
     { k: "own3", label: "Your own line", nm: "your own line", more: 1, own: "need", named: 1 }

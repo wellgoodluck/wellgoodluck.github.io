@@ -266,13 +266,24 @@ def tool_directive(line):
     ex = attrs.get("example") or TOOL_BOX_EXAMPLE                # example=none: the tool doesn't open with the article's numbers
     how = TOOL_BOX_PRIVATE if ex == "none" else inline(ex) + " " + TOOL_BOX_PRIVATE
     return (f'<aside class="tool-try" aria-label="Try it with your own numbers"><span class="flabel">Try it with your own numbers</span>'
-            f'<a class="ftitle" href="{href}">{inline(TOOL_TITLES[name])}</a> →{text}'
+            f'<a class="ftitle" href="{href}"{try_attrs(name)}>{inline(TOOL_TITLES[name])}</a> →{text}'
             f'<p class="fhow">{how}</p></aside>')
 
 
 # Tom, Nov 19: the box's label and fixed line. The second sentence is the Tools page's dek.
 TOOL_BOX_EXAMPLE = "It opens with this article's example."
 TOOL_BOX_PRIVATE = "Nothing you type is saved or sent anywhere."
+TOOL_BOX_FROM = ""   # the article being rendered (render_article sets it), so a box's click counts under its article
+
+
+def try_attrs(name):
+    """Dec 9 (Tom): a click on a box's tool link counts as try/<article slug>, the way share clicks count as
+    share/<slug>, to see whether readers go on from an article to its tool. The footer and How This Site Is Paid For
+    say so. Nothing about the reader is sent beyond what any click count sends."""
+    if not TOOL_BOX_FROM:
+        return ""
+    return (f' data-goatcounter-click="try/{TOOL_BOX_FROM}"'
+            f' data-goatcounter-title="{html.escape("Try it: " + plain(TOOL_TITLES[name]), quote=True)}"')
 
 
 def illustration_directive(line):
@@ -887,7 +898,7 @@ FOOT = """
   <div class="wrap">
     <p>Articles on this site aim to lay out what the figures show, what is settled, what is argued about and by whom. Every number links to its source where one exists, and corrections are noted on the article. The charts are live from the almanac and update as agencies publish.</p>
     <p class="reuse">Free to reuse with credit: Economy in Context (economyincontext.org). The charts and writing here are licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>. Credit the data to its source, named on each chart.</p>
-    <p>This site has no ads and no agenda beyond putting the numbers in context. It explains how things work. It is not tax, legal or financial advice. It sets no cookies and keeps nothing that identifies you; it does count page views, clicks on a few links on the home page, presses of the Subscribe buttons (never the address typed), and uses of the share, copy and print buttons on articles. The optional weekly email is sent through Buttondown, which keeps the addresses for that and nothing else. It is paid for by the person who runs it, out of pocket; <a href="how-this-site-is-paid-for.html">here is how</a>, how visits are counted, and how to chip in if you want to. Questions and corrections: <a href="mailto:hello@economyincontext.org">hello@economyincontext.org</a>.</p>
+    <p>This site has no ads and no agenda beyond putting the numbers in context. It explains how things work. It is not tax, legal or financial advice. It sets no cookies and keeps nothing that identifies you; it does count page views, clicks on a few links on the home page, presses of the Subscribe buttons (never the address typed), and uses of the share, copy and print buttons and the Try it with your own numbers links on articles. The optional weekly email is sent through Buttondown, which keeps the addresses for that and nothing else. It is paid for by the person who runs it, out of pocket; <a href="how-this-site-is-paid-for.html">here is how</a>, how visits are counted, and how to chip in if you want to. Questions and corrections: <a href="mailto:hello@economyincontext.org">hello@economyincontext.org</a>.</p>
     <p class="about-link"><a href="/search/">Search every article, chart and tool →</a></p>
     <p class="about-link"><a href="/tools/">Tools: put your own figures next to the national numbers →</a></p>
     <p class="about-link"><a href="for-teachers.html">For teachers: free lessons built on these numbers →</a></p>
@@ -1138,7 +1149,10 @@ def render_article(a):
         page = page.replace('<link rel="canonical"', hreflang_tags(a["slug"], es) + '<link rel="canonical"', 1)
     page += f'<p class="dateline">{dates}{fresh_label(a)}{share_top(a)}</p>\n'
     page += series_box(a["slug"])
+    global TOOL_BOX_FROM
+    TOOL_BOX_FROM = a["slug"]
     body = md_to_html(a["body"])
+    TOOL_BOX_FROM = ""
     if a.get("kind") != "page":                   # Nov 8: the digest, after the opening section (a compact form since Nov 22)
         first = body.find("<h2")                  # (In one sentence / The short version / The question ...), since most
         second = body.find("<h2", first + 1) if first != -1 else -1   # phone readers never reach the box at the bottom.

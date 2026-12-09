@@ -2,7 +2,7 @@
 title: Why Everything Costs 30% More Than It Did in 2019
 dek: Four overlapping shocks raised prices, a fifth is under way, and none of them is going to put prices back where they were.
 date: 2026-10-24
-updated: 2026-10-30
+updated: 2026-12-09
 ---
 
 
@@ -72,7 +72,7 @@ The gap between those two numbers is oil. The war with Iran has disrupted tanker
 
 This is a supply shock, closer to 1973 than to 2021. Money growth is running near its long-run average of about 6% a year, not the 25%-plus of 2020–21. A supply shock raises prices once; it only becomes lasting inflation if it spreads into wages and expectations. There are early signs of that: core prices rose 0.3% in each of the last two months, airfares are up 22% year over year as jet fuel feeds through, and producer prices excluding food and energy are up 5%.
 
-The Fed raised rates in September and held them at 3.75–4% on October 28, with two of twelve members voting for another increase. Raising rates can't make oil, so the point isn't to lower gas prices. It's to keep the oil shock from turning into the kind of broad inflation that took three years to unwind last time.
+The Fed raised rates in September, held them in October with two of twelve members voting for another increase, and raised them again on December 9, to 4–4.25%. Raising rates can't make oil, so the point isn't to lower gas prices. It's to keep the oil shock from turning into the kind of broad inflation that took three years to unwind last time.
 
 ## Who's to blame
 
