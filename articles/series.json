@@ -320,6 +320,10 @@
           "label": "Airlines"
         },
         {
+          "slug": "the-locked-pod",
+          "label": "Coffee pods"
+        },
+        {
           "slug": "when-the-bundle-broke",
           "label": "Streaming"
         },

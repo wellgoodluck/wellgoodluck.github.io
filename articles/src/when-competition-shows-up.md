@@ -46,6 +46,12 @@ New pages are added here as they're published.
 - [When the Bundle Broke](when-the-bundle-broke.html): how streaming broke up the cable TV bundle, and why the monthly bill grew back.
 {{/after}}
 
+{{after 2027-01-28}}
+## In the kitchen
+
+- [The Locked Pod](the-locked-pod.html): what happened when the patents on the K-Cup ran out, and the year Keurig built a brewer that turned other companies' pods away.
+{{/after}}
+
 {{after 2027-02-09}}
 ## Where competition can't reach
 
