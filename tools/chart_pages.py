@@ -224,6 +224,7 @@ TITLE_PRICE = {
     "coffee": ("Coffee price", "a pound"), "ground_beef": ("Ground beef price", "a pound"),
     "chicken": ("Whole chicken price", "a pound"), "corn": ("Corn price", "a bushel"),
     "soybeans": ("Soybean price", "a bushel"), "wheat": ("Wheat price", "a bushel"), "cotton": ("Cotton price", "a pound"),
+    "social_security": ("Social Security check", "a month"),
 }
 TITLE_CHANGE = {
     "rent": "Rent", "medical_care": "Medical care prices", "car_insurance": "Car insurance prices",

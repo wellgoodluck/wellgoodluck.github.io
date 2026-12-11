@@ -6,6 +6,8 @@ updated: 2026-12-07
 kind: path
 order: 3
 also: Social Security, seniors
+explains: social_security
+explains_hook: what the yearly raise and the Medicare premium do to the check
 ---
 
 ## What reaches you, in order

@@ -475,6 +475,26 @@ TILES = [
                     "unit": "dollars, adjusted for inflation", "year": "calendar"},
         "note": "From the Census Bureau's Current Population Survey, money income before taxes, adjusted for inflation by the Census Bureau (C-CPI-U). Each year posts the following September. Breaks in the survey in 2013 and 2017 make small year-to-year changes around them uncertain.",
     },
+    {
+        # A computed tile (Dec 10): a Social Security check that rose only by each year's cost-of-living adjustment
+        # (SS_COLA), set at SSA's estimate of the average retired-worker benefit after the January 2026 COLA ($2,072)
+        # and traced back to 1975 and forward. No FRED series of its own; "series" names the CPI page its source
+        # line links to, since the check's real value is figured against the CPI. The grid ends with the latest
+        # CPI month, so the range and sentence (in today's dollars, adjust "cpi") always have a price level to use.
+        "id": "social_security",
+        "added": "2026-12-10",
+        "agency": "SSA and BLS",
+        "section": "Household finances",
+        "title": "A Social Security check",
+        "subtitle": "A typical retirement check raised only by each year's cost-of-living adjustment, monthly",
+        "series": "CPIAUCSL",
+        "params": {},
+        "freq": "m",
+        "computed": {"op": "cola_check", "through": "CPIAUCSL", "anchor_month": "2026-01", "anchor_dollars": 2072},
+        "display": {"scale": 1, "decimals": 0, "prefix": "$", "signed": False, "unit": "dollars a month",
+                    "adjust": "cpi", "as_word": "as paid", "noun": "the check"},
+        "note": "Computed: $2,072 a month in January 2026, the Social Security Administration's estimate of the average retired worker's benefit after that year's 2.8% cost-of-living adjustment, carried back to 1975 and forward by each year's adjustment from SSA's table, in the month the higher check arrives (July through 1982, January since 1984). The real average check rises a little faster, because people who retire later start with larger benefits. The adjustment follows the consumer price index for urban wage earners (CPI-W); the range and the sentence here compare the check with prices overall (CPI-U). Before any Medicare premium is taken out: the chart's second line subtracts the standard Part B premium.",
+    },
     # ---- Government and trade ---------------------------------------------
     {
         "id": "deficit",
@@ -1753,6 +1773,32 @@ def household_lines(tiles_out, companions_out, extras):
             [{"series": "GASREGW", "url": "https://fred.stlouisfed.org/series/GASREGW"}])
     except Exception: pass
 
+    # A Social Security check (Dec 10): what the standard Part B premium takes from the check now, and, once the
+    # next COLA and premium are in the two typed tables but not yet paid, what arrives after both change.
+    try:
+        t = T["social_security"]
+        d = t["context"]["current"]["date"]
+        check = t["context"]["current"]["value"]
+        net = dict(C["social_security_net"]).get(d) if C.get("social_security_net") else None
+        if net is not None:
+            prem = check - net
+            txt = (f"Of a {money(check)} check in {to_date(d).strftime('%B %Y')}, {cents(prem)} goes to the standard "
+                   f"Medicare Part B premium, leaving {money(net)}.")
+            y = int(d[:4])
+            nxt = y + 1
+            cola = SS_COLA.get(y)                       # keyed by the year SSA lists; paid the following January
+            if cola is not None and nxt in PART_B_PREMIUM and d[5:7] != "01":
+                new_check = check * (1 + cola / 100)
+                new_prem = min(PART_B_PREMIUM[nxt], prem + (new_check - check)) if PART_B_PREMIUM[nxt] > prem else PART_B_PREMIUM[nxt]
+                dp = new_prem - prem
+                txt += (f" In January {nxt} the {cola:g}% cost-of-living raise adds {money(new_check - check)} and the premium "
+                        + (f"rises {cents(dp)}" if dp > 0.005 else f"falls {cents(-dp)}" if dp < -0.005 else "stays the same")
+                        + f", so {money(new_check - new_prem)} arrives.")
+            lines["social_security"] = (txt, [
+                {"series": "SSA COLA table", "url": "https://www.ssa.gov/oact/cola/colaseries.html"},
+                {"series": "CMS Part B premium", "url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles"}])
+    except Exception: pass
+
     # Openings per job seeker (Nov 3): the two counts behind the ratio, the ratio per 10 job seekers, the same month
     # a year earlier (exactly that month; none when it is missing, as October 2025 is), and the 2019 average.
     try:
@@ -2072,6 +2118,13 @@ def section_summaries(tiles_out):
             parts.append(f"The middle household took in ${v:,.0f} in {y}" + (f", {r}" if r else "") + ".")
         except Exception as e:
             print(f"summary Household: income skipped: {e}", file=sys.stderr, flush=True)
+        try:   # Dec 10: the check's buying power, ranked in today's dollars (ctx is context_real for this tile)
+            v = T["social_security"]["context"]["current"]["value"]; r = rank("social_security", "more", "less")
+            if r:
+                parts.append(f"A Social Security check raised only by its cost-of-living adjustments came to ${v:,.0f} in {month('social_security')}; "
+                             f"after inflation it bought {r}.")
+        except Exception as e:
+            print(f"summary Household: social security skipped: {e}", file=sys.stderr, flush=True)
         if parts:
             out["Household finances"] = " ".join(parts)
     except Exception as e:
@@ -2379,6 +2432,55 @@ def cola_index(through, base_start, base_end):
     return [(d, 100.0 * v / b) for d, v in out]
 
 
+# The standard Medicare Part B premium, dollars a month (Dec 10), keyed by the year it starts: through 1983 the
+# premium ran July to June (1983's from July to December), from 1984 the calendar year, so it changes in the same
+# month as the COLA's higher check. Through 2020 from SSA's Appendix F, HI and SMI Premium Rates
+# (https://www.ssa.gov/OP_Home/comp2/G-APP-F.html); 2021-2027 from CMS's yearly fact sheets and Federal Register
+# notices (2027: $209.40, CMS, Nov 2026). Add one line each fall when CMS announces the next year's premium.
+PART_B_PREMIUM = {
+    1974: 6.70, 1975: 6.70, 1976: 7.20, 1977: 7.70, 1978: 8.20, 1979: 8.70, 1980: 9.60, 1981: 11.00, 1982: 12.20,
+    1983: 12.20, 1984: 14.60, 1985: 15.50, 1986: 15.50, 1987: 17.90, 1988: 24.80, 1989: 27.90, 1990: 28.60,
+    1991: 29.90, 1992: 31.80, 1993: 36.60, 1994: 41.10, 1995: 46.10, 1996: 42.50, 1997: 43.80, 1998: 43.80,
+    1999: 45.50, 2000: 45.50, 2001: 50.00, 2002: 54.00, 2003: 58.70, 2004: 66.60, 2005: 78.20, 2006: 88.50,
+    2007: 93.50, 2008: 96.40, 2009: 96.40, 2010: 110.50, 2011: 115.40, 2012: 99.90, 2013: 104.90, 2014: 104.90,
+    2015: 104.90, 2016: 121.80, 2017: 134.00, 2018: 134.00, 2019: 135.50, 2020: 144.60, 2021: 148.50,
+    2022: 170.10, 2023: 164.90, 2024: 174.70, 2025: 185.00, 2026: 202.90, 2027: 209.40,
+}
+
+
+def cola_check(through, anchor_month, anchor_dollars):
+    """The social_security tile: a monthly benefit that changes only by each COLA (SS_COLA), in the month the
+    higher check is received, from January 1975 through the month `through` (YYYY-MM-DD), scaled so the check
+    received in anchor_month (YYYY-MM) is anchor_dollars. [(date, dollars)]"""
+    idx = cola_index(through, "1975-01-01", "1975-01-01")        # January 1975 = 100
+    at = dict((d[:7], v) for d, v in idx)
+    if anchor_month not in at:
+        raise RuntimeError(f"anchor month {anchor_month} outside the grid")
+    k = anchor_dollars / at[anchor_month]
+    return [(d, v * k) for d, v in idx]
+
+
+def part_b_paid(check):
+    """The standard Part B premium as it comes out of `check` (the cola_check history), month by month: the
+    year's standard premium, except that it may not rise by more than the check's own COLA raise in dollars
+    (the hold-harmless rule, Social Security Act section 1839(f)), which is what kept most people's premium at
+    $96.40 in 2010-11 and $104.90 in 2016. Applied from 1975 for simplicity; before 2010 it never binds for a
+    check this size. [(date, premium)]"""
+    steps = {(f"{y}-07" if y <= 1983 else f"{y}-01"): p for y, p in PART_B_PREMIUM.items()}
+    out, paid, prev_check = [], None, None
+    for d, c in check:
+        m = d[:7]
+        if paid is None:                                     # the premium in force when the grid starts
+            yr = int(m[:4]) if m[5:7] >= "07" or int(m[:4]) >= 1984 else int(m[:4]) - 1
+            paid = PART_B_PREMIUM.get(yr, PART_B_PREMIUM[min(PART_B_PREMIUM)])
+        elif m in steps:
+            raise_ = max(0.0, c - prev_check)
+            paid = min(steps[m], paid + raise_) if steps[m] > paid else steps[m]
+        out.append((d, paid))
+        prev_check = c
+    return out
+
+
 DERIVED = [
     {
         "id": "payrolls_3mo",
@@ -2499,6 +2601,15 @@ DERIVED = [
         "why": "Involuntary separations as a share of employment (JOLTS, JTSLDR), the monthly counterpart of weekly jobless claims. Different scale: percent of employment.",
         "panel": "group:turnover", "panel_title": "Share of workers, each month", "display": {"scale": 1, "decimals": 1, "suffix": "%"},
     },
+    # A Social Security check after Medicare (Dec 10): the social_security tile less the standard Part B premium as it
+    # comes out of that check (part_b_paid: PART_B_PREMIUM with the hold-harmless limit), on the tile's own scale.
+    {
+        "id": "social_security_net",
+        "label": "After the standard Medicare Part B premium",
+        "for": ["social_security"],
+        "op": "minus_part_b", "a": "social_security", "freq": "m",
+        "why": "The same check with the standard Medicare Part B premium taken out, as Social Security does for most people on Medicare: $202.90 a month in 2026 and $209.40 in 2027. A premium rise can't cut the check below the year before (the hold-harmless rule), which kept most people's premium at $96.40 in 2010 and 2011 and $104.90 in 2016, when there was no cost-of-living adjustment. People with higher incomes pay more; Medicaid pays it for some people with low incomes; some Medicare Advantage plans charge a premium of their own as well.",
+    },
     # Rent against a Social Security benefit and prices overall, all 2019 = 100, in one shared sub-panel under the
     # rent chart (Nov 9; the Asked to Move page). The benefit line steps up once a year from the typed COLA table.
     {
@@ -2569,7 +2680,7 @@ for _t in TILES:
             "label": "In today's dollars (adjusted for inflation)",
             "for": [_t["id"]],
             "op": "deflate", "a": _t["id"], "b": "cpi_index", "freq": _t["freq"],
-            "why": "The same price with inflation taken out, in dollars of the latest reading's month, using the CPI. "
+            "why": f"The same {_t['display'].get('noun', 'the price')[4:]} with inflation taken out, in dollars of the latest reading's month, using the CPI. "
                    "The typical range and the comparison on the tile are computed from this line.",
         })
 
@@ -3101,6 +3212,9 @@ def derive(spec, by_id):
         return monthly_average(a)
     if spec["op"] == "scale":
         return [(d, v * spec["k"]) for d, v in a]
+    if spec["op"] == "minus_part_b":
+        # Dec 10: the check with the standard Part B premium taken out (part_b_paid)
+        return [(d, v - p) for (d, v), (_, p) in zip(a, part_b_paid(a))]
     if spec["op"] == "cola_index":
         # typed COLAs (SS_COLA), on a monthly grid ending with input a's latest month
         return cola_index(a[-1][0], spec["base_start"], spec["base_end"])
@@ -3117,6 +3231,15 @@ def monthly_average(obs):
 
 def compute_tile(spec, by_id):
     """A tile's history computed from other tiles' histories (see the drive_cost tile). Returns [(date, value)]."""
+    if spec["op"] == "cola_check":
+        # Dec 10: the social_security tile, on a monthly grid ending with the latest month of the FRED series
+        # `through` (the CPI index, not the cpi tile: a change from a year ago can lack the latest month, as
+        # October 2026 does, October 2025 never having been published)
+        through = get_observations(spec["through"], {"observation_start": "2020-01-01"})
+        time.sleep(0.4)
+        if not through:
+            raise RuntimeError("missing input")
+        return cola_check(through[-1][0], spec["anchor_month"], spec["anchor_dollars"])
     if spec["op"] == "per_mile_ratio":
         gas, elec = by_id.get(spec["gas"]), by_id.get(spec["electricity"])
         if not gas or not elec:

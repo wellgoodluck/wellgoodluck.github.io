@@ -620,6 +620,7 @@
     gas: SA_PRICE('Dollars a gallon'), milk: SA_PRICE('Dollars a gallon'), electricity: SA_PRICE('Cents a kilowatt-hour'), natural_gas: SA_PRICE('Dollars a therm'),
     eggs: SA_PRICE('Dollars a dozen'), bread: SA_PRICE('Dollars a pound'), coffee: SA_PRICE('Dollars a pound'), ground_beef: SA_PRICE('Dollars a pound'), chicken: SA_PRICE('Dollars a pound'),
     drive_cost: { measure: 'share', own: 'level', level: 'self', own_: 'Percent of a gas mile’s cost, as reported' },
+    social_security: { measure: 'price', own: 'level', level: 'self', own_: 'Dollars a month, as paid', real: 'Dollars a month, in today’s dollars' },
     // Nov 10, Farm prices: crop prices and diesel as charged and in today's dollars; the two producer price indexes as a
     // change from a year ago, their levels not on the site.
     corn: SA_PRICE('Dollars a bushel'), soybeans: SA_PRICE('Dollars a bushel'), wheat: SA_PRICE('Dollars a bushel'),
@@ -949,6 +950,9 @@
   // Prices of things (display.adjust) are compared in today's dollars; headline and year-ago stay as charged.
   function compareContext(t) { return t.display.adjust && t.context_real ? t.context_real : t.context; }
   function adjusted(t) { return !!(t.display.adjust && t.context_real); }
+  // Dec 10: a dollar tile that isn't a price (the Social Security check) names itself and says "as paid"
+  function asWord(t) { return t.display.as_word || 'as charged'; }
+  function adjNoun(t) { return t.display.noun || 'the price'; }
 
   // The range strip is a ranking, not a ruler: end to end it runs from the 5th to the 95th percentile of the
   // indicator's own history, and the dot sits at the reading's rank, so it always agrees with the sentence.
@@ -1232,7 +1236,7 @@
       // 2015–19 average when they cover those years; fixed lines (targets, estimates) show only in the tile's own form.
       const lineVals = lines.map(o => {
         if (o.type === 'line') return { o, v: o.value };
-        if (F.own) return { o: t.display.adjust ? Object.assign({}, o, { label: o.label + ', as charged' }) : o, v: o.stat === 'median' ? ctx.median : t.context.baseline_2015_19 };
+        if (F.own) return { o: t.display.adjust ? Object.assign({}, o, { label: o.label + ', ' + asWord(t) }) : o, v: o.stat === 'median' ? ctx.median : t.context.baseline_2015_19 };
         const st = F.stats();
         return o.stat === 'median' ? { o: Object.assign({}, o, { label: 'Median since ' + fmtPeriod(st.since, pf(t) === 'w' ? 'm' : pf(t), true) }), v: st.median } : { o, v: st.baseline };
       }).filter(x => x.v != null);
@@ -1589,7 +1593,7 @@
 
       // legend
       legend.innerHTML = '';
-      legend.appendChild(el('span', {}, [el('i', { style: 'background: var(--series)' }), (F.name || t.title) + (F.own && adjusted(t) ? ', as charged' : '') + ' (' + F.unit + ')']));
+      legend.appendChild(el('span', {}, [el('i', { style: 'background: var(--series)' }), (F.name || t.title) + (F.own && adjusted(t) ? ', ' + asWord(t) : '') + ' (' + F.unit + ')']));
       if (preOn) legend.appendChild(el('span', {}, [el('i', { class: 'dash', style: 'border-top-color: var(--series)' }), fmtPeriod(pre.date, pf(t)) + ', preliminary: ' + fmtValue(pre.value, d) + ' (',
         el('a', Object.assign({ href: pre.url, rel: 'noopener', text: pre.who }, state.embed ? { target: '_top' } : {})), ')']));
       // the key always gives the full name (it wraps); only the hover box shortens long ones
@@ -2072,7 +2076,7 @@
       const sentInline = wide && width(vtxt, vpx, 700) + 10 + width(hdate, 12.5) + 16 + width(sent, 14, 600) <= inner;
       const sentL = sentInline ? [] : wrap(sent, 14, 600, inner);
       // a price page's note, or in another form (Show it as) the line saying what the chart shows (Batch C)
-      const adjL = !ctx.form().own ? wrap(formNoteText(ctx, ctx.form(), 'image'), 11.5, 400, inner) : adjusted(t) ? wrap('The sentence is in today’s dollars; the chart’s main line is the price as charged.', 11.5, 400, inner) : [];
+      const adjL = !ctx.form().own ? wrap(formNoteText(ctx, ctx.form(), 'image'), 11.5, 400, inner) : adjusted(t) ? wrap('The sentence is in today’s dollars; the chart’s main line is ' + adjNoun(t) + ' ' + asWord(t) + '.', 11.5, 400, inner) : [];
       const headH = titleL.length * 22 + subL.length * 17 + (wide ? 34 : 40) + sentL.length * 19 + (adjL.length ? 3 + adjL.length * 15 : 0) + 10;
       let snap0 = chart.snapshot(inner + 18, 200), numbers = false;
       if (snap0.unlabeled) { numbers = true; snap0 = chart.snapshot(inner + 18, 200, true); }
@@ -3028,7 +3032,7 @@
     if (frozen) left.appendChild(el('p', { class: 'frozen', text: 'Readings through ' + fmtPeriod(frozen[0], pf(t), true) + ', as embedded. Newer readings are on the full chart.' }));
     else left.appendChild(el('p', { class: 'context', text: contextSentence(t) }));
     if (adjusted(t)) {
-      const adj = el('p', { class: 'adjust-note', text: 'The range and the sentence are in today’s dollars. The chart’s main line is the price as charged.' });
+      const adj = el('p', { class: 'adjust-note', text: 'The range and the sentence are in today’s dollars. The chart’s main line is ' + adjNoun(t) + ' ' + asWord(t) + '.' });
       left.appendChild(adj);
       ctx.syncAdjust = () => { adj.hidden = !ctx.form().own; };   // another form says what the chart shows instead (Batch C)
     }

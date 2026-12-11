@@ -1370,7 +1370,7 @@
     const foot = el('div', { class: 'chart-foot' });
     foot.appendChild(el('span', { class: 'legend', html: '<i></i>Recessions' }));
     // a price tile's chart is the price as charged; its range and sentence are in today's dollars, so say which
-    foot.appendChild(el('span', { class: 'legend' }, [t.display.unit + (adjusted(t) ? ', as charged' : ''), el('span', { class: 'sep', text: ' · ' }), el('span', { class: 'site', text: 'economyincontext.org' })]));
+    foot.appendChild(el('span', { class: 'legend' }, [t.display.unit + (adjusted(t) ? ', ' + (t.display.as_word || 'as charged') : ''), el('span', { class: 'sep', text: ' · ' }), el('span', { class: 'site', text: 'economyincontext.org' })]));
 
     const wrapper = document.createDocumentFragment();
     wrapper.appendChild(head); wrapper.appendChild(box); wrapper.appendChild(foot);
