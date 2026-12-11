@@ -266,6 +266,8 @@
   .featured .ftitle:hover, .chart-try .ftitle:hover { text-decoration: underline; text-decoration-color: var(--ink); text-underline-offset: 3px; }
   .featured .fdek, .chart-try .fdek { margin: 4px 0 0; color: var(--ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .chart-try .fdek { -webkit-line-clamp: 3; }
+  /* A Featured card with no picture shows its whole dek, so the card isn't left half empty beside Make your own chart (Dec 10) */
+  .featured:not(:has(.cthumb)):not(:has(.fparts)) .fdek { display: block; -webkit-line-clamp: unset; overflow: visible; }
   .chart-try .fhow { margin: 6px 0 0; color: var(--ink-2); font-size: 13.5px; }   /* the fixed how-to line under the prompt */
   .chart-try .tool-links { display: inline-block; }   /* Nov 10: the two tool links wrap below "More tools:" as a unit, so "· All tools" never sits alone */
   .chart-try .tool-links .nw { white-space: nowrap; }   /* if even the unit can't fit (320px), the dot stays on the first link's line */

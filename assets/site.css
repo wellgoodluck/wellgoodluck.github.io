@@ -242,6 +242,8 @@ a.brand:hover .nm { text-decoration: underline; text-decoration-thickness: 1px; 
 .article .tool-try { display: block; margin: 26px 0; max-width: var(--measure); }
 .tool-try .fdek { margin: 4px 0 0; color: var(--ink-2); }
 .chart-try .fdek { -webkit-line-clamp: 3; }
+/* A Featured card with no picture shows its whole dek, so the card isn't left half empty beside Make your own chart (Dec 10) */
+.featured:not(:has(.cthumb)):not(:has(.fparts)) .fdek { display: block; -webkit-line-clamp: unset; overflow: visible; }
 .chart-try .fhow, .tool-try .fhow { margin: 6px 0 0; color: var(--ink-2); font-size: 13.5px; }   /* the fixed how-to line under the prompt (Nov 6) */
 /* A featured series: the parts in reading order under the dek, as numbered pill buttons */
 .featured .fparts { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
