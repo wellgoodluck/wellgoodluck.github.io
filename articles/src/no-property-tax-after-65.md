@@ -6,6 +6,7 @@ kind: concept
 label: Property tax and age
 hook: what "no property tax after 65" means in practice, and who covers the cost
 order: 79
+featured: 2026-12-10
 also: senior property tax, property tax exemption for seniors, property tax after 65, homestead exemption seniors
 ---
 

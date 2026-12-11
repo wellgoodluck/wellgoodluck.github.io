@@ -24,6 +24,14 @@
    "text": "Restaurant prices rose faster than prices overall from fall 2022 through early 2026, which is how a meal out came to cost about 40% more than in 2019, against about 32% for everything else. By September 2026 the two were rising at about the same pace, 3.5% and 3.7% a year.",
    "link": "See restaurant prices against all prices",
    "title": "Restaurant prices vs. all prices"
+  },
+  {
+   "date": "2026-12-10",
+   "chart": "rent",
+   "query": "range=10y&ov=rent_2019,ss_benefit_2019,prices_2019_rent",
+   "text": "In October 2026, a Social Security check was about 29% above its 2019 level, prices overall about 32% and rent about 36%. The 3.6% cost-of-living raise in January 2027 brings the check to about 33.5%.",
+   "link": "See all three on one chart",
+   "title": "Social Security, rent and prices since 2019"
   }
  ]
 }
