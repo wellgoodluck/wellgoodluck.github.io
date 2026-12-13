@@ -14,6 +14,12 @@ out: index
 <li><a href="/tools/take-home-per-hour.html">What Do I Take Home per Hour?</a><span class="th">Your take-home pay, hours and commute: what you keep for each hour given to work, and what something costs in hours of it.</span></li>
 </ul>
 
+## A small business
+
+<ul class="tools-list">
+<li><a href="/tools/paying-for-leads.html">Does Paying for Leads Pay for Itself?</a><span class="th">What you paid a lead service in a month, the leads and the jobs you booked: what leads cost for each job, and what's left to pay you for the work.</span></li>
+</ul>
+
 ## Borrowing
 
 <ul class="tools-list">

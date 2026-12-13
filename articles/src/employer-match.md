@@ -8,7 +8,7 @@ more_tools: take-home-per-hour
 ---
 
 <div class="mt-mount" data-tool="match"><p class="rb-noscript">This tool needs JavaScript. The section How it's worked out, below, explains the arithmetic.</p></div>
-<script src="../assets/moneytools.js?v=20261109"></script>
+<script src="../assets/moneytools.js?v=20261213b"></script>
 
 ## How it's worked out
 

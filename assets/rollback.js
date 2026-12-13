@@ -266,10 +266,13 @@
       /* shown only while the bar is stuck to the bottom of the screen, i.e. while the results are below it (Nov 8: it
          could float mid-screen for a short stretch of scrolling) */
       var H = window.innerHeight, top = $("rb-h").getBoundingClientRect().top, stuck = $("rb-sum").parentNode.getBoundingClientRect().top >= H - 1;
-      $("rb-sum").classList.toggle("off", !(top < H - 90 && stuck));
+      var sum = $("rb-sum");   /* Dec 13: never hide the bar while it has keyboard focus (tabbing onto it scrolled the page and hid it) */
+      sum.classList.toggle("off", !(top < H - 90 && stuck) && document.activeElement !== sum);
     });
   }
   window.addEventListener("scroll", place, { passive: true });
+  $("rb-sum").addEventListener("focus", place);   /* focus can land while the bar is still fading out */
+  $("rb-sum").addEventListener("blur", place);
   window.addEventListener("resize", place);
   function renumber() {
     var rows = $("rb-list").querySelectorAll(".rb-line");

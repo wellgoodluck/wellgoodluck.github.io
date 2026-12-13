@@ -7,7 +7,7 @@ kind: tool
 ---
 
 <div class="mr-mount" data-tool="myrate"><p class="rb-noscript">This tool needs JavaScript. The section How it's worked out, below, explains the arithmetic, and Sources links to the figures.</p></div>
-<script src="../assets/myrate.js?v=20261119"></script>
+<script src="../assets/myrate.js?v=20261213b"></script>
 
 ## How it's worked out
 

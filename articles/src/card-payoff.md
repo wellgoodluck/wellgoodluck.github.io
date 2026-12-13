@@ -7,7 +7,7 @@ kind: tool
 ---
 
 <div class="mt-mount" data-tool="card"><p class="rb-noscript">This tool needs JavaScript. The section How it's worked out, below, explains the arithmetic.</p></div>
-<script src="../assets/moneytools.js?v=20261109"></script>
+<script src="../assets/moneytools.js?v=20261213b"></script>
 
 ## How it's worked out
 

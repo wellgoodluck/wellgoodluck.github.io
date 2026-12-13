@@ -8,7 +8,7 @@ more_tools: savings-growth
 ---
 
 <div class="mt-mount" data-tool="rate"><p class="rb-noscript">This tool needs JavaScript. The section How it's worked out, below, explains the arithmetic.</p></div>
-<script src="../assets/moneytools.js?v=20261111"></script>
+<script src="../assets/moneytools.js?v=20261213b"></script>
 
 ## How it's worked out
 

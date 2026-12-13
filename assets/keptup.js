@@ -181,10 +181,13 @@
     requestAnimationFrame(function () {
       queued = false;
       var H = window.innerHeight, top = $("ku-h").getBoundingClientRect().top, stuck = $("ku-sum").parentNode.getBoundingClientRect().top >= H - 1;
-      $("ku-sum").classList.toggle("off", !(top < H - 90 && stuck));
+      var sum = $("ku-sum");   /* Dec 13: never hide the bar while it has keyboard focus (tabbing onto it scrolled the page and hid it) */
+      sum.classList.toggle("off", !(top < H - 90 && stuck) && document.activeElement !== sum);
     });
   }
   window.addEventListener("scroll", place, { passive: true });
+  $("ku-sum").addEventListener("focus", place);   /* focus can land while the bar is still fading out */
+  $("ku-sum").addEventListener("blur", place);
   window.addEventListener("resize", place);
   $("ku-sum").addEventListener("click", function (e) { e.preventDefault(); $("ku-out").scrollIntoView({ block: "start" }); $("ku-out").focus({ preventScroll: true }); });
   function fromHash() {

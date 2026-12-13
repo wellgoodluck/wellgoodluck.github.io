@@ -7,7 +7,7 @@ kind: tool
 ---
 
 <div class="ku-mount" data-src="/data/tool-prices.json"><p class="rb-noscript">This tool needs JavaScript. The section How it's worked out, below, explains the arithmetic, and Sources links to the figures.</p></div>
-<script src="../assets/keptup.js?v=20261108"></script>
+<script src="../assets/keptup.js?v=20261213b"></script>
 
 ## How it's worked out
 

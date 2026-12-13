@@ -1,5 +1,5 @@
-/* The Money Traps tools (Nov 9, 2026; revised after review), the payment tool (Nov 11), the savings tool (Nov 19) and the
-   take-home tool (Nov 19): one script for seven calculators, each mounted on <div class="mt-mount" data-tool="card|car|plan|match|rate|save|hour">. Nothing the reader types is stored or sent; the page makes no
+/* The Money Traps tools (Nov 9, 2026; revised after review), the payment tool (Nov 11), the savings tool (Nov 19), the
+   take-home tool (Nov 19) and the leads tool (Dec 13): one script for eight calculators, each mounted on <div class="mt-mount" data-tool="card|car|plan|match|rate|save|hour|leads">. Nothing the reader types is stored or sent; the page makes no
    requests. A link with the numbers is built only when the reader asks for one, and it carries them after "#", which
    browsers never send to a server. Styles: the shared calculator box (.rb, .ku layout) in assets/site.css, plus .mt. */
 (function () {
@@ -569,11 +569,92 @@
     post: function (R) { $("mt-convout").textContent = R.err ? "" : this.conv || ""; }
   };
 
+  /* 8. Paying for leads (Dec 13, 2026; revised after two UX reviews, Dec 13) */
+  function repeatPhrase(b) {
+    var n = Math.round(1 / b);
+    if (b < 1 && Math.abs(1 / b - n) < 1e-9) return "1 repeat job every " + n + " years";
+    return num(b) + (b === 1 ? " repeat job" : " repeat jobs") + " a year";
+  }
+  T.leads = {
+    h: "Work out what leads cost for each job you book",
+    maxNames: 2,
+    shareHint: "The link carries your lead spending, job prices and costs, so anyone who opens it will see them.",
+    fields: [
+      { id: "mt-lp", key: "p", label: "What you paid for leads in a month", pre: "$", ex: 600, name: "what you paid", cls: "rb-wide", hint: "Last month's bill or a typical month's, whether the service charges for each lead, a set amount or by the click. Use the same month for the leads and jobs below. A yearly membership goes under More detail." },
+      { id: "mt-ln", key: "l", label: "New leads you got", ex: 12, name: "the leads", hint: "Requests, calls or messages from new customers that the service sent that month." },
+      { id: "mt-jw", key: "w", label: "Jobs you booked from them", ex: 3, name: "the jobs booked", hint: "Count each new customer once, even if the work comes later." },
+      { id: "mt-jr", key: "r", label: "What a typical job brings in", pre: "$", ex: 600, name: "what a job brings in", cls: "rb-wide" },
+      { id: "mt-jc", key: "c", label: "What the job costs you", pre: "$", ex: 380, name: "the job's costs", cls: "rb-wide", hint: "Parts, materials, helpers' pay and fuel. Leave out your own time, overhead like insurance and the truck, and what you pay for leads." },
+      { id: "mt-fee", key: "f", label: "Membership or other fees, a year", pre: "$", ex: null, name: "the yearly fees", optional: true, hint: "Some services charge a yearly membership on top of what you pay for leads." },
+      { id: "mt-rep", key: "b", label: "Repeat jobs a new customer brings in a year", ex: null, name: "the repeat jobs", optional: true, hint: "Work that customer brings back without your paying the service again: 1, say, or 0.5 for one every two years." }
+    ],
+    form: function () {
+      var F = this.fields;
+      return field(F[0]) + '<div class="rb-pair mt-pair2">' + field(F[1]) + field(F[2]) + "</div>" +
+        '<div class="rb-pair mt-pair2">' + field(F[3]) + field(F[4]) + "</div>" +
+        '<details id="mt-more"><summary>More detail: yearly fees and repeat customers</summary>' + field(F[5]) + field(F[6]) + "</details>";
+    },
+    notes: '<p class="rb-note">This uses one typical job and one typical month. Leave out leads the service refunded or credited. It doesn\'t count the time spent answering leads that never turn into work.</p>',
+    /* Dec 13: a shared link (or anything typed) with fees or repeat jobs opens More detail, so the figures driving the result are in view */
+    post: function () { var m = $("mt-more"); if (m && !m.open && (($("mt-fee").value || "").trim() || ($("mt-rep").value || "").trim())) m.open = true; },
+    run: function (v) {
+      var paid = v["mt-lp"], L = v["mt-ln"], W = v["mt-jw"], R = v["mt-jr"], C = v["mt-jc"], fee = v["mt-fee"], b = v["mt-rep"], soft = null;
+      if (paid == null || isNaN(paid) || paid < 0) return { err: "Enter what you paid for leads in a month, in dollars, or 0.", f: "mt-lp" };
+      if (paid > 1e6) return { err: "This tool takes up to $1,000,000 a month.", f: "mt-lp" };
+      if (L == null || isNaN(L) || L < 0) return { err: "Enter the number of new leads you got that month, or 0.", f: "mt-ln" };
+      if (L > 10000) return { err: "This tool takes up to 10,000 leads a month.", f: "mt-ln" };
+      if (W == null || isNaN(W) || W < 0) return { err: "Enter the jobs you booked from those leads, or 0.", f: "mt-jw" };
+      if (W > L) return { err: num(W) + (W === 1 ? " job" : " jobs") + " from " + num(L) + (L === 1 ? " lead" : " leads") + " is more jobs than leads. Count only jobs booked from " + (L === 1 ? "that lead." : "those " + num(L) + "."), f: "mt-jw" };
+      if (R == null || !(R > 0) || R > MAX) return { err: "Enter what a typical job brings in, in dollars.", f: "mt-jr" };
+      if (C == null || isNaN(C) || C < 0 || C > MAX) return { err: "Enter what the job costs you, in dollars, or 0.", f: "mt-jc" };
+      if (C > R) return { err: "The job costs " + money(C - R) + " more than it brings in, so no number of jobs can cover what the leads cost. Check the two job figures.", f: "mt-jc" };
+      if (C === R) return { err: "The job leaves nothing after its costs, so no number of jobs can cover what the leads cost. Check the two job figures.", f: "mt-jc" };
+      if (isNaN(fee) || (fee != null && (fee < 0 || fee > MAX))) { soft = { err: "Enter the yearly fees in dollars, or leave it blank. The result leaves them out for now.", f: "mt-fee", open: true }; fee = null; }
+      if (isNaN(b) || (b != null && b < 0)) { soft = soft || { err: "Enter the repeat jobs as a number, like 1, or leave it blank. The result leaves them out for now.", f: "mt-rep", open: true }; b = null; }
+      else if (b != null && b > 100) { soft = soft || { err: "This tool takes up to 100 repeat jobs a year. The result leaves them out for now.", f: "mt-rep", open: true }; b = null; }
+      var spend = paid + (fee || 0) / 12, prof = R - C, perLead = L > 0 ? paid / L : null;
+      var paidSub = cash(paid) + " paid" + (fee ? " plus " + cash(fee / 12) + " a month of yearly fees" : "") + (perLead != null && perLead > 0 ? " · " + cash(perLead) + " a lead" : "");
+      var jobSub = "out of " + money(prof) + " left on a job (" + money(R) + " brought in, " + money(C) + " to do it)";
+      var noRep = b ? ", not counting repeat work" : "";
+      if (spend === 0) {
+        var l0 = "With nothing paid for leads, each job leaves its full " + money(prof) + " after costs" + (W > 0 ? ": " + money(W * prof) + " a month from " + num(W) + (W === 1 ? " job." : " jobs.") : ".");
+        return { lead: l0, sum: money(prof) + " a job after costs", res: '<dl class="rb-res">' + row("Left on a job after its costs", money(prof), money(R) + " brought in, " + money(C) + " to do it") + "</dl>", spoken: l0, soft: soft };
+      }
+      var needJobs = Math.ceil(spend / prof - 1e-9), lead, sum, rows;
+      if (W === 0) {
+        lead = (L === 0 ? "With no leads sent, the " : "With no jobs booked, the ") + money(spend) + " paid for leads bought no work. It takes " + needJobs + (needJobs === 1 ? " job" : " jobs") + " a month, at " + money(prof) + " each after costs, to cover it.";
+        rows = row("Paid for leads, a month", money(spend), (fee ? cash(paid) + " plus " + cash(fee / 12) + " a month of yearly fees · " : "") + (L === 0 ? "no leads sent" : "no jobs booked from " + num(L) + (L === 1 ? " lead" : " leads"))) +
+          row("Jobs a month to cover the leads", String(needJobs), "at " + money(prof) + " left on each job after its costs");
+        return { lead: lead, sum: (L === 0 ? "No leads sent · " : "No jobs booked · ") + money(spend) + " paid", res: '<dl class="rb-res">' + rows + "</dl>", spoken: lead, soft: soft };
+      }
+      var perJob = spend / W, net = W * prof - spend, keep = prof - perJob;
+      var even = Math.abs(net) < 1;
+      var one = W === 1, keepR = Math.round(keep), aboutJob = !one && Math.abs(keep - keepR) >= 0.005 ? "about " : "";
+      if (even) lead = "Each job's " + money(perJob) + " in leads uses up the " + money(prof) + " the job leaves after its costs, so nothing is left for overhead or to pay you for the work.";
+      else if (net > 0) lead = "Each job you book costs " + money(perJob) + " in leads, out of the " + money(prof) + " the job leaves after its costs. That leaves " + (one ? money(keep) + " from the one job" : aboutJob + money(keep) + " a job, " + money(net) + " a month,") + " for overhead and to pay you for the work.";
+      else lead = "Each job you book costs " + money(perJob) + " in leads, more than the " + money(prof) + " the job leaves after its costs. After their costs, the jobs leave " + money(-net) + " a month less than the leads cost.";
+      rows = row("Left after leads, a month", even ? "$0" : money(net), (one ? "from 1 job" : money(keep) + " a job") + noRep);   /* Tom, Dec 13: a loss shows a minus sign */
+      rows += row("Leads cost for each job booked", money(perJob), paidSub + " · " + num(W) + " of your " + num(L) + " leads booked · " + jobSub);
+      if (even) needJobs = W;                                      /* within a dollar of even: the jobs booked cover it */
+      var diff = needJobs - W;
+      rows += row("Jobs a month to cover the leads", String(needJobs), (diff > 0 ? diff + " more than you booked" : "you booked " + num(W)) + noRep);
+      sum = even ? "Leads use up all " + money(prof) + " a job leaves" : (net > 0 ? money(net) + " a month left" : money(-net) + " a month short") + " · " + money(perJob) + " in leads per job";
+      if (b) {
+        var yr = W * prof * (1 + b) - spend, rp = repeatPhrase(b);
+        lead += " " + (yr >= 0 ? "Counting " : "Even counting ") + rp + " from each new customer, the jobs from these leads leave " + money(Math.abs(yr)) + (yr >= 0 ? " more" : " less") + " than the leads cost, over the next year.";
+        rows += row("Over a year, with repeat work", money(yr), rp + " from each new customer");
+        sum = (even ? "Even after leads" : net > 0 ? money(net) + " a month left" : money(-net) + " a month short") + " · with repeat work, " + money(Math.abs(yr)) + (yr >= 0 ? " ahead" : " behind") + " over a year";
+      }
+      return { lead: lead, sum: sum, res: '<dl class="rb-res">' + rows + "</dl>", spoken: lead, soft: soft };
+    }
+  };
+
   /* ---------- wiring ---------- */
   var Tool = T[which];
   if (!Tool) return;
   var kind = Tool.kinds ? Object.keys(Tool.kinds)[0] : null, timer = null, lastEx = "", applied = "";
   mount.innerHTML = shell(Tool.h, Tool.form(), typeof Tool.notes === "function" ? Tool.notes(Tool.fields) : Tool.notes);
+  if (Tool.shareHint) { var shH = mount.querySelector("#mt-share .rb-hint"); if (shH) shH.textContent = Tool.shareHint; }   /* Dec 13: a tool's own share warning */
   var SEL = Tool.selects || [];
   /* each box is described by its own hint, plus any shared hint (the kind hint, the match formula hint) */
   Tool.fields.forEach(function (f) { f.desc0 = [f.hint ? f.id + "-h" : "", f.desc || "", Tool.kinds && f.id === "mt-amt" ? "mt-kh" : ""].join(" ").trim(); });
@@ -636,10 +717,13 @@
     requestAnimationFrame(function () {
       queued = false;
       var H = window.innerHeight, top = $("mt-h").getBoundingClientRect().top, stuck = $("mt-sum").parentNode.getBoundingClientRect().top >= H - 1;
-      $("mt-sum").classList.toggle("off", !(top < H - 90 && stuck));
+      var sum = $("mt-sum");   /* Dec 13: never hide the bar while it has keyboard focus (tabbing onto it scrolled the page and hid it) */
+      sum.classList.toggle("off", !(top < H - 90 && stuck) && document.activeElement !== sum);
     });
   }
   window.addEventListener("scroll", place, { passive: true });
+  $("mt-sum").addEventListener("focus", place);   /* focus can land while the bar is still fading out */
+  $("mt-sum").addEventListener("blur", place);
   window.addEventListener("resize", place);
   $("mt-sum").addEventListener("click", function (ev) { ev.preventDefault(); $("mt-out").scrollIntoView({ block: "start" }); $("mt-out").focus({ preventScroll: true }); });
 

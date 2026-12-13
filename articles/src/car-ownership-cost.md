@@ -8,7 +8,7 @@ more_tools: take-home-per-hour
 ---
 
 <div class="cc-mount" data-tool="own"><p class="rb-noscript">This tool needs JavaScript. The section How it's worked out, below, explains the arithmetic, and Sources links to the figures.</p></div>
-<script src="../assets/carcost.js?v=20261119"></script>
+<script src="../assets/carcost.js?v=20261213b"></script>
 
 ## How it's worked out
 
