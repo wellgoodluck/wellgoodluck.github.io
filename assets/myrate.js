@@ -26,7 +26,7 @@
     { k: "groc", label: "Groceries", nm: "groceries" },
     { k: "eat", label: "Eating out", nm: "eating out", hint: "Restaurants, takeout and delivery." },
     { k: "gas", label: "Gasoline", nm: "gasoline" },
-    { k: "carins", label: "Car insurance", nm: "car insurance", pre: 1, hint: "Your renewal notice shows the last premium. A year ago starts at what the national price change implies; replace it with yours." },
+    { k: "carins", label: "Car insurance", nm: "car insurance", pre: 1, hint: "Your renewal notice shows the last premium. A year ago starts at what the national price change implies; replace it with yours.", hint0: "Your renewal notice shows the last premium, and last year's notice shows what you paid then." },
     { k: "med", label: "Doctor, dentist and prescriptions", nm: "doctor, dentist and prescriptions", hint: "What you pay yourself. Put insurance premiums in a line of your own." },
     { k: "all", label: "Everything else", nm: "everything else", hint: "Household goods, personal care, subscriptions, gifts, and anything without a line." },
     { k: "pgas", label: "Natural gas", nm: "natural gas", more: 1 },
@@ -41,10 +41,12 @@
     { k: "own2", label: "Your own line", nm: "your own line", more: 1, own: "need", named: 1 },
     { k: "own3", label: "Your own line", nm: "your own line", more: 1, own: "need", named: 1 }
   ];
-  L.forEach(function (l) { if (!l.own && typeof P[l.k] !== "number") l.own = "need"; });   /* no national figure this month */
+  L.forEach(function (l) { if (!l.own && typeof P[l.k] !== "number") { l.own = "need"; if (l.hint0) l.hint = l.hint0; } });   /* no national figure this month; Dec 13: hint0 is the hint for then */
   var KINDS = [["r", "I rent"], ["m", "I have a mortgage"], ["o", "I own outright"]];
   var BASE = { elec: 150, groc: 600, eat: 350, gas: 200, carins: 190, med: 150, all: 1000 };
   var EX = { r: Object.assign({ rent: 1500 }, BASE), m: Object.assign({ mort: 1800, ptax: 450, "ptax-a": 430 }, BASE), o: Object.assign({ ptax: 450, "ptax-a": 430 }, BASE) };
+  /* Dec 13: an example line with no national figure this month would open on its "year ago too" error, so it starts blank */
+  L.forEach(function (l) { if (l.own === "need" && BASE[l.k] != null) ["r", "m", "o"].forEach(function (k) { delete EX[k][l.k]; }); });
   var kind = "r", timer = null, lastEx = "", applied = "";
   var AUTO = {};                                                 /* Nov 19: a "pre" line's year-ago box still holds the national figure */
   L.forEach(function (l) { if (l.pre && !l.own) AUTO[l.k] = true; else delete l.pre; });

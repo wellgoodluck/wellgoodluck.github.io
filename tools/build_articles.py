@@ -1287,6 +1287,10 @@ def myrate_tool_attrs():
         return ""
     missing = [k for k in fg.MYRATE_LINES if k not in ch]
     core = [k for k in ("all", "rent", "elec", "groc", "eat", "gas", "carins", "med") if k not in ch]
+    if core and "all" in ch and fg.myrate_gap_month(ym):   # Dec 13: a line BLS has no year-ago month for asks the reader
+        print(f"tools: inflation tool: no national figure for {', '.join(core)} to {ym} (BLS never collected the year-ago "
+              f"month); those lines ask for the reader's own year-ago amount")
+        core = []
     if core:                                                    # the shown lines must all have a figure, or the tool says so
         print(f"tools: WARNING inflation tool left without figures (no {', '.join(core)} to {ym}); it says the figures didn't load")
         return ""

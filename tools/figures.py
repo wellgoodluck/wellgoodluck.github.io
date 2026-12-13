@@ -1349,6 +1349,15 @@ MYRATE_LINES = {
 }
 
 
+# Months BLS never collected (most prices in October 2025, some, car insurance among them, in November 2025).
+MYRATE_NO_YEAR_AGO = {"2025-10", "2025-11"}
+
+
+def myrate_gap_month(ym):
+    """True when a 12-month change for `ym` would compare with a month BLS never collected."""
+    return f"{int(ym[:4]) - 1}{ym[4:]}" in MYRATE_NO_YEAR_AGO
+
+
 def myrate_lines(D):
     """(YYYY-MM, {line: percent}): one month for every line, the latest that prices overall ("all") and every line still
     current (within three months of prices overall) can compare with a year earlier. A line with no figure that month is
@@ -1361,7 +1370,11 @@ def myrate_lines(D):
     if "all" not in ch:
         raise KeyError("no 12-month change in cpi_nsa")
     top = max(ch["all"])
-    current = [max(c) for k, c in ch.items() if _months_apart(max(c), top) <= 3]
+    # Dec 13, 2026: a line with no change for `top` only because BLS never collected its year-ago month (the 2025
+    # shutdown) doesn't hold the other lines back; it's left out that month and asks for the reader's own amount.
+    ago = f"{int(top[:4]) - 1}{top[4:]}"
+    held = {k: c for k, c in ch.items() if top in c or not (myrate_gap_month(top) and ago not in c)}
+    current = [max(c) for k, c in held.items() if _months_apart(max(c), top) <= 3]
     m = max(ym for ym in ch["all"] if ym <= min(current))
     return m, {k: c[m] for k, c in ch.items() if m in c}
 

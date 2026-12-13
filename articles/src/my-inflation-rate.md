@@ -13,7 +13,7 @@ kind: tool
 
 For each line, the tool takes what you spend now and works out what the same things cost a year earlier. It uses that line's national price index from the Bureau of Labor Statistics, or your own year-ago amount where you give one. Your rate is the change in the total. The national figure works the same way, weighting each kind of spending by what the average household spends on it. Here the weights are yours.
 
-The national figures cover the 12 months to {{fig myrate_month else="September 2026"}}, the latest the Bureau can compare with a year earlier. October 2025 prices were never collected during the federal shutdown, so there's no 12-month figure for October 2026. The figures aren't seasonally adjusted, like the Bureau's own 12-month figures.{{due 2027-01-15 "inflation tool: once the tool's month is well past October 2026, the sentence about the October 2025 gap can go"}}
+The national figures cover the 12 months to {{fig myrate_month else="September 2026"}}, the latest the Bureau can compare with a year earlier. October 2025 prices were never collected during the federal shutdown, so there's no 12-month figure for October 2026. Car insurance prices weren't collected in November 2025 either, so for November 2026 that line asks for what you paid a year ago. The figures aren't seasonally adjusted, like the Bureau's own 12-month figures.{{due 2027-01-15 "inflation tool: once the tool's month is well past November 2026, the two sentences about the October and November 2025 gaps can go"}}
 
 Internet service, property tax and home insurance use only your own figures: the site doesn't carry a national figure for them.
 
