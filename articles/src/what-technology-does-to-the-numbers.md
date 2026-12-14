@@ -2,7 +2,7 @@
 title: What Technology Does to the Numbers, and When
 dek: Steam, electricity, computers and now AI have all arrived the same way: a surge of investment, a long wait, and then a productivity line that moves. The wait is the part nobody prices in.
 date: 2026-10-28
-updated: 2026-11-09
+updated: 2026-12-14
 explains: productivity_growth
 explains_hook: why output per hour is where a new technology finally shows
 ---
@@ -33,7 +33,7 @@ The dot-com bubble sits in the middle of that stretch, and the sequence matters.
 
 By the same measures, the AI wave is in its investment phase. Spending on AI-specific data centers, chips and networking reached roughly 0.8% of GDP in early 2026, with all computing infrastructure near 1.5%, about double its share in the 2010s, and it has been the largest single contributor to growth in business investment for two years. That is the dot-com shape: the building is visible in GDP now, as the fiber was.
 
-The productivity line is where the question sits. Output per hour rose [2.1% over the year to the third quarter of 2026](https://www.bls.gov/news.release/archives/prod2_11052026.htm), better than the 2010s average but inside the range of ordinary cyclical swings, and the Bureau of Labor Statistics does not and cannot attribute any of it to a technology. The pattern of the earlier waves says that is normal: a decade or more between the investment and the reorganization, with the gains arriving when work is rebuilt around the tool, not when the tool is bought. It also says the gains, when they come, do not announce which technology produced them. {{due 2026-12-08 "Q3 Productivity and Costs (revised): the 2.1% over the year to the third quarter"}}
+The productivity line is where the question sits. Output per hour rose [2.4% over the year to the third quarter of 2026](https://www.bls.gov/news.release/archives/prod2_12082026.htm), better than the 2010s average but inside the range of ordinary cyclical swings, and the Bureau of Labor Statistics does not and cannot attribute any of it to a technology. The pattern of the earlier waves says that is normal: a decade or more between the investment and the reorganization, with the gains arriving when work is rebuilt around the tool, not when the tool is bought. It also says the gains, when they come, do not announce which technology produced them. {{due 2027-02-05 "Q4 Productivity and Costs (preliminary, Feb 4): the 2.4% over the year to the third quarter"}}
 
 Two things are different this time, and both are argued below. The investment is concentrated in a handful of companies rather than spread across an industry, which makes the financing bubble, if it is one, more concentrated too. And the technology's claimed effect is on the kind of work, office and professional, that the earlier waves mostly left alone.
 

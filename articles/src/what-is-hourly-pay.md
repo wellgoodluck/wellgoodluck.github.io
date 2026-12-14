@@ -2,7 +2,7 @@
 title: What Hourly Pay Measures, and Why the Average Can Mislead
 dek: The pay figure in each jobs report is an average, and an average can rise when nobody gets a raise. Its fastest growth since 1981 came in the spring of 2020, when millions of low-paid workers lost their jobs.
 date: 2026-10-29
-updated: 2026-10-30
+updated: 2026-12-14
 kind: concept
 tile: pay
 label: Hourly pay
@@ -19,7 +19,7 @@ The average height of a room. If the shortest people walk out, the average rises
 
 ## How it reaches your kitchen table
 
-**Your raise: against prices.** A raise is only as good as what it buys. In {{fig pay_cpi_month}} hourly pay was up {{fig pay_cpi_pay}} from a year earlier and prices {{fig pay_cpi_cpi}}, {{fig pay_cpi_buys}}. (The Bureau of Labor Statistics' own calculation for September 2026, which uses the price index for wage earners, puts the drop at 0.6%.) {{due 2026-12-10 "BLS Real Earnings for November: the BLS figure in parentheses (October's release, Nov 10, had no over-the-year figure because October 2025 CPI was never collected)"}} {{fig real_wage_run else="That gap has been below zero every month since April"}}. The almanac draws it as "real wage growth" on the [hourly pay chart](../chart.html?id=pay&ov=cpi_on_pay,real_wages); [real vs. nominal](real-vs-nominal.html) explains why it is the number that matters.
+**Your raise: against prices.** A raise is only as good as what it buys. In {{fig pay_cpi_month}} hourly pay was up {{fig pay_cpi_pay}} from a year earlier and prices {{fig pay_cpi_cpi}}, {{fig pay_cpi_buys}}. (The Bureau of Labor Statistics' own calculation for November 2026, which uses the price index for wage earners, puts the drop at 0.2%.) {{due 2027-01-14 "BLS Real Earnings for December (Jan 13): the BLS figure in parentheses (production and nonsupervisory, CPI-W)"}} {{fig real_wage_run else="That gap has been below zero every month since April"}}. The almanac draws it as "real wage growth" on the [hourly pay chart](../chart.html?id=pay&ov=cpi_on_pay,real_wages); [real vs. nominal](real-vs-nominal.html) explains why it is the number that matters.
 
 **Your next job: through the switch.** People who change jobs usually get bigger raises than people who stay, and the gap is a running measure of how hard employers are competing. In September, by the Atlanta Fed's count, people who had switched were getting raises of 4.7% a year and people who stayed 3.4%. In mid-2022 switchers were getting 8.6%, the most since the series began in 1997. The gap between the two closed entirely from mid-2024 to mid-2025, when moving paid no more than staying, and has since reopened to about its 2019 size. What hasn't come back is the moving itself: about a fifth fewer workers quit each month than in 2019.
 

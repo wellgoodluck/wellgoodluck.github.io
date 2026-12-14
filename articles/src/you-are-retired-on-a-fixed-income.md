@@ -2,7 +2,7 @@
 title: You're Retired on a Fixed Income
 dek: Inflation is the number that reaches you first and hardest, and the raise that answers it arrives a year late. The Fed reaches your savings in days.
 date: 2026-10-28
-updated: 2026-12-07
+updated: 2026-12-14
 kind: path
 order: 3
 also: Social Security, seniors
@@ -34,7 +34,7 @@ Two other things about the formula. The index is for wage earners, who spend les
 
 ## The Fed, through your cash
 
-Savings accounts, money market funds and short-term Treasury bills follow the Fed funds rate within days of a decision, in both directions. From 2009 to 2015 and again in 2020–21, cash earned nothing while prices rose; from 2023 on it has earned a real return for the first time since 2007. The Fed's September 2026 hike, its only one this year, raised it again. That makes the Fed's decisions the most immediate number on this page for anyone holding cash, with one caveat: the large traditional banks barely passed the increases on, and the gap between an account paying 0.01% and one paying near the Fed funds rate is a choice of bank, not a market condition. [The Fed funds rate](what-is-the-fed-funds-rate.html) has the order in which everything else follows. {{check real_fed_funds.value > 0 "cash earns a real return"}} {{due 2026-12-10 "FOMC decision of December 9: 'its only one this year'"}}
+Savings accounts, money market funds and short-term Treasury bills follow the Fed funds rate within days of a decision, in both directions. From 2009 to 2015 and again in 2020–21, cash earned nothing while prices rose; from 2023 on it has earned a real return for the first time since 2007. The Fed's hikes in September and December 2026 raised it again. That makes the Fed's decisions the most immediate number on this page for anyone holding cash, with one caveat: the large traditional banks barely passed the increases on, and the gap between an account paying 0.01% and one paying near the Fed funds rate is a choice of bank, not a market condition. [The Fed funds rate](what-is-the-fed-funds-rate.html) has the order in which everything else follows. {{check real_fed_funds.value > 0 "cash earns a real return"}}
 
 ## The 10-year, through bonds
 

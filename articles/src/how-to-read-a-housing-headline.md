@@ -34,7 +34,7 @@ A house sale is counted the same way. A contract is signed, and a month or two l
 
 {{figure kind=bars title="Three medians for September 2026" rows="Existing homes, NAR=417500;New houses, Census Bureau=400400;All sales Redfin tracks=393895" fmt="${v,}" caption="Each is the middle price of a different set of sales. None is the price of a particular house." source="NAR; Census Bureau; Redfin"}}
 
-{{due 2026-12-20 "Refresh the September 2026 examples with the latest month from NAR, the Census Bureau and Redfin, or mark them as an example month"}}
+{{due 2026-12-28 "Refresh the September 2026 examples with November from NAR (Dec 9), Redfin (Dec 8) and the Census Bureau (Dec 23), so all three medians are one month; or mark them as an example month. September has since been revised (Census: 614,000, $392,600, 9.3 months)"}}
 
 ## Where the analogy breaks
 

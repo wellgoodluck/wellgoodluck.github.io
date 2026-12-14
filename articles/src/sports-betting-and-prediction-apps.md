@@ -2,6 +2,7 @@
 title: The Bet Is Priced to Lose: Sports Betting and Prediction Apps
 dek: Betting on your phone is legal in most states now, and some prediction apps take bets at 18. How the price of every bet is built to cost you a little, what that adds up to over a season, and the fight over who should regulate it.
 date: 2026-11-09
+updated: 2026-12-14
 kind: concept
 label: Sports betting and prediction apps
 hook: the bet that's priced to lose
@@ -60,7 +61,7 @@ In 2018 the Supreme Court struck down a federal law that had kept most states fr
 
 **The research.** A study by researchers at UCLA, USC and Harvard, using credit records for about 4.4 million people, found that in states that allowed online betting, bankruptcies became as much as 25% to 30% more likely, with smaller increases in debt collections and late payments on cards and car loans. A study of about 184,000 households published in the *Journal of Financial Economics* found that after online betting became legal, households put less money into investment accounts, and that households with little savings were hit hardest, adding credit-card debt. A 2026 study for the Massachusetts Gaming Commission, based on interviews with 62 young adults, found that many saw betting as low-risk fun and thought of themselves and their friends as largely immune to its risks.
 
-**The prediction-market fight.** Prediction apps say their sports contracts are federally regulated financial products, so state gambling laws, including age limits and taxes, don't apply. States say they are sports bets by another name. Since April 2026 the CFTC has sued 10 states, starting with Arizona, Connecticut and Illinois, to stop them from enforcing their gambling laws against the apps. In July, 44 state attorneys general told the CFTC that its proposed rules for these markets went beyond its legal authority. Federal appeals courts have split. The Third Circuit sided with Kalshi in April 2026, and the Ninth and Sixth Circuits sided with Nevada, Ohio and Tennessee in August and September. In September, New Jersey asked the Supreme Court to settle the question, with 39 other states and D.C. supporting it. As of November 9 the Court had not decided whether to hear the case; Kalshi's response is due December 7.
+**The prediction-market fight.** Prediction apps say their sports contracts are federally regulated financial products, so state gambling laws, including age limits and taxes, don't apply. States say they are sports bets by another name. Since April 2026 the CFTC has sued 12 states, starting with Arizona, Connecticut and Illinois and most recently Arkansas and Louisiana in November, to stop them from enforcing their gambling laws against the apps. In July, 44 state attorneys general told the CFTC that its proposed rules for these markets went beyond its legal authority. Federal appeals courts have split. The Third Circuit sided with Kalshi in April 2026, and the Ninth and Sixth Circuits sided with Nevada, Ohio and Tennessee in August and September. In September, New Jersey asked the Supreme Court to settle the question, with 39 other states and D.C. supporting it. Kalshi filed its response on December 7, asking the Court not to take the case yet; as of December 14 the Court had not decided whether to hear it ([Supreme Court docket](https://www.supremecourt.gov/docket/docketfiles/html/public/26-299.html)).
 
 **Supporters of legal, regulated betting** argue that people were already betting with offshore sites and bookies, and that legal apps bring consumer protections, limits, identity checks and tax revenue: states collected about $3.7 billion in 2025. They say most bettors wager small amounts for fun, and adults should be free to spend their money as they choose. Prediction-market companies add that their exchanges are open to anyone 18 or older, like a stock exchange; that the exchange doesn't win when you lose, because it earns fees whichever side wins; that one federal rulebook is better than 50 state ones; and that Kalshi added a $2,500 monthly deposit limit for users under 21 in October 2026.
 
@@ -80,7 +81,8 @@ These rules are changing quickly. This page reflects them as of November 9, 2026
 - [Kalshi fee schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf)
 - [Covers, Kalshi's limits for users under 21, October 27, 2026](https://www.covers.com/industry/kalshi-adds-deposit-limits-trading-alerts-for-users-under-21-oct-27-2026)
 - [Covers, sportsbooks and states ending credit-card deposits, May 2026](https://www.covers.com/industry/us-sports-betting-credit-card-funding-bans-operators-trend-may-2026)
-- [CFTC, lawsuit against Utah (its 10th state), October 2026](https://www.cftc.gov/PressRoom/PressReleases/9315-26)
+- [CFTC, lawsuit against Utah (its 10th state), October 2026](https://www.cftc.gov/PressRoom/PressReleases/9315-26), and [against Louisiana (its 12th), November 13, 2026](https://www.cftc.gov/PressRoom/PressReleases/9326-26)
+- [Supreme Court, docket No. 26-299](https://www.supremecourt.gov/docket/docketfiles/html/public/26-299.html)
 - [The Block, 44 state attorneys general on the CFTC's proposed rules, July 2026](https://www.theblock.co/news/regulation/2026-07-29-state-attorneys-general-cftc-letter-prediction-markets-410013)
 - [Holland & Knight, the Third Circuit's April 2026 ruling](https://www.hklaw.com/en/insights/publications/2026/04/federal-appeals-court-cftc-jurisdiction-over-sports-event-contracts)
 - [Nevada Gaming Control Board, the Ninth Circuit's August 28, 2026 ruling](https://gaming.nv.gov/siteassets/content/about/press-release/ninth-circuit-rules-in-favor-of-nevada.pdf)
@@ -91,4 +93,4 @@ These rules are changing quickly. This page reflects them as of November 9, 2026
 - [National Council on Problem Gambling, 1-800-MY-RESET](https://www.ncpgambling.org/news/1-800-my-reset-announcement/)
 - Worked example computed by the site
 
-{{due 2026-12-15 "Supreme Court No. 26-299 (New Jersey v. Kalshi): check whether the Court agreed to hear it, and recheck the CFTC suits and rules"}}
+{{due 2027-01-12 "Supreme Court No. 26-299 (New Jersey v. Kalshi): earliest conference about Jan 8; did the Court agree to hear it? Also No. 26-344 (Nevada), the CFTC suits (12 states as of Dec 14) and its Dec 9 final rule on public-interest determinations (effective about Feb 7)"}}

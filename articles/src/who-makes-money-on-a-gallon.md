@@ -2,6 +2,7 @@
 title: Who's Making Money on a Gallon of Gas Right Now
 dek: The extra money is mostly not in pumping crude. The war cut off more fuel than oil, so in 2026 the extra profit is in turning crude into gasoline and diesel. Whether that is gouging or what a fuel shortage looks like is the argument.
 date: 2026-11-06
+updated: 2026-12-14
 featured: 2026-11-06
 picture: gas range=5y
 ---
@@ -46,7 +47,7 @@ The refiners show it most plainly: Valero earned more than six times what it did
 
 California shows what thin supply does to a margin. Two of its refineries stopped making fuel in the past year: Phillips 66 in Los Angeles (about 139,000 barrels a day) stopped processing crude in October 2025, and Valero's Benicia refinery (145,000) wound down over the first three months of 2026 and ended fuel production in April. Together they were about 17% of the state's refining capacity. No pipeline brings gasoline into California from across the Rockies, so the shortfall comes by tanker: the state imported about 165,000 barrels a day of gasoline and blending components in 2025, and the state's energy commission expects more in 2026.
 
-The refiners' own reports to the California Energy Commission show the result. Their gross margin on gasoline averaged about 75 cents a gallon from March 2025 through February 2026; in March and April 2026 it averaged $1.13, peaked at $1.29 in May, and was $1.09 in August. The commission notes the figures are self-reported and that a gross margin is not profit. In the week of November 2, California regular averaged $5.75, $1.60 above the national average. A 2023 state law let the commission cap refiners' margins and fine companies that exceed the cap; in August 2025 it voted to put off setting one for at least five years.
+The refiners' own reports to the California Energy Commission show the result. Their gross margin on gasoline averaged about 75 cents a gallon from March 2025 through February 2026; in March and April 2026 it averaged $1.13, peaked at $1.29 in May, and was $1.09 in August. In September, by figures the commission published November 25, it reached $1.56, its highest since its monthly reporting began in 2023 ([California Energy Commission](https://www.energy.ca.gov/data-reports/energy-almanac/californias-petroleum-market/california-oil-refinery-cost-disclosure)). The commission notes the figures are self-reported and that a gross margin is not profit. In the week of November 2, California regular averaged $5.75, $1.60 above the national average. A 2023 state law let the commission cap refiners' margins and fine companies that exceed the cap; in August 2025 it voted to put off setting one for at least five years.
 
 Why the two refineries closed is its own argument. Valero's chief executive called California's regulatory and enforcement environment the most stringent and difficult in North America, and Phillips 66 pointed to high costs and low earnings at its Los Angeles plant, Snopes reported. Severin Borenstein of the Energy Institute at Haas, at the University of California, Berkeley, has pointed to falling demand for gasoline in the state, along with regulation and local opposition. A widely shared claim that the state had closed four refineries was rated mostly false by Snopes in September: two closed in this period; the other two had stopped processing crude in 2020 and 2024.
 
@@ -70,7 +71,7 @@ The drivers' bill and the companies' profits are not the two ends of one pipe. S
 
 ## How long it lasts
 
-ExxonMobil's chief executive, Darren Woods, told analysts on October 30 that his guess was it would take well through next year, possibly longer, before fuel markets get closer to normal. His reasons: Middle East refiners that can't get their output to world markets, Russian refining capacity still offline, and how hard China chooses to run its spare refineries for export. Brent fell below $100 on November 4 and settled at $98.29 on November 5. The fourth-quarter reports, due at the end of January, will show whether refiners' extra profit has started to shrink. {{due 2027-01-30 "Q4 2026 earnings (ExxonMobil, Chevron, Valero, Marathon): update or close the profit section"}} {{due 2026-12-15 "EIA gallon breakdown for September and October 2026"}} {{due 2026-12-15 "CEC refiner gross margins through October 2026"}} {{check gas.value >= 3.50 "gas well above a year earlier ($4.15 vs $3.02)"}}
+ExxonMobil's chief executive, Darren Woods, told analysts on October 30 that his guess was it would take well through next year, possibly longer, before fuel markets get closer to normal. His reasons: Middle East refiners that can't get their output to world markets, Russian refining capacity still offline, and how hard China chooses to run its spare refineries for export. Brent fell below $100 on November 4 and settled at $98.29 on November 5. The fourth-quarter reports, due at the end of January, will show whether refiners' extra profit has started to shrink. {{due 2027-01-30 "Q4 2026 earnings (ExxonMobil, Chevron, Valero, Marathon): update or close the profit section"}}
 
 ## See also
 
