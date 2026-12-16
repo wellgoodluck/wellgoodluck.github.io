@@ -545,7 +545,16 @@ def load_series(articles, path=os.path.join("articles", "series.json")):
         if len(related) > SERIES_RELATED_MAX:
             print(f"series: {sid}: {len(related)} related pages; showing the first {SERIES_RELATED_MAX}")
             related = related[:SERIES_RELATED_MAX]
-        s = {"kind": "series", "slug": sid, "title": d["title"], "dek": d.get("dek", ""), "featured": d.get("featured", ""),
+        title, dek = d["title"], d.get("dek", "")
+        after = d.get("after") if isinstance(d.get("after"), dict) else {}   # Dec 16: title and dek that change on a date
+        if after:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(after.get("date", ""))):
+                print(f"series: {sid}: after has no YYYY-MM-DD date; ignored")
+            elif release_today() >= after["date"]:
+                title, dek = after.get("title") or title, after.get("dek", dek)
+            else:
+                print(f"series: {sid}: new title and dek from {after['date']}")
+        s = {"kind": "series", "slug": sid, "title": title, "dek": dek, "featured": d.get("featured", ""),
              "picture": d.get("picture", ""), "teaser": d.get("teaser", ""),
              "date": max(by_slug[p["slug"]]["date"] for p in parts), "parts": parts, "landing": landing,
              "related": related}
