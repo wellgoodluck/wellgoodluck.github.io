@@ -348,6 +348,75 @@
           "tag": "Who Owns the Wires"
         }
       ]
+    },
+    "who-owns-the-wires": {
+      "title": "Who Owns the Wires",
+      "dek": "How monopolies, auctions, subsidies and debt built America's phone, cable and internet networks: who owned the wires, towers and airwaves, why they changed hands, and what it means for a household bill.",
+      "landing": "who-owns-the-wires",
+      "teaser": "who built the phone, cable and internet networks, and who owns them now",
+      "featured": "2026-12-19",
+      "parts": [
+        {
+          "slug": "breaking-up-ma-bell",
+          "label": "Breaking up Ma Bell"
+        },
+        {
+          "slug": "the-cable-franchise",
+          "label": "The cable franchise"
+        },
+        {
+          "slug": "the-bundle",
+          "label": "The bundle"
+        },
+        {
+          "slug": "when-phone-companies-bought-hollywood",
+          "label": "Phone companies and Hollywood"
+        },
+        {
+          "slug": "copper-coax-and-fiber",
+          "label": "Copper, coax and fiber"
+        },
+        {
+          "slug": "the-fiber-glut",
+          "label": "The fiber glut"
+        },
+        {
+          "slug": "selling-the-airwaves",
+          "label": "Selling the airwaves"
+        },
+        {
+          "slug": "who-owns-the-towers",
+          "label": "Who owns the towers"
+        },
+        {
+          "slug": "selling-the-countryside",
+          "label": "Selling the countryside"
+        },
+        {
+          "slug": "the-co-ops-wire-the-countryside",
+          "label": "Co-ops and rural broadband"
+        },
+        {
+          "slug": "borrowed-wires",
+          "label": "Borrowed wires"
+        },
+        {
+          "slug": "fees-on-your-bill",
+          "label": "Fees on your bill"
+        },
+        {
+          "slug": "same-towers-two-prices",
+          "label": "Same towers, two prices"
+        },
+        {
+          "slug": "wiring-the-last-mile",
+          "label": "Wiring the last mile"
+        },
+        {
+          "slug": "when-the-cable-guy-got-nice",
+          "label": "When the cable guy got nice"
+        }
+      ]
     }
   }
 }

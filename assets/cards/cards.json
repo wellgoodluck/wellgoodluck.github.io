@@ -25,6 +25,18 @@
    "title": "Asked to Move After Years in Place: What Starting Over Costs a Renter",
    "v": "1"
   },
+  "borrowed-wires": {
+   "file": "borrowed-wires.6087bfcb.png",
+   "label": "Who Owns the Wires · Part 11",
+   "title": "Borrowed Wires: Why Cable and Phone Companies Run on Debt",
+   "v": "1"
+  },
+  "breaking-up-ma-bell": {
+   "file": "breaking-up-ma-bell.c65d8f5e.png",
+   "label": "Who Owns the Wires · Part 1",
+   "title": "Breaking Up Ma Bell, and How It Came Back Together",
+   "v": "1"
+  },
   "buy-now-pay-later": {
    "file": "buy-now-pay-later.a91ca0ef.png",
    "label": "Money Traps · Part 7",
@@ -41,6 +53,12 @@
    "file": "compound-interest.869c26d0.png",
    "label": "Money Basics · Part 5",
    "title": "Interest on Interest: How Compounding Works, Both Ways",
+   "v": "1"
+  },
+  "copper-coax-and-fiber": {
+   "file": "copper-coax-and-fiber.ca32ade1.png",
+   "label": "Who Owns the Wires · Part 5",
+   "title": "Copper, Coax and Fiber: Why Your Internet Depends on Which Wire Reached Your Street",
    "v": "1"
   },
   "credit-card-cash-advances": {
@@ -89,6 +107,12 @@
    "file": "farm-crisis-1980s.ae7b0c3c.png",
    "label": "In plain words",
    "title": "Is This the 1980s Farm Crisis Again? What the Numbers Say About Farms in 2026",
+   "v": "1"
+  },
+  "fees-on-your-bill": {
+   "file": "fees-on-your-bill.62fb7421.png",
+   "label": "Who Owns the Wires · Part 12",
+   "title": "The Fees on Your Bill: Taxes, Franchise Fees and the Charges Companies Add Themselves",
    "v": "1"
   },
   "finfluencers-and-investment-scams": {
@@ -391,6 +415,12 @@
    "title": "Same Groceries, Different Price: The Markup You Don't See",
    "v": "1"
   },
+  "same-towers-two-prices": {
+   "file": "same-towers-two-prices.f2f52964.png",
+   "label": "Who Owns the Wires · Part 13",
+   "title": "Same Towers, Two Prices: Why Discount Phone Plans Cost Less",
+   "v": "1"
+  },
   "scams-aimed-at-older-adults": {
    "file": "scams-aimed-at-older-adults.d2a68ce3.png",
    "label": "Money Traps · Part 25",
@@ -407,6 +437,18 @@
    "file": "sell-it-or-rent-it-out.ba887012.png",
    "label": "In plain words",
    "title": "Sell It or Rent It Out: What Changes When a Home Becomes a Rental",
+   "v": "1"
+  },
+  "selling-the-airwaves": {
+   "file": "selling-the-airwaves.a5af7443.png",
+   "label": "Who Owns the Wires · Part 7",
+   "title": "Selling the Airwaves: How the Government Auctions the Radio Waves Your Phone Uses",
+   "v": "1"
+  },
+  "selling-the-countryside": {
+   "file": "selling-the-countryside.28d41f35.png",
+   "label": "Who Owns the Wires · Part 9",
+   "title": "Selling the Countryside, Buying It Back: How Phone Companies Traded Away Rural Lines, Then Paid to Get the Fiber",
    "v": "1"
   },
   "solar-loan-dealer-fees": {
@@ -463,10 +505,34 @@
    "title": "Teaching With Money Traps",
    "v": "1"
   },
+  "the-bundle": {
+   "file": "the-bundle.19415b8a.png",
+   "label": "Who Owns the Wires · Part 3",
+   "title": "The Bundle: Why Your Internet, TV and Phone Keep Coming as a Package",
+   "v": "1"
+  },
+  "the-cable-franchise": {
+   "file": "the-cable-franchise.0fa8bce9.png",
+   "label": "Who Owns the Wires · Part 2",
+   "title": "The Cable Franchise: How One Cable Company per Town Became the Rule",
+   "v": "1"
+  },
+  "the-co-ops-wire-the-countryside": {
+   "file": "the-co-ops-wire-the-countryside.6de06301.png",
+   "label": "Who Owns the Wires · Part 10",
+   "title": "The Co-ops Wire the Countryside: How Farmers' Utilities Became Rural Fiber Builders",
+   "v": "1"
+  },
   "the-eyeglass-rule": {
    "file": "the-eyeglass-rule.8894cc15.png",
    "label": "When Competition Shows Up · Part 1",
    "title": "The Eyeglass Rule: How Shopping Around for Glasses Became Legal",
+   "v": "1"
+  },
+  "the-fiber-glut": {
+   "file": "the-fiber-glut.c20dfbb1.png",
+   "label": "Who Owns the Wires · Part 6",
+   "title": "The Fiber Glut: The Last Time Everyone Built Too Much Network",
    "v": "1"
   },
   "the-five-cent-business": {
@@ -631,6 +697,12 @@
    "title": "When Competition Shows Up",
    "v": "1"
   },
+  "when-phone-companies-bought-hollywood": {
+   "file": "when-phone-companies-bought-hollywood.76fb034e.png",
+   "label": "Who Owns the Wires · Part 4",
+   "title": "When Phone Companies Bought Hollywood, and Why Most of Them Sold It Back",
+   "v": "1"
+  },
   "where-americans-are-moving": {
    "file": "where-americans-are-moving.6474e54a.png",
    "label": "In plain words",
@@ -721,6 +793,12 @@
    "title": "The Name Over the Counter: Who Owns Your Pharmacy, and Who Decides Which Ones Stay Open",
    "v": "1"
   },
+  "who-owns-the-towers": {
+   "file": "who-owns-the-towers.289714ab.png",
+   "label": "Who Owns the Wires · Part 8",
+   "title": "Who Owns the Towers? Why Phone Companies Rent the Poles Their Antennas Hang On",
+   "v": "1"
+  },
   "who-owns-the-trades": {
    "file": "who-owns-the-trades.a878631b.png",
    "label": "Who Owns Main Street · Part 5",
@@ -731,6 +809,12 @@
    "file": "who-owns-the-vet.c3dc9cd6.png",
    "label": "Who Owns Main Street · Part 1",
    "title": "The Name on the Clinic: Who Owns Your Veterinarian, and What It Costs",
+   "v": "1"
+  },
+  "who-owns-the-wires": {
+   "file": "who-owns-the-wires.afe8fa2a.png",
+   "label": "A series",
+   "title": "Who Owns the Wires",
    "v": "1"
   },
   "who-pays-federal-taxes": {
@@ -761,6 +845,12 @@
    "file": "why-hoa-dues-go-up.e3eefe88.png",
    "label": "In plain words",
    "title": "Why HOA Dues Keep Going Up",
+   "v": "1"
+  },
+  "wiring-the-last-mile": {
+   "file": "wiring-the-last-mile.06dea0df.png",
+   "label": "Who Owns the Wires · Part 14",
+   "title": "Wiring the Last Mile: Who Pays to Connect the Last Homes",
    "v": "1"
   },
   "you-are-buying-a-home": {

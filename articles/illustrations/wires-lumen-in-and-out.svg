@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 478" role="img" aria-labelledby="wires-lumen-in-and-out-t wires-lumen-in-and-out-d"><title id="wires-lumen-in-and-out-t">CenturyLink bought up local phone companies; as Lumen, it sold some of them off</title><desc id="wires-lumen-in-and-out-d">A timeline of CenturyLink&#x27;s purchases and Lumen&#x27;s sales. Arrows show which way the lines went: hatched for copper phone lines, teal for fiber. 2009: CenturyTel merges with Embarq and becomes CenturyLink. 2011: CenturyLink buys Qwest, once US West, with 9 million lines in 14 states. 2020: CenturyLink is renamed Lumen. 2022: Lumen sells its local lines in 20 states to Apollo funds, which call the company Brightspeed, for $7.5 billion. 2026: Lumen sells its consumer fiber business to AT&amp;T for $5.75 billion. Lumen keeps its other copper lines and its business fiber.</desc>
+<defs><pattern id="lu-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" class="hatch-line"/></pattern></defs>
+<text x="0" y="16" class="h">CenturyLink bought in; as Lumen, it sold off</text>
+<text x="0" y="35" class="s i2">Arrows show which way the lines went, and the price.</text>
+<rect x="12" y="50" width="92" height="26" rx="4" class="sheet"/><text x="58" y="68" text-anchor="middle" class="m">CenturyTel</text>
+<line x1="58" y1="76" x2="58" y2="392" class="rule"/>
+<text x="68" y="107" class="xs"><tspan class="b">2009</tspan> · merger; now CenturyLink</text>
+<rect x="67" y="121" width="171" height="10" class="sheet"/><rect x="67" y="121" width="171" height="10" fill="url(#lu-hatch)"/><rect x="67" y="121" width="171" height="10" class="frame"/><path d="M58 126 L67 118 L67 134 Z" class="ink-fill"/>
+<rect x="238" y="113" width="108" height="26" rx="4" class="sheet"/><text x="292" y="131" text-anchor="middle" class="m">Embarq</text>
+<text x="68" y="164" class="xs"><tspan class="b">2011</tspan> · 9M lines in 14 states</text>
+<rect x="67" y="185" width="171" height="10" class="sheet"/><rect x="67" y="185" width="171" height="10" fill="url(#lu-hatch)"/><rect x="67" y="185" width="171" height="10" class="frame"/><path d="M58 190 L67 182 L67 198 Z" class="ink-fill"/>
+<rect x="238" y="170" width="108" height="40" rx="4" class="sheet"/><text x="292" y="188" text-anchor="middle" class="m">Qwest</text><text x="292" y="203" text-anchor="middle" class="xs i2">once US West</text>
+<text x="68" y="242" class="xs"><tspan class="b">2020</tspan> · CenturyLink is renamed Lumen</text>
+<text x="68" y="274" class="xs"><tspan class="b">2022</tspan> · local lines, 20 states · $7.5B</text>
+<rect x="58" y="295" width="171" height="10" class="sheet"/><rect x="58" y="295" width="171" height="10" fill="url(#lu-hatch)"/><rect x="58" y="295" width="171" height="10" class="frame"/><path d="M238 300 L229 292 L229 308 Z" class="ink-fill"/>
+<rect x="238" y="280" width="108" height="40" rx="4" class="sheet"/><text x="292" y="298" text-anchor="middle" class="m">Brightspeed</text><text x="292" y="313" text-anchor="middle" class="xs i2">Apollo funds</text>
+<text x="68" y="343" class="xs"><tspan class="b">2026</tspan> · consumer fiber · $5.75B</text>
+<rect x="58" y="357" width="171" height="10" class="teal-fill"/><path d="M238 362 L229 354 L229 370 Z" class="ink-fill"/>
+<rect x="238" y="349" width="108" height="26" rx="4" class="sheet"/><text x="292" y="367" text-anchor="middle" class="m">AT&amp;T</text>
+<rect x="0" y="398" width="232" height="44" rx="4" class="well"/>
+<text x="10" y="416" class="xs b">Lumen keeps</text>
+<text x="10" y="433" class="xs i2">its other copper, and business fiber</text>
+<line x1="0" y1="450" x2="360" y2="450" class="rule"/>
+<rect x="0" y="463" width="22" height="10" class="sheet"/><rect x="0" y="463" width="22" height="10" fill="url(#lu-hatch)"/><rect x="0" y="463" width="22" height="10" class="frame"/><text x="28" y="472" class="xs">copper phone lines</text><rect x="162.8" y="463" width="22" height="10" class="teal-fill"/><text x="190.8" y="472" class="xs">fiber</text>
+</svg>
