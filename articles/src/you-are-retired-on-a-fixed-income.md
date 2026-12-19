@@ -86,6 +86,6 @@ The benefit is indexed, which almost no private income is. Cash and bonds finall
 
 ## Corrections
 
-October 30, 2026: An earlier version referred to "the 2026 hikes." The Fed has raised its target once in 2026, in September.
+October 30, 2026: An earlier version referred to "the 2026 hikes." At the time, the Fed had raised its target once in 2026, in September. It raised it again on December 9.
 
 October 30, 2026: An earlier version said two-thirds of retirees own their homes. Two-thirds is the homeownership rate for all households; for households headed by someone 65 or older it is about four in five (79.1% in the third quarter of 2026).
