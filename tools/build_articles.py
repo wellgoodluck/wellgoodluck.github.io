@@ -89,7 +89,8 @@ Anything under `## Sources`, up to the next heading, is rendered as a sources li
 Series (articles/series.json, optional): a series lists its parts in reading order by slug, each with a short
 label. Every part gets a series box under its dateline (the series title linking to its group on the index, then
 the parts, the current one unlinked) and a "Next in this series" line before See also; the index groups the parts
-under the series title where the first part would fall. A series with featured: YYYY-MM-DD becomes the Featured
+under the series title in a section of their own, "The series" (Dec 20: newest series first, with its own item on the
+index's On this page bar; until then each series sat among "The ideas", where its first part would fall). A series with featured: YYYY-MM-DD becomes the Featured
 line by the same rule as an article (the newest date that has arrived wins; a series wins a tie), shown as the
 series title, its dek and the parts. Optional landing: <slug> (Nov 9) names a page (usually kind: page) that
 introduces the series; the series box's title, the series' Latest entry, its group heading on the index and its
@@ -1857,8 +1858,10 @@ def render_index(articles):
     numbers = [a for a in concepts if tile_ids(a)]
     ideas = sorted((a for a in concepts if not tile_ids(a)), key=lambda a: (sort_order(a), a["title"]))
 
+    in_series = [a for a in ideas if a["slug"] in SERIES_OF]          # Dec 20: the series have their own section and bar item
+    ideas = [a for a in ideas if a["slug"] not in SERIES_OF]
     jump = [("#latest", "Latest", latest), ("#household-paths", "Your situation", paths),
-            ("#the-numbers", "The numbers", numbers), ("#the-ideas", "The ideas", ideas)]
+            ("#the-numbers", "The numbers", numbers), ("#the-ideas", "The ideas", ideas), ("#the-series", "The series", in_series)]
     secnav = ('<nav class="secnav" aria-label="On this page"><div class="wrap"><span class="secnav-label" aria-hidden="true">On this page</span><a class="to-top" href="#top" aria-label="Back to the top of the page">↑ Top</a>'
               '<ul class="sections-nav" id="nav">' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t, items in jump if items)
               + '</ul></div></nav>\n')
@@ -1894,24 +1897,19 @@ def render_index(articles):
             page += '<section class="num-group">' + (f"<h4>{html.escape(sec)}</h4>" if sec else "") + compact(items) + "</section>\n"
     if ideas:
         page += '<h3 id="the-ideas">The ideas</h3>\n<p class="lede">The handful of ideas that untangle most arguments about the numbers.</p>\n'
+        page += compact(ideas)
+    if in_series:
+        # Dec 20: until now each series sat among the ideas, where its first part would fall. They are a section of their
+        # own, newest first (as on articles/series.html), each group keeping its id (series-<id>) and its parts in order.
         by_slug = {a["slug"]: a for a in articles}
-        run, done = [], set()
-        for a in ideas:                          # a series sits, in its own order, where its first part would fall
-            if a["slug"] in done:
-                continue
-            if a["slug"] in SERIES_OF:
-                s, _ = SERIES_OF[a["slug"]]
-                if run:
-                    page += compact(run); run = []
-                parts = [by_slug[p["slug"]] for p in s["parts"]]
-                done.update(p["slug"] for p in s["parts"])
-                title = (f'<a href="{s["landing"]}.html">{inline(s["title"])}</a>' if s.get("landing") else inline(s["title"]))
-                page += (f'<section class="num-group series-group" id="series-{s["slug"]}"><h4><span class="series-label">Series</span> '
-                         f'{title}</h4>' + compact(parts) + "</section>\n")
-            else:
-                run.append(a)
-        if run:
-            page += compact(run)
+        groups = {SERIES_OF[a["slug"]][0]["slug"]: SERIES_OF[a["slug"]][0] for a in in_series}
+        page += ('<h3 id="the-series">The series</h3>\n<p class="lede">Sets of pages meant to be read in order. Each title opens that '
+                 f'series\' own page, and <a href="{SERIES_INDEX}.html">every series is on one page</a>.</p>\n')
+        for s in sorted(groups.values(), key=lambda s: s["date"], reverse=True):
+            parts = [by_slug[p["slug"]] for p in s["parts"]]
+            title = (f'<a href="{s["landing"]}.html">{inline(s["title"])}</a>' if s.get("landing") else inline(s["title"]))
+            page += (f'<section class="num-group series-group" id="series-{s["slug"]}"><h4><span class="series-label">Series</span> '
+                     f'{title}</h4>' + compact(parts) + "</section>\n")
     page += ('</main>\n<script src="../assets/secnav.js' + asset_stamp("assets/secnav.js") + '"></script>\n'
              '<script src="/assets/search.js' + asset_stamp("assets/search.js") + '" defer></script>\n' + FOOT)
     return page
