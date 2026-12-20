@@ -94,6 +94,11 @@ line by the same rule as an article (the newest date that has arrived wins; a se
 series title, its dek and the parts. Optional landing: <slug> (Nov 9) names a page (usually kind: page) that
 introduces the series; the series box's title, the series' Latest entry, its group heading on the index and its
 Featured card then link there instead of to the index or part 1, and the landing page sits under Articles in the menu.
+A landing: slug with no file in articles/src (Dec 20) is written by the build: a kind: page with the series title and
+dek, the parts in reading order (each part's label and hook, as on the index), the series' related pages and a link
+to the list of all series. Adding articles/src/<slug>.md later replaces the written page at the same address. The
+build also writes that list, articles/series.html: every series, newest first, with its dek and a link to its page
+(or to its group on the index when it has none); a hand-written articles/src/series.md replaces it.
 A missing or unreadable file, or a part that isn't an article, only prints a
 line; the build never fails on it.
 
@@ -494,6 +499,12 @@ def featured_pick(articles, today=None, series=None):
 SERIES = []        # [{kind, slug, title, dek, featured, date, parts: [{slug, label, title}]}], from load_series()
 SERIES_OF = {}     # article slug -> (series, index of the part)
 LANDINGS = {}      # landing-page slug -> its series (Nov 9)
+GENERATED = set()  # slugs of the pages load_series() wrote this build: series pages with no source file, and the list (Dec 20)
+SERIES_INDEX = "series"   # articles/series.html, the list of every series (Dec 20)
+SERIES_INDEX_TITLE = "Series"
+SERIES_INDEX_LINK = "Every series on the site"   # the link to that list from a series page the build wrote
+SERIES_INDEX_DEK = "Every series on the site, newest first. Each has its own page listing the parts in reading order."
+_LANDING_SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 SERIES_FOLD = 8    # a series box with more parts than this folds them behind "Show all N parts" (Nov 9)
 SERIES_RELATED_MAX = 2   # "Also read" pages a series may show in its box (Nov 22)
 FEATURED_PARTS = 4  # a featured series with a landing page and more than SERIES_FOLD parts shows its first few parts and
@@ -503,8 +514,8 @@ FEATURED_PARTS = 4  # a featured series with a landing page and more than SERIES
 def load_series(articles, path=os.path.join("articles", "series.json")):
     """Read articles/series.json into SERIES and SERIES_OF. Fail-soft: a missing file means no series;
     a bad file, or a part that isn't a listed article, prints a line and is skipped."""
-    global SERIES, SERIES_OF, LANDINGS
-    SERIES, SERIES_OF, LANDINGS = [], {}, {}
+    global SERIES, SERIES_OF, LANDINGS, GENERATED
+    SERIES, SERIES_OF, LANDINGS, GENERATED = [], {}, {}, set()
     if not os.path.exists(path):
         return
     try:
@@ -528,10 +539,19 @@ def load_series(articles, path=os.path.join("articles", "series.json")):
         if len(parts) < 2 or not d.get("title"):
             print(f"series: {sid}: needs a title and at least two parts; skipped")
             continue
-        landing = d.get("landing", "")
-        if landing and landing not in by_slug:
-            print(f"series: {sid}: landing page {landing!r} is not an article; linking to the index instead")
+        landing, write_landing = d.get("landing", ""), False
+        if landing and landing in GENERATED:               # two series can't share a page the build writes
+            print(f"series: {sid}: landing page {landing!r} is already another series' page; linking to the index instead")
             landing = ""
+        elif landing and landing not in by_slug:           # Dec 20: no source file, so the build writes the page
+            if landing in HELD:
+                print(f"series: {sid}: landing page {landing!r} is held until {HELD[landing]}; linking to the index until then")
+                landing = ""
+            elif not _LANDING_SLUG.fullmatch(landing) or landing in ("index", "feed", SERIES_INDEX):
+                print(f"series: {sid}: landing {landing!r} can't be a page address; linking to the index instead")
+                landing = ""
+            else:
+                write_landing = True
         related = []                                       # Nov 22: "Also read" pages from outside the series, shown in each part's box
         own = {p["slug"] for p in parts}
         for r in d.get("related", []) or []:
@@ -560,10 +580,60 @@ def load_series(articles, path=os.path.join("articles", "series.json")):
              "related": related}
         if landing:
             LANDINGS[landing] = s
+        if write_landing:
+            page = series_page(s, by_slug)
+            articles.append(page)
+            by_slug[landing] = page
+            GENERATED.add(landing)
         SERIES.append(s)
         for i, p in enumerate(parts):
             SERIES_OF[p["slug"]] = (s, i)
+    if SERIES and SERIES_INDEX not in by_slug:             # Dec 20: the list of every series, unless one is written by hand
+        articles.append(series_index_page())
+        GENERATED.add(SERIES_INDEX)
+    if GENERATED:                                          # the callers' list stays newest first (main() and make_cards.py)
+        articles.sort(key=lambda a: a["date"], reverse=True)
+        print(f"series: wrote {len(GENERATED)} page(s) from series.json ({', '.join(sorted(GENERATED))})")
     print(f"series: {len(SERIES)} ({', '.join(s['slug'] + ' ' + str(len(s['parts'])) + ' parts' for s in SERIES) or 'none'})")
+
+
+def _md_text(t):
+    """Text for a Markdown link or line written by the build: brackets would end the link early."""
+    return str(t).replace("[", "(").replace("]", ")")
+
+
+def series_page(s, by_slug):
+    """Dec 20: the page for a series whose landing: slug has no source file. Markdown through the same path as a
+    hand-written landing page, so it gets the same template, menu place, sitemap entry, search entry and card.
+    Each part reads as it does on the index: its short name, then its hook."""
+    lines = ["## In this series", ""]
+    for k, p in enumerate(s["parts"]):
+        a = by_slug[p["slug"]]
+        label = a.get("label") or a["title"]
+        hook = (a.get("hook") or ("" if a.get("label") else a.get("dek", ""))).strip()
+        if hook and hook[-1] not in ".?!":
+            hook += "."
+        lines.append(f'{k + 1}. [{_md_text(label)}]({a["slug"]}.html)' + (f": {hook}" if hook else ""))
+    lines += ["", "## See also", ""]
+    for r in s.get("related", []):
+        lines.append(f'- [{_md_text(r["label"])}]({r["slug"]}.html)' + (f' ({r["tag"]})' if r.get("tag") else ""))
+    lines.append(f"- [{SERIES_INDEX_LINK}]({SERIES_INDEX}.html)")
+    return {"slug": s["landing"], "title": s["title"], "dek": s.get("dek", ""), "date": s["date"], "kind": "page",
+            "draft": False, "generated": True, "body": "\n".join(lines) + "\n"}
+
+
+def series_index_page():
+    """Dec 20: articles/series.html, every series newest first (by its newest part; series.json order breaks a tie)."""
+    lines = []
+    for s in sorted(SERIES, key=lambda s: s["date"], reverse=True):
+        n = len(s["parts"])
+        url = s["landing"] + ".html" if s.get("landing") else "./#series-" + s["slug"]
+        lines += [f'## {s["title"]}', ""]
+        if s.get("dek"):
+            lines += [s["dek"], ""]
+        lines += [f'[{"Both parts" if n == 2 else f"All {n} parts"} →]({url})', ""]
+    return {"slug": SERIES_INDEX, "title": SERIES_INDEX_TITLE, "dek": SERIES_INDEX_DEK, "kind": "page", "menu": "articles",
+            "date": max(s["date"] for s in SERIES), "draft": False, "generated": True, "body": "\n".join(lines)}
 
 
 def series_box(slug):

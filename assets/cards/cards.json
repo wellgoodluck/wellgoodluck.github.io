@@ -73,6 +73,12 @@
    "title": "The Minimum Payment Trap: How Credit Card Interest Works",
    "v": "1"
   },
+  "debt": {
+   "file": "debt.d31c8f06.png",
+   "label": "A series",
+   "title": "Debt: four kinds of borrower, and why Washington isn't a household",
+   "v": "1"
+  },
   "does-prime-pay-for-itself": {
    "file": "does-prime-pay-for-itself.43ff5fcb.png",
    "label": "Money Traps · Part 23",
@@ -83,6 +89,12 @@
    "file": "electric-vehicle-claims-checked.9d2b53b1.png",
    "label": "Electric vehicles: the case, and the claims · Part 2",
    "title": "Electric Vehicles: Fifteen Claims Checked Against the Evidence",
+   "v": "1"
+  },
+  "electric-vehicles": {
+   "file": "electric-vehicles.75bb34cd.png",
+   "label": "A series",
+   "title": "Electric vehicles: the case, and the claims",
    "v": "1"
   },
   "electric-vehicles-case-for-and-against": {
@@ -161,6 +173,12 @@
    "file": "growth-without-hiring.1255b895.png",
    "label": "October 29, 2026",
    "title": "Growth Without Hiring",
+   "v": "1"
+  },
+  "health-care": {
+   "file": "health-care.1d08ec09.png",
+   "label": "A series",
+   "title": "Health care: what it costs, who gains, who lobbies",
    "v": "1"
   },
   "hearing-aids-otc": {
@@ -379,6 +397,12 @@
    "title": "Property Tax Limits, State by State",
    "v": "1"
   },
+  "property-taxes": {
+   "file": "property-taxes.12b4669d.png",
+   "label": "A series",
+   "title": "Property taxes: how the rate gets set, and how states limit it",
+   "v": "1"
+  },
   "rate-vs-level": {
    "file": "rate-vs-level.5a091575.png",
    "label": "In plain words",
@@ -449,6 +473,12 @@
    "file": "selling-the-countryside.28d41f35.png",
    "label": "Who Owns the Wires · Part 9",
    "title": "Selling the Countryside, Buying It Back: How Phone Companies Traded Away Rural Lines, Then Paid to Get the Fiber",
+   "v": "1"
+  },
+  "series": {
+   "file": "series.cb5c56a4.png",
+   "label": "",
+   "title": "Series",
    "v": "1"
   },
   "solar-loan-dealer-fees": {
@@ -721,6 +751,12 @@
    "title": "Who Gains and Who Pays: Health Care as It Is, Single Payer, and the Options Between",
    "v": "1"
   },
+  "who-gets-paid-for-the-sun": {
+   "file": "who-gets-paid-for-the-sun.62e15f64.png",
+   "label": "A series",
+   "title": "Who Gets Paid for the Sun, State by State?",
+   "v": "1"
+  },
   "who-gets-paid-when-a-house-sells": {
    "file": "who-gets-paid-when-a-house-sells.4a8ff0e5.png",
    "label": "In plain words",
@@ -763,6 +799,12 @@
    "title": "The Name on the Frames: Who Owns Eye Care, and What Changes When It's Bought",
    "v": "1"
   },
+  "who-owns-main-street": {
+   "file": "who-owns-main-street.7207c0ca.png",
+   "label": "A series",
+   "title": "Who Owns Main Street",
+   "v": "1"
+  },
   "who-owns-the-dentist": {
    "file": "who-owns-the-dentist.582a48d5.png",
    "label": "Who Owns Main Street · Part 2",
@@ -779,6 +821,12 @@
    "file": "who-owns-the-house-next-door.6a36a05a.png",
    "label": "Who Owns Main Street · Part 8",
    "title": "The Name on the Lease: Who Owns the House Next Door",
+   "v": "1"
+  },
+  "who-owns-the-news": {
+   "file": "who-owns-the-news.2365bd9f.png",
+   "label": "A series",
+   "title": "Who owns the news: a century, and this year",
    "v": "1"
   },
   "who-owns-the-news-in-2026": {

@@ -1,9 +1,10 @@
 {
-  "note": "Series of articles, read by tools/build_articles.py. Each series lists its parts in reading order (slug = the file name in articles/src without .md, label = the short name shown in the series box). Optional featured: YYYY-MM-DD makes the whole series the Featured line from that date, by the same rule as an article's featured: line (the newest date that has arrived wins; a series wins a tie). Optional picture: a tile id with an optional range and ov (\"health_jobs range=10y\"), the picture on the Featured card while the series is featured. Optional teaser (Nov 9): the few words after the title on the home page's one-line Featured strip, lower case, no closing period. Optional related (Nov 22): up to two {slug, label, tag} entries for pages outside the series that its readers need before acting (first use: the Money Traps solar loan page on the solar series); each part's series box shows them on an \"Also read\" line under the parts, unnumbered, with the tag (e.g. \"Money Trap\") as a small ink label. Ordinary cross-links stay in See also. A held or missing page is left out with a series: log line. Optional after (Dec 16): {date, title?, dek?} replaces the series title and dek from that date (Pacific, as release: dates), so a banked new part and the wording that names it go live together.",
+  "note": "Series of articles, read by tools/build_articles.py. Each series lists its parts in reading order (slug = the file name in articles/src without .md, label = the short name shown in the series box). Optional featured: YYYY-MM-DD makes the whole series the Featured line from that date, by the same rule as an article's featured: line (the newest date that has arrived wins; a series wins a tie). Optional picture: a tile id with an optional range and ov (\"health_jobs range=10y\"), the picture on the Featured card while the series is featured. Optional teaser (Nov 9): the few words after the title on the home page's one-line Featured strip, lower case, no closing period. Optional related (Nov 22): up to two {slug, label, tag} entries for pages outside the series that its readers need before acting (first use: the Money Traps solar loan page on the solar series); each part's series box shows them on an \"Also read\" line under the parts, unnumbered, with the tag (e.g. \"Money Trap\") as a small ink label. Ordinary cross-links stay in See also. A held or missing page is left out with a series: log line. Optional landing: the slug of a page that introduces the series; the series box, the index heading, Latest and the Featured card link to it. With a file in articles/src it is that page (Money Traps, Who Owns the Wires); with none (Dec 20) the build writes the page from this file: the title and dek, each part's label and hook in order, the related pages and a link to the list of all series (articles/series.html, also written by the build). Adding articles/src/<slug>.md later takes over at the same address. Optional after (Dec 16): {date, title?, dek?} replaces the series title and dek from that date (Pacific, as release: dates), so a banked new part and the wording that names it go live together.",
   "series": {
     "health-care": {
       "title": "Health care: what it costs, who gains, who lobbies",
       "dek": "Three pages, read in order: what coverage costs and who pays for it, who comes out ahead and behind under each way of changing it, and who lobbies Washington over it.",
+      "landing": "health-care",
       "featured": "2026-11-01",
       "picture": "health_jobs range=5y",
       "parts": [
@@ -33,6 +34,7 @@
     "electric-vehicles": {
       "title": "Electric vehicles: the case, and the claims",
       "dek": "Two pages, read in order: what an electric car costs to buy, fuel and own against a gas car, and where charging stands; then fifteen repeated claims about EVs, from both directions, checked against the evidence.",
+      "landing": "electric-vehicles",
       "parts": [
         {
           "slug": "electric-vehicles-case-for-and-against",
@@ -54,6 +56,7 @@
     "news-ownership": {
       "title": "Who owns the news: a century, and this year",
       "dek": "Two pages, read in order: how ownership of American news and the money that paid for it changed from 1919 to the 2020s, and what changed in 2026, from the end of the national ownership cap to CNN and CBS News under one owner and the rules on foreign money.",
+      "landing": "who-owns-the-news",
       "parts": [
         {
           "slug": "who-owned-the-news",
@@ -68,6 +71,7 @@
     "main-street": {
       "title": "Who Owns Main Street",
       "dek": "Nine pages, read in order: how private equity and corporate groups bought vet clinics, dental offices and eye practices, usually keeping the local name; why pharmacies changed hands differently; who owns the plumbing, heating and electrical companies and who makes the equipment they install; who owns the farms, and the few companies that sell farmers their seed and fertilizer and buy what they raise; who owns the houses that are rented out, and what a 2026 law bars the largest owners from buying; and where the money from all of it goes.",
+      "landing": "who-owns-main-street",
       "parts": [
         {
           "slug": "who-owns-the-vet",
@@ -110,6 +114,7 @@
     "property-tax": {
       "title": "Property taxes: how the rate gets set, and how states limit it",
       "dek": "Two pages, read in order: how a local government's budget, the value of its property and the rollback rate produce a tax rate, worked through for one made-up town; then the three ways states limit property taxes, and what changed in 2026.",
+      "landing": "property-taxes",
       "parts": [
         {
           "slug": "how-a-property-tax-rate-is-set",
@@ -124,6 +129,7 @@
     "debt": {
       "title": "Debt: four kinds of borrower, and why Washington isn't a household",
       "dek": "Two pages, read in order: how borrowing works for a household, a city, a state and the federal government, and which of them has to cut back when a recession hits; then the four ways the family-budget comparison fails for Washington, and why a business that never closes is the better one.",
+      "landing": "debt",
       "parts": [
         {
           "slug": "four-kinds-of-borrower",
@@ -279,6 +285,7 @@
     "solar": {
       "title": "Who Gets Paid for the Sun, State by State?",
       "dek": "How rooftop panels are credited for the power they send to the grid, what plug-in balcony kits can and can't do, whether panels raise your property tax, and the dealer fee built into many solar loans.",
+      "landing": "who-gets-paid-for-the-sun",
       "parts": [
         {
           "slug": "solar-net-metering",
