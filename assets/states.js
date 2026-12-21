@@ -77,7 +77,7 @@
         " people — today's figure is about " + times + " times that.";
     return [p1, p2, p3];
   }
-  function makeUS() {   /* the country, added up from the 50 states and DC (the bureau's national row is their sum, checked Nov 22 for 2020-2025) */
+  function makeUS() {   /* the country, added up from the 50 states and DC (the bureau's national row is their sum, checked Nov 22 for 2020-2025 and Dec 20 for 2020-2026) */
     var keys = Object.keys(D.states), first = Infinity, last = 0, y, n = D.comp_years.length, late = {};
     keys.forEach(function (k) { var s = D.states[k]; first = Math.min(first, s.first); last = Math.max(last, s.first + s.pop.length - 1); });
     keys.forEach(function (k) { var s = D.states[k]; if (s.first > first) (late[s.first] = late[s.first] || []).push(s.name); });
@@ -240,7 +240,7 @@
   }
   function rateTxt(v) { var r = f1(Math.abs(v)); return r === "0.0" ? "0.0" : (v > 0 ? "+" : "−") + r; }
   function mapLine(s, k) {
-    var v = rate(s, k), n = yearFig(s, k), r = f1(Math.abs(v)), nm = the(s.name), all = ", " + fmt(Math.abs(n)) + " in all.";
+    var v = rate(s, k), n = yearFig(s, k), r = Math.abs(v) < 0.05 ? "fewer than 0.1" : f1(Math.abs(v)), nm = the(s.name), all = ", " + fmt(Math.abs(n)) + " in all.";
     if (s.us && k === "dom") return "For the country as a whole, moves between states add up to zero.";
     if (k === "total") return cap(nm) + (n >= 0 ? " grew by " : " shrank by ") + r + " people per 1,000 residents" + all;
     if (k === "natural") return cap(nm) + " had " + r + (n >= 0 ? " more births than deaths" : " more deaths than births") + " per 1,000 residents" + all;

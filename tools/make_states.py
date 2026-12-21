@@ -9,7 +9,7 @@ each state (BEA's regional price parities and personal income per person).
 Read by /tools/state-population.html (assets/states.js).
 
 Not run by the workflows: the data is annual. Rerun when the Census Bureau
-releases a new vintage (usually winter; Vintage 2025 came January 27, 2026),
+releases a new vintage (usually winter; Vintage 2025 came January 27, 2026; Vintage 2026, December 17, 2026),
 then ship the new assets/states.json. Each vintage revises the whole series back
 to the 2020 census and supersedes the old one, so replace, never merge.
 
@@ -20,13 +20,16 @@ fred.stlouisfed.org):
 Without (the usual case in a Claude workspace, where those hosts are blocked):
 fetch the two inputs through the built-in browser and save them, then
     python3 tools/make_states.py --pop pop_raw.json --comp comp_raw.json --flows flows_raw.json --col col_raw.json
+When the flows table hasn't changed since the last run, pass --keep-flows instead of --flows:
+it reuses the flows block already in assets/states.json (Dec 2026: Vintage 2026 and BEA's
+2025 figures arrived before the 2025 flows table).
 Input formats, as the browser extraction writes them:
   pop_raw.json   {"CA": {"first": 1900, "vals": [1490, ...]}, ...}   thousands,
                  one value a year, from FRED fredgraph.csv?id=CAPOP etc.
                  (fredgraph.csv serves at most 12 series a request: batch by 10.)
-  comp_raw.json  {"California": ["06", pop2020..pop2025, births2021..2025,
-                 deaths2021..2025, natural2021..2025, intl2021..2025,
-                 dom2021..2025], ...} from NST-EST2025-ALLDATA.csv.
+  comp_raw.json  {"California": ["06", pop2020..pop2026, births2021..2026,
+                 deaths2021..2026, natural2021..2026, intl2021..2026,
+                 dom2021..2026], ...} from NST-EST2026-ALLDATA.csv.
   flows_raw.json {"names": [52 names: the 50 states and DC alphabetically, then
                  "Puerto Rico"], "E": [[...]], "M": [[...]]} with E[to][from] the
                  estimate and M[to][from] its 90% margin of error, null for the
@@ -42,34 +45,37 @@ are a separate, survey-based product released each fall-to-winter for the year
 before (the 2024 table came January 21, 2026): update FLOWS_YEAR and FLOWS_XLSX
 when the next one appears; they need not move with the vintage. The cost-of-living
 figures come from BEA's yearly regional price parities release (2024 figures released
-February 19, 2026; the next, for 2025, is due December 10, 2026): update COL_YEAR,
+February 19, 2026; 2025 figures December 10, 2026): update COL_YEAR,
 COL_RELEASED, COL_VINTAGE (the day after the release) and COL_INCOME_VINTAGE (the
 first FRED update of income per person carrying the state income figures BEA built
 that release on: check that every state's income / price level is within 1.5% of
-its real figure, as it was for 2024) when it appears."""
+its real figure, as it was for 2024) when it appears. For 2025 the figures were read from
+FRED on December 20, 2026 (fred.stlouisfed.org/data/<ID>.txt; ALFRED wasn't reachable), when
+FRED still carried the Dec 10 release and the Sept 30 income figures it was built on, so both
+vintages are that day."""
 import json
 import os
 import sys
 import urllib.request
 
-VINTAGE = "Vintage 2025, released January 27, 2026"
+VINTAGE = "Vintage 2026, released December 17, 2026"
 CENSUS_CSV = ("https://www2.census.gov/programs-surveys/popest/datasets/"
-              "2020-2025/state/totals/NST-EST2025-ALLDATA.csv")
-YEARS = [2021, 2022, 2023, 2024, 2025]      # component years this vintage carries whole
-EST_YEARS = [2020, 2021, 2022, 2023, 2024, 2025]
+              "2020-2026/state/totals/NST-EST2026-ALLDATA.csv")
+YEARS = [2021, 2022, 2023, 2024, 2025, 2026]  # component years this vintage carries whole
+EST_YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026]
 FREDGRAPH = "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
 FLOWS_YEAR = 2024
 FLOWS_RELEASED = "January 21, 2026"
 FLOWS_XLSX = ("https://www2.census.gov/programs-surveys/demo/tables/geographic-mobility/"
               "2024/state-to-state-migration/State_to_State_Migration_Table_2024_T13.xlsx")
 TOP = 5                                     # partners shown each way
-COL_YEAR = 2024
-COL_RELEASED = "February 19, 2026"
-COL_VINTAGE = "2026-02-21"                  # the day after BEA's price release: prices and real income
-COL_INCOME_VINTAGE = "2026-04-15"           # the income per person that release was built on, as FRED first carried it
+COL_YEAR = 2025
+COL_RELEASED = "December 10, 2026"
+COL_VINTAGE = "2026-12-20"                  # read from FRED that day, still the Dec 10 release: prices and real income
+COL_INCOME_VINTAGE = "2026-12-20"           # the Sept 30 income per person that release was built on, still current that day
 ALFREDGRAPH = "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id="
 COL_RELEASE_URL = ("https://www.bea.gov/news/2026/"
-                   "real-personal-consumption-expenditures-state-and-real-personal-income-state-2024")
+                   "real-personal-consumption-expenditures-state-and-real-personal-income-state-2025")
 
 NAMES = {
     "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",
@@ -226,7 +232,7 @@ def build_col(col):
         if not 20000 <= pcpi <= 200000 or not 20000 <= adj <= 200000:
             problems.append("cost of living: %s income figures look wrong" % ab)
         naive = pcpi / (rpp / 100)              # BEA's method differs; it shouldn't differ by much
-        if abs(adj / naive - 1) > 0.03:        # within 1.5% for every state for 2024
+        if abs(adj / naive - 1) > 0.03:        # within 1.5% for every state for 2024, 0.2% for 2025
             problems.append("cost of living: %s adjusted income %d is far from income / price level %d"
                             % (ab, adj, naive))
     block = {
@@ -237,7 +243,7 @@ def build_col(col):
                  "dollars; BEA real personal income per person restated in %d dollars with the national "
                  "PCE price index, i.e. income at U.S.-average prices; 1 if that figure is BEA real "
                  "personal income over population because FRED lacks the per-person series]. Income per person "
-                 "is ALFRED vintage %s, the state income figures the real estimates were built on (the Feb 2026 "
+                 "is ALFRED vintage %s, the state income figures the real estimates were built on (for 2024, the Feb 2026 "
                  "vintage still held the March 2025 preliminary figures). us_pcpi: BEA real per capita personal "
                  "income for the U.S. (RPIPCUS) restated the same way; at U.S. prices it is also the U.S. income."
                  % (col["year"], COL_RELEASED, col["vintage"], col["year"], col["income_vintage"])),
@@ -305,8 +311,10 @@ def build_flows(fl):
 def build(pop, comp):
     ny = len(YEARS)
 
-    def slot(rec, k):                      # k-th block of ny values after fips + 6 estimates
-        return rec[7 + k * ny: 7 + (k + 1) * ny]
+    base = 1 + len(EST_YEARS)              # fips, then one estimate a year
+
+    def slot(rec, k):                      # k-th block of ny values after fips + the estimates
+        return rec[base + k * ny: base + (k + 1) * ny]
 
     states, problems = {}, []
     for ab in sorted(NAMES):
@@ -344,7 +352,7 @@ def build(pop, comp):
         "vintage": VINTAGE,
         "note": ("Population: Census Bureau resident population via FRED (<ST>POP), thousands, one value a year "
                  "(July 1 estimates; decennial years bridge the census count). Components: Census Bureau "
-                 "NST-EST2025-ALLDATA.csv; each year runs July 1 to June 30 and is revised with every vintage. "
+                 + CENSUS_CSV.rsplit("/", 1)[1] + "; each year runs July 1 to June 30 and is revised with every vintage. "
                  "Components need not sum to the change in the estimate (a small residual remains). Do not edit: "
                  "rerun tools/make_states.py with the new vintage instead."),
         "comp_years": YEARS,
@@ -367,7 +375,12 @@ def main():
             comp = json.load(f)
     else:
         comp = comp_from_census()
-    if "--flows" in args:
+    keep = "--keep-flows" in sys.argv[1:]
+    if keep:
+        rest = [a for a in sys.argv[1:] if a != "--keep-flows"]
+        args = dict(zip(rest[0::2], rest[1::2]))
+        fl = None
+    elif "--flows" in args:
         with open(args["--flows"]) as f:
             fl = json.load(f)
     else:
@@ -378,7 +391,14 @@ def main():
     else:
         col = col_from_fred()
     data, problems = build(pop, comp)
-    flows, fp = build_flows(fl)
+    if keep:
+        prev = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "states.json")
+        with open(prev, encoding="utf-8") as f:
+            flows, fp = json.load(f).get("flows"), []
+        if not flows or flows.get("year") != FLOWS_YEAR:
+            fp = ["flows: --keep-flows found no %d flows block in assets/states.json" % FLOWS_YEAR]
+    else:
+        flows, fp = build_flows(fl)
     problems += fp
     data["flows"] = flows
     colb, cp = build_col(col)
