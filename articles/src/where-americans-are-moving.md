@@ -2,6 +2,7 @@
 title: Where Americans Are Moving
 dek: A state's population changes three ways — births and deaths, moves from abroad, and moves between states. Only the last one gets read as a verdict on one state against another, and in 2025 that verdict shifted.
 date: 2026-11-22
+updated: 2026-12-20
 kind: concept
 label: Where Americans move
 hook: births, borders and moving trucks, and which one is a verdict
@@ -10,7 +11,9 @@ order: 70
 
 ## The short version
 
-Once a year — most recently on January 27, 2026 — the Census Bureau estimates how each state's population changed, and splits the change into three parts: births minus deaths, net moves from other countries, and net moves from other states. The latest estimates cover the year through June 2025 — and they broke the pattern most people still carry around. North Carolina, not Texas or Florida, gained the most movers from other states. Florida's gain from other states fell to eighth, less than a tenth of what it was three years earlier. Immigration fell by more than half. And the Midwest, which had sent more people to other states than it took in for years, came out slightly ahead. The numbers are below; what the moves mean is argued about, and both sides of that argument are too.
+Once a year the Census Bureau estimates how each state's population changed, and splits the change into three parts: births minus deaths, net moves from other countries, and net moves from other states. The estimates released January 27, 2026 covered the year through June 2025 — and they broke the pattern most people still carry around. North Carolina, not Texas or Florida, gained the most movers from other states. Florida's gain from other states fell to eighth, less than a tenth of what it was three years earlier. Immigration fell by more than half. And the Midwest, which had sent more people to other states than it took in for years, came out slightly ahead. The numbers are below; what the moves mean is argued about, and both sides of that argument are too.
+
+The bureau's December 17, 2026 estimates revised these figures and added the year through June 2026; [the state tool](../tools/state-population.html) uses them.
 
 ## Three ways a state's population changes
 
