@@ -427,6 +427,7 @@
     },
     "how-your-town-works": {
       "title": "How Your Town Works",
+      "numbered": false,
       "dek": "Pages on the money behind the places you drive past: what a new store or restaurant brings a city, who gets a storefront, where a restaurant dollar goes, how to read a city budget, what \"no property tax after 65\" means in practice, and why HOA dues keep going up.",
       "landing": "how-your-town-works",
       "parts": [

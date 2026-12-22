@@ -847,10 +847,12 @@ ol.s-results > li:last-child { border-bottom: 1px solid var(--hairline); }
    title with its dek, then up to three rows in the index's own row style and a link to the series or the topic. */
 .article .read-next { margin: 36px 0 0; padding: 16px 0 0; border-top: 2px solid var(--ink); }
 .article .read-next p { margin: 0; }
+.article .read-next h2.series-label { margin: 0 0 2px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; line-height: inherit; }   /* the label is a heading, so the block can be reached by heading; it keeps the label's look */
 .article .read-next .rn-title { margin-top: 4px; font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 .article .read-next .rn-title a { text-decoration: none; }
 .article .read-next .rn-title a:hover { text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
-.article .read-next .rn-dek { margin-top: 6px; color: var(--ink-2); font-size: 16px; line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.article .read-next .rn-dek { margin-top: 6px; color: var(--ink-2); font-size: 16px; line-height: 1.45; }   /* the whole dek: cut to three lines it ended mid-sentence on a phone */
+.article .read-next .rn-dek + .compact-list { margin-top: 16px; }
 .article .read-next .rn-also { margin: 24px 0 4px; }
 .article .read-next .compact-list { margin-top: 6px; font-size: 17px; }
 .article .read-next .rn-all { margin-top: 6px; font-size: 15px; }
@@ -859,7 +861,7 @@ ol.s-results > li:last-child { border-bottom: 1px solid var(--hairline); }
 .article .dsub.dsub-end { margin: 20px 0 0; max-width: none; }
 .dsub .dsub-meta { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .dsub .dsub-meta .sep { margin: 0 4px; color: var(--muted); }
-@media print { .read-next { display: none !important; } }
+@media print { .read-next:not(.rn-see), .read-next .rn-all, .skip { display: none !important; } }   /* rows moved up from See also are content, and print */
 
 /* The articles index: Featured beside Latest, the household paths as a grid, then the topics */
 .ix .ix-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: stretch; margin-top: 22px; }
@@ -871,14 +873,15 @@ ol.s-results > li:last-child { border-bottom: 1px solid var(--hairline); }
 .featured-set .fitem { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--full-line); }
 .article .featured-set .fitem a.ftitle { font-size: 17px; }
 .featured-set .fsub { margin: 3px 0 0; color: var(--ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-@media (max-width: 999px) { .featured-set .fsub { -webkit-line-clamp: 2; } }
 .article .paths-grid { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
 .article .paths-grid li { margin: 0; border-top: 1px solid var(--hairline); line-height: 1.4; }
 .article .paths-grid a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; font-weight: 600; text-decoration: none; }
 .article .paths-grid a:hover { text-decoration: underline; text-decoration-color: var(--muted); }
 .ix .topics { column-count: 3; column-gap: 32px; margin-top: -12px; }
 .ix .topics .num-group { break-inside: avoid; padding-top: 22px; }   /* padding, not a heading margin, so each column's first band starts level */
-.ix .topics .num-group h4 { margin-top: 0; }
+.ix .topics .num-group h3 { margin: 0; padding: 5px 10px; background: var(--hairline); border-radius: 3px; font-size: 13.5px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: 0.07em; }   /* the At a glance band, one heading level up so the page's outline has no gap */
+.ix .topics .num-group h3 + .compact-list { margin-top: 0; }
+.ix .topics .num-group h3 + .compact-list li:first-child { border-top: 0; }
 @media (max-width: 999px) { .ix .topics { column-count: 2; } }
 @media (max-width: 760px) {
   .ix .ix-top { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -887,3 +890,34 @@ ol.s-results > li:last-child { border-bottom: 1px solid var(--hairline); }
   .article .paths-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ix .topics { column-count: 1; }
 }
+
+/* ---------------------------------------------------------------------------
+   Dec 22, second pass (after an independent review of the first).
+   --------------------------------------------------------------------------- */
+/* A row's whole area opens its page, not only the bold name (which is 20px tall): topic rows, Latest, Read next
+   rows and the Featured card's second and third pieces. A link inside a row's grey text stays its own target. */
+.ix .topics .compact-list li, .ix .ix-latest .compact-list li, .article .read-next .compact-list li, .featured-set .fitem { position: relative; }
+.ix .topics .compact-list li > a::after, .ix .ix-latest .compact-list li > a::after, .article .read-next .compact-list li > a::after, .featured-set .fitem > a.ftitle::after { content: ""; position: absolute; inset: 0; }
+.ix .topics .compact-list .h a, .article .read-next .compact-list .h a { position: relative; z-index: 1; }
+.ix .topics .compact-list li, .article .read-next .compact-list li { padding: 10px 0; min-height: 44px; box-sizing: border-box; }
+/* the pages inside a long series, named under its row so a subject can be found on the page */
+.article .compact-list .subj { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+/* the list of every series, under the topics */
+.ix .ix-series { margin: 14px 0 0; font-size: 15px; }
+.ix .ix-series a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+/* the bar on the articles index: one row at every width. Topics one by one on a phone, "By topic" once where they sit in columns */
+.sections-nav li.sn-narrow { display: none; }
+@media (max-width: 760px) {
+  .sections-nav li.sn-narrow { display: block; }
+  .sections-nav li.sn-wide { display: none; }
+}
+/* a second way to close a long opened list, at its end (added by secnav.js) */
+.article details.earlier .earlier-end { margin: 0; }
+.article details.earlier .earlier-end button { cursor: pointer; margin: 4px 0 0; padding: 10px 0; min-height: 44px; border: 0; background: none; font: inherit; font-size: 15px; color: var(--nav); text-decoration: underline; text-decoration-color: var(--nav); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.article details.earlier .earlier-end button:hover { color: var(--ink); text-decoration-color: var(--ink); }
+/* the digest form now follows the share row */
+.article .share-end + h2.sr-only + .dsub.dsub-end, .article .share-end + .dsub.dsub-end { margin-top: 28px; }
+.article h2.sr-only { margin: -1px; }
+/* first stop for a keyboard on every page the build writes: past the menu to the content. Off the page until it has focus. */
+.skip { position: absolute; left: 8px; top: -60px; z-index: 10; padding: 10px 14px; background: var(--ink); color: var(--surface); font-size: 13.5px; font-weight: 600; text-decoration: none; border-radius: 4px; }   /* the same link the almanac and the chart page have had (index.html, chart.html) */
+.skip:focus { top: 8px; }

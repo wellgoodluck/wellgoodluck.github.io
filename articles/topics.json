@@ -1,5 +1,5 @@
 {
-  "note": "The articles index's topics, read by tools/build_articles.py (load_topics), in the order shown. Each item is an article ({\"slug\": the file name in articles/src without .md}) or a series ({\"series\": its key in series.json}), and may carry its own \"label\" and \"hook\" for its row. A series is one row that opens its own page; an article that is a part of a listed series is covered by that row. A new article needs a line here: one in no topic is listed under a last band, More, with a WARNING in the build log. A page held for release, or a series not yet live, can be listed ahead and appears on its day. The same order gives an article outside any series its Read next rows.",
+  "note": "The articles index's topics, read by tools/build_articles.py (load_topics), in the order shown. Each item is an article ({\"slug\": the file name in articles/src without .md}) or a series ({\"series\": its key in series.json}), and may carry its own \"label\" and \"hook\" for its row. A series is one row that opens its own page; an article that is a part of a listed series is covered by that row. A new article needs a line here: one in no topic is listed under a last band, More, with a WARNING in the build log. A page held for release, or a series not yet live, can be listed ahead and appears on its day. The same order gives an article outside any series its Read next rows. Two optional keys (Dec 22): \"also\": true lists an item a second time under another topic where a reader would look for it, and may be one part of a series; \"parts\": true on a series names every page in it under its row.",
   "topics": [
     {
       "id": "your-town",
@@ -31,8 +31,8 @@
       "id": "your-money",
       "title": "Your money",
       "items": [
-        {"series": "money-traps"},
-        {"series": "money-basics"},
+        {"series": "money-traps", "parts": true},
+        {"series": "money-basics", "parts": true},
         {"slug": "what-the-household-numbers-measure"}
       ]
     },
@@ -40,7 +40,7 @@
       "id": "bills-and-prices",
       "title": "Bills and prices",
       "items": [
-        {"series": "who-owns-the-wires"},
+        {"series": "who-owns-the-wires", "parts": true},
         {"series": "solar", "hook": "net metering, plug-in solar and property tax"},
         {"series": "health-care"},
         {"series": "electric-vehicles"},
@@ -53,7 +53,8 @@
         {"slug": "who-makes-money-on-a-gallon"},
         {"slug": "what-sets-grocery-prices"},
         {"slug": "why-everything-costs-30-percent-more"},
-        {"slug": "four-prices-inside-inflation"}
+        {"slug": "four-prices-inside-inflation"},
+        {"slug": "who-referees-the-marketplace"}
       ]
     },
     {
@@ -70,7 +71,7 @@
     },
     {
       "id": "inflation-and-the-fed",
-      "title": "Inflation and the Fed",
+      "title": "Growth, inflation and the Fed",
       "items": [
         {"slug": "what-is-inflation"},
         {"slug": "what-is-gdp"},
@@ -87,11 +88,12 @@
       "title": "Taxes, debt and trade",
       "items": [
         {"slug": "who-pays-federal-taxes"},
+        {"series": "property-tax", "also": true},
+        {"slug": "no-property-tax-after-65", "also": true},
         {"series": "debt"},
         {"slug": "what-are-the-deficit-and-the-debt"},
         {"slug": "what-is-the-trade-deficit"},
-        {"slug": "tariffs-and-who-pays"},
-        {"slug": "who-referees-the-marketplace"}
+        {"slug": "tariffs-and-who-pays"}
       ]
     },
     {
