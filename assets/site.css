@@ -835,3 +835,55 @@ ol.s-results > li:last-child { border-bottom: 1px solid var(--hairline); }
 }
 .bm .bm-svg .f-none { stroke: var(--frame); }
 .bm .bm-out .bm-note a { color: var(--nav); }
+
+/* ---------------------------------------------------------------------------
+   Dec 22: the end of an article, the articles index by topic, the Featured card with up to three pieces.
+   Tokens only; sizes on the type scale (12.5, 13.5, 15, 16, 17, 22).
+   --------------------------------------------------------------------------- */
+/* "Series · N parts" beside a series' name on an index row and in the Featured card */
+.series-tag { margin-left: 4px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+
+/* Read next: what ends an article's text (replaces the one-line Next in this series). An ink rule, the next part as a
+   title with its dek, then up to three rows in the index's own row style and a link to the series or the topic. */
+.article .read-next { margin: 36px 0 0; padding: 16px 0 0; border-top: 2px solid var(--ink); }
+.article .read-next p { margin: 0; }
+.article .read-next .rn-title { margin-top: 4px; font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.article .read-next .rn-title a { text-decoration: none; }
+.article .read-next .rn-title a:hover { text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.article .read-next .rn-dek { margin-top: 6px; color: var(--ink-2); font-size: 16px; line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.article .read-next .rn-also { margin: 24px 0 4px; }
+.article .read-next .compact-list { margin-top: 6px; font-size: 17px; }
+.article .read-next .rn-all { margin-top: 6px; font-size: 15px; }
+.article .read-next .rn-all a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+/* the one digest form on an article, under Read next: the column's full width, with the two small links of the old box */
+.article .dsub.dsub-end { margin: 20px 0 0; max-width: none; }
+.dsub .dsub-meta { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.dsub .dsub-meta .sep { margin: 0 4px; color: var(--muted); }
+@media print { .read-next { display: none !important; } }
+
+/* The articles index: Featured beside Latest, the household paths as a grid, then the topics */
+.ix .ix-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: stretch; margin-top: 22px; }
+.ix .ix-feat { display: flex; }
+.ix .ix-feat .featured { flex: 1 1 auto; }
+.ix .ix-latest h2 { margin-top: 0; }
+.ix .ix-latest .feed-link { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.ix #latest, .ix #household-paths, .ix #by-topic, .ix .topics .num-group { scroll-margin-top: calc(var(--nav-h, 48px) + 8px); }
+.featured-set .fitem { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--full-line); }
+.article .featured-set .fitem a.ftitle { font-size: 17px; }
+.featured-set .fsub { margin: 3px 0 0; color: var(--ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+@media (max-width: 999px) { .featured-set .fsub { -webkit-line-clamp: 2; } }
+.article .paths-grid { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
+.article .paths-grid li { margin: 0; border-top: 1px solid var(--hairline); line-height: 1.4; }
+.article .paths-grid a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; font-weight: 600; text-decoration: none; }
+.article .paths-grid a:hover { text-decoration: underline; text-decoration-color: var(--muted); }
+.ix .topics { column-count: 3; column-gap: 32px; margin-top: -12px; }
+.ix .topics .num-group { break-inside: avoid; padding-top: 22px; }   /* padding, not a heading margin, so each column's first band starts level */
+.ix .topics .num-group h4 { margin-top: 0; }
+@media (max-width: 999px) { .ix .topics { column-count: 2; } }
+@media (max-width: 760px) {
+  .ix .ix-top { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ix .ix-latest h2 { margin-top: 30px; }
+  .featured-set .fsub { display: none; }
+  .article .paths-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ix .topics { column-count: 1; }
+}

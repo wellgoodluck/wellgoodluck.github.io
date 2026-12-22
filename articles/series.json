@@ -424,6 +424,34 @@
           "label": "When the cable guy got nice"
         }
       ]
+    },
+    "how-your-town-works": {
+      "title": "How Your Town Works",
+      "dek": "Pages on the money behind the places you drive past: what a new store or restaurant brings a city, who gets a storefront, where a restaurant dollar goes, how to read a city budget, what \"no property tax after 65\" means in practice, and why HOA dues keep going up.",
+      "landing": "how-your-town-works",
+      "parts": [
+        {
+          "slug": "what-a-town-gets-from-a-drive-thru"
+        },
+        {
+          "slug": "who-gets-the-storefront"
+        },
+        {
+          "slug": "the-five-cent-business"
+        },
+        {
+          "slug": "how-to-read-a-city-budget"
+        },
+        {
+          "slug": "no-property-tax-after-65"
+        },
+        {
+          "slug": "why-hoa-dues-go-up"
+        },
+        {
+          "slug": "how-to-read-an-hoa-budget"
+        }
+      ]
     }
   }
 }

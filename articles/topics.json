@@ -1,0 +1,121 @@
+{
+  "note": "The articles index's topics, read by tools/build_articles.py (load_topics), in the order shown. Each item is an article ({\"slug\": the file name in articles/src without .md}) or a series ({\"series\": its key in series.json}), and may carry its own \"label\" and \"hook\" for its row. A series is one row that opens its own page; an article that is a part of a listed series is covered by that row. A new article needs a line here: one in no topic is listed under a last band, More, with a WARNING in the build log. A page held for release, or a series not yet live, can be listed ahead and appears on its day. The same order gives an article outside any series its Read next rows.",
+  "topics": [
+    {
+      "id": "your-town",
+      "title": "Your town",
+      "items": [
+        {"series": "how-your-town-works", "hook": "the money behind a store, a restaurant, a city budget and an HOA"},
+        {"series": "main-street", "hook": "how corporate groups and private equity bought vet clinics, dental offices and more"},
+        {"series": "property-tax"},
+        {"series": "news-ownership"},
+        {"slug": "where-americans-are-moving"}
+      ]
+    },
+    {
+      "id": "housing",
+      "title": "Housing",
+      "items": [
+        {"slug": "who-gets-paid-when-a-house-sells"},
+        {"slug": "four-numbers-for-one-house"},
+        {"slug": "how-to-read-a-housing-headline"},
+        {"slug": "what-homeowners-insurance-costs"},
+        {"slug": "help-with-a-down-payment"},
+        {"slug": "sell-it-or-rent-it-out"},
+        {"slug": "asked-to-move"},
+        {"slug": "what-is-the-mortgage-rate"},
+        {"slug": "what-are-housing-starts"}
+      ]
+    },
+    {
+      "id": "your-money",
+      "title": "Your money",
+      "items": [
+        {"series": "money-traps"},
+        {"series": "money-basics"},
+        {"slug": "what-the-household-numbers-measure"}
+      ]
+    },
+    {
+      "id": "bills-and-prices",
+      "title": "Bills and prices",
+      "items": [
+        {"series": "who-owns-the-wires"},
+        {"series": "solar", "hook": "net metering, plug-in solar and property tax"},
+        {"series": "health-care"},
+        {"series": "electric-vehicles"},
+        {"series": "when-competition-shows-up"},
+        {"slug": "the-eyeglass-rule"},
+        {"slug": "hearing-aids-otc"},
+        {"slug": "nine-of-ten-prescriptions"},
+        {"slug": "the-locked-pod"},
+        {"slug": "what-sets-the-price-of-gas"},
+        {"slug": "who-makes-money-on-a-gallon"},
+        {"slug": "what-sets-grocery-prices"},
+        {"slug": "why-everything-costs-30-percent-more"},
+        {"slug": "four-prices-inside-inflation"}
+      ]
+    },
+    {
+      "id": "jobs-and-pay",
+      "title": "Jobs and pay",
+      "items": [
+        {"slug": "what-is-the-jobs-report"},
+        {"slug": "what-is-the-unemployment-rate"},
+        {"slug": "what-are-jobless-claims"},
+        {"slug": "what-is-hourly-pay"},
+        {"slug": "the-frozen-job-market"},
+        {"slug": "growth-without-hiring"}
+      ]
+    },
+    {
+      "id": "inflation-and-the-fed",
+      "title": "Inflation and the Fed",
+      "items": [
+        {"slug": "what-is-inflation"},
+        {"slug": "what-is-gdp"},
+        {"slug": "what-is-the-fed-funds-rate"},
+        {"slug": "how-the-fed-decides"},
+        {"slug": "what-is-the-10-year-yield"},
+        {"slug": "what-are-retail-sales"},
+        {"slug": "what-is-a-recession"},
+        {"slug": "is-this-1973"}
+      ]
+    },
+    {
+      "id": "taxes-debt-and-trade",
+      "title": "Taxes, debt and trade",
+      "items": [
+        {"slug": "who-pays-federal-taxes"},
+        {"series": "debt"},
+        {"slug": "what-are-the-deficit-and-the-debt"},
+        {"slug": "what-is-the-trade-deficit"},
+        {"slug": "tariffs-and-who-pays"},
+        {"slug": "who-referees-the-marketplace"}
+      ]
+    },
+    {
+      "id": "farming",
+      "title": "Farming",
+      "items": [
+        {"slug": "who-will-farm-next"},
+        {"slug": "farm-crisis-1980s"}
+      ]
+    },
+    {
+      "id": "reading-the-numbers",
+      "title": "Reading the numbers",
+      "items": [
+        {"slug": "rate-vs-level"},
+        {"slug": "real-vs-nominal"},
+        {"slug": "seasonal-adjustment"},
+        {"slug": "revisions-and-vintages"},
+        {"slug": "supply-vs-demand"},
+        {"slug": "how-a-true-number-can-mislead"},
+        {"slug": "what-the-first-print-got-wrong"},
+        {"slug": "indexed-to-inauguration"},
+        {"slug": "what-technology-does-to-the-numbers"}
+      ]
+    }
+  ]
+}

@@ -26,7 +26,9 @@ Each source file starts with a front-matter block:
     featured: 2026-11-04         (optional: from that date (UTC, at the next build) the article is
                                   the Featured line at the top of the almanac and the articles index.
                                   The newest date that has arrived wins, so featuring another article
-                                  needs only a later date on it; a future date schedules it.)
+                                  needs only a later date on it; a future date schedules it.
+                                  Dec 22: the articles index's Featured card holds the three newest; the
+                                  newest still leads there and is the home page's Featured.)
     release: 2026-12-01          (optional, Nov 14: hold the page until that date (Pacific), then publish it at the
                                   first build on or after it (the refresh runs weekdays about 6:15 am and 1:15 pm PT).
                                   Until then it is built nowhere: not on the index, Latest, feed, sitemap, series
@@ -86,11 +88,17 @@ number as given; {v,} prints it with thousands separators, fmt="${v,}" giving $2
 
 Anything under `## Sources`, up to the next heading, is rendered as a sources list.
 
+Topics (articles/topics.json, Dec 22): the articles index lists everything under reader topics, in the order written
+in that file; each item is an article ({"slug": ...}) or a series ({"series": ...}, one row that opens the series'
+page). A new article needs a line there: one in no topic is listed under a last band, "More", with a WARNING in the
+build log. The same order gives an article outside any series its "Read next" rows at the end of its text.
+
 Series (articles/series.json, optional): a series lists its parts in reading order by slug, each with a short
-label. Every part gets a series box under its dateline (the series title linking to its group on the index, then
-the parts, the current one unlinked) and a "Next in this series" line before See also; the index groups the parts
-under the series title in a section of their own, "The series" (Dec 20: newest series first, with its own item on the
-index's On this page bar; until then each series sat among "The ideas", where its first part would fall). A series with featured: YYYY-MM-DD becomes the Featured
+label. Every part gets a series box under its dateline (the series title linking to its page, then the parts, the
+current one unlinked, folded when there are more than four) and, where its text ends, the next part with its dek and
+up to three more parts (Dec 22; a one-line "Next in this series" until then); on the index a series is one row in its
+topic (Dec 22; from Dec 20 the parts sat under the series title in a section of their own, "The series", and before
+that among "The ideas"). A series with featured: YYYY-MM-DD becomes the Featured
 line by the same rule as an article (the newest date that has arrived wins; a series wins a tie), shown as the
 series title, its dek and the parts. Optional landing: <slug> (Nov 9) names a page (usually kind: page) that
 introduces the series; the series box's title, the series' Latest entry, its group heading on the index and its
@@ -506,7 +514,8 @@ SERIES_INDEX_TITLE = "Series"
 SERIES_INDEX_LINK = "Every series on the site"   # the link to that list from a series page the build wrote
 SERIES_INDEX_DEK = "Every series on the site, newest first. Each has its own page listing the parts in reading order."
 _LANDING_SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-SERIES_FOLD = 8    # a series box with more parts than this folds them behind "Show all N parts" (Nov 9)
+SERIES_FOLD = 4    # a series box with more parts than this folds them behind "Show all N parts" (Nov 9; 8 until Dec 22,
+                   # when seven unfolded parts would have pushed a phone reader's headline about 240px down)
 SERIES_RELATED_MAX = 2   # "Also read" pages a series may show in its box (Nov 22)
 FEATURED_PARTS = 4  # a featured series with a landing page and more than SERIES_FOLD parts shows its first few parts and
                     # then "All N parts", linking to the landing page, so the Featured card stays short (Nov 9)
@@ -664,20 +673,153 @@ def series_box(slug):
             f'{parts}{rel}</nav>\n')
 
 
-def series_next(slug):
-    """Before See also: the next part, or, on the last part, links back to the others."""
-    if slug not in SERIES_OF:
+# ---------------------------------------------------------------------------
+# Topics (Dec 22): articles/topics.json groups everything on the articles index under nine reader topics, in the
+# order written there. An item is {"slug": ...} for an article or {"series": ...} for a series (one row that opens
+# the series' page); either may carry its own "label" and "hook". An article that is a part of a listed, live series
+# is covered by the series row and left out; a held page or a series not yet live is left out quietly. Anything
+# listed on the site but in no topic gets a WARNING line and a last band, "More", so nothing drops off the index.
+# The same file gives an article outside any series its "Read next" rows (read_next below).
+# ---------------------------------------------------------------------------
+TOPICS = []        # [{id, title, rows: [{"a": article} | {"s": series, "hook": str}]}], from load_topics()
+TOPIC_OF = {}      # article slug -> its topic
+BY_SLUG = {}       # every listed article by slug, for the rows' labels, hooks and deks
+ALSO_SHOWN = 3     # other pages offered at the end of an article, under the next part or under Read next
+TOPIC_MORE = "More"
+
+
+def series_url(s):
+    return s["landing"] + ".html" if s.get("landing") else "./#series-" + s["slug"]
+
+
+def series_short(s):
+    """A series' name on a row: the part of its title before a colon ("Property taxes")."""
+    return s["title"].split(": ", 1)[0]
+
+
+def series_hook(s, hook=""):
+    """The phrase after a series' name on a row: the one given in topics.json, else the series' teaser, else the part
+    of its title after a colon."""
+    return hook or s.get("teaser") or (s["title"].split(": ", 1)[1] if ": " in s["title"] else "")
+
+
+def load_topics(articles, path=os.path.join("articles", "topics.json")):
+    global TOPICS, TOPIC_OF, BY_SLUG
+    TOPICS, TOPIC_OF = [], {}
+    BY_SLUG = {a["slug"]: a for a in articles}
+    series_by_id = {s["slug"]: s for s in SERIES}
+    raw = []
+    try:
+        with open(path, encoding="utf-8") as f:
+            raw = json.load(f).get("topics", [])
+    except Exception as e:                                  # noqa: BLE001
+        print(f"WARNING topics: could not read {path} ({e}); every article goes under {TOPIC_MORE!r}")
+    used_ids, seen_series, seen = {"latest", "household-paths", "by-topic", "main", "nav", "top", "weekly"}, set(), set()
+    for t in raw if isinstance(raw, list) else []:
+        t = t if isinstance(t, dict) else {}
+        tid, title = str(t.get("id", "")), str(t.get("title", ""))
+        if not _LANDING_SLUG.fullmatch(tid) or tid in used_ids or not title:
+            print(f"WARNING topics: a topic needs a title and an id of its own ({tid!r}); skipped")
+            continue
+        rows = []
+        for it in t.get("items", []) or []:
+            it = it if isinstance(it, dict) else {}
+            if it.get("series"):
+                s = series_by_id.get(it["series"])
+                if s and s["slug"] not in seen_series:
+                    seen_series.add(s["slug"])
+                    rows.append({"s": s, "hook": it.get("hook", ""), "label": it.get("label", "")})
+                continue                                    # a series not live yet waits quietly
+            slug = it.get("slug", "")
+            a = BY_SLUG.get(slug)
+            if not a or a.get("kind") in ("page", "path"):
+                if slug not in HELD:
+                    print(f"topics: {tid}: {slug!r} is not a listed article; left out")
+                continue
+            if slug in SERIES_OF or slug in seen:           # its series' row covers it; or it is listed twice
+                continue
+            seen.add(slug)
+            rows.append({"a": a, "hook": it.get("hook", ""), "label": it.get("label", "")})
+        used_ids.add(tid)
+        TOPICS.append({"id": tid, "title": title, "rows": rows})
+    extra = []
+    for s in SERIES:
+        if s["slug"] not in seen_series:
+            extra.append({"s": s, "hook": "", "label": ""})
+    for a in articles:
+        if a.get("kind") in ("page", "path") or a["slug"] in SERIES_OF or a["slug"] in seen:
+            continue
+        extra.append({"a": a, "hook": "", "label": ""})
+    if extra:
+        names = ", ".join(r["s"]["slug"] if "s" in r else r["a"]["slug"] for r in extra)
+        print(f"WARNING topics: in no topic in {path}, listed under {TOPIC_MORE!r}: {names}")
+        TOPICS.append({"id": "more", "title": TOPIC_MORE, "rows": extra})
+    TOPICS = [t for t in TOPICS if t["rows"]]
+    for t in TOPICS:
+        for r in t["rows"]:
+            if "a" in r:
+                TOPIC_OF[r["a"]["slug"]] = t
+    print(f"topics: {len(TOPICS)} ({', '.join(t['id'] + ' ' + str(len(t['rows'])) for t in TOPICS) or 'none'})")
+
+
+def row_html(r, fresh=True, li_id=True):
+    """One row of a compact list: an article's short name and hook, or a series' name, its tag and hook."""
+    if "s" in r:
+        s = r["s"]
+        n = len(s["parts"])
+        hook = series_hook(s, r.get("hook", ""))
+        chip = fresh_label({"date": s["date"]}) if fresh else ""
+        lid = f' id="series-{s["slug"]}"' if li_id else ""          # where a series with no page of its own is linked to
+        return (f'<li{lid}><a href="{series_url(s)}">{inline(r.get("label") or series_short(s))}</a> '
+                f'<span class="series-tag">Series · {n} parts</span>{chip}'
+                + (f'<span class="h"><span class="sep" aria-hidden="true"> — </span>{inline(hook)}</span>' if hook else "") + "</li>\n")
+    a = r["a"]
+    label, hook = r.get("label") or a.get("label") or a["title"], r.get("hook") or a.get("hook", "")
+    when = (f'<span class="when">Updated {fmt_date(a["updated"])}</span>'
+            if fresh and a.get("updated") and a["updated"] != a["date"] else "")
+    return (f'<li><a href="{a["slug"]}.html">{inline(label)}</a>{fresh_label(a) if fresh else ""}'
+            + (f'<span class="h"><span class="sep" aria-hidden="true"> — </span>{inline(hook)}</span>' if hook else "")
+            + when + "</li>\n")
+
+
+def read_next(a):
+    """Dec 22: what ends an article's text, before the digest form, the share row, See also and Sources (it replaces
+    the one-line Next in this series). A series part: the next part with its dek, up to ALSO_SHOWN more parts (the ones
+    after it, wrapping to the start) and a link to the series' page. The last part: the first parts instead. Any other
+    listed article: up to ALSO_SHOWN rows from its topic on the index, the ones after it, and a link to that topic.
+    Nothing for pages, household paths, or an article in no topic."""
+    slug = a["slug"]
+    if slug in SERIES_OF:
+        s, i = SERIES_OF[slug]
+        parts, n = s["parts"], len(s["parts"])
+        every = f'<p class="rn-all"><a href="{series_url(s)}">{"Both parts" if n == 2 else f"All {n} parts"}</a> →</p>\n'
+        def rows(ps):
+            return ('<ul class="compact-list">\n'
+                    + "".join(row_html({"a": BY_SLUG[p["slug"]], "label": p["label"]}, fresh=False) for p in ps if p["slug"] in BY_SLUG)
+                    + "</ul>\n")
+        if i + 1 < n:
+            p = parts[i + 1]
+            dek = BY_SLUG.get(p["slug"], {}).get("dek", "")
+            body = (f'<p class="series-label" id="rn-h">Next in this series, part {i + 2} of {n}</p>\n'
+                    f'<p class="rn-title"><a href="{p["slug"]}.html">{inline(p["title"])}</a> →</p>\n'
+                    + (f'<p class="rn-dek">{inline(dek)}</p>\n' if dek else ""))
+            also = [parts[(i + 2 + k) % n] for k in range(n - 2)][:ALSO_SHOWN]
+            if also:
+                body += f'<p class="series-label rn-also">Also in {inline(series_short(s))}</p>\n' + rows(also)
+        else:
+            body = '<p class="series-label" id="rn-h">Earlier in this series</p>\n' + rows(parts[:-1][:ALSO_SHOWN])
+        return f'<nav class="read-next" aria-labelledby="rn-h">\n{body}{every}</nav>\n'
+    t = TOPIC_OF.get(slug)
+    if not t or a.get("kind") in ("page", "path"):
         return ""
-    s, i = SERIES_OF[slug]
-    if i + 1 < len(s["parts"]):
-        p = s["parts"][i + 1]
-        body = (f'<span class="series-label">Next in this series, part {i + 2} of {len(s["parts"])}</span> '
-                f'<a href="{p["slug"]}.html">{inline(p["title"])}</a> →')
-    else:
-        others = " · ".join(f'<a href="{p["slug"]}.html">{k + 1}. {inline(p["label"])}</a>' for k, p in enumerate(s["parts"][:-1]))
-        body = f'<span class="series-label">Earlier in this series</span> {others}'
-    label = "Next in this series" if i + 1 < len(s["parts"]) else "Earlier in this series"
-    return f'<nav class="series-next" aria-label="{label}"><p>{body}</p></nav>\n'
+    rows = t["rows"]
+    at = next(k for k, r in enumerate(rows) if r.get("a") is a or ("a" in r and r["a"]["slug"] == slug))
+    others = [rows[(at + 1 + k) % len(rows)] for k in range(len(rows) - 1)][:ALSO_SHOWN]
+    if not others:
+        return ""
+    return ('<nav class="read-next" aria-labelledby="rn-h">\n<p class="series-label" id="rn-h">Read next</p>\n'
+            '<ul class="compact-list">\n' + "".join(row_html(r, fresh=False, li_id=False) for r in others) + "</ul>\n"
+            f'<p class="rn-all"><a href="./#{t["id"]}">More in {inline(t["title"])}</a> →</p>\n</nav>\n')
 
 
 def featured_picture(feat):
@@ -709,6 +851,47 @@ def featured_html(feat, link_prefix=""):
                 f'<ol class="fparts" role="list">{parts}</ol>{more}</div>{pic}</aside>\n')
     return (f'<aside class="featured" aria-label="Featured article"><div class="ctext"><span class="flabel">Featured</span>'
             f'<a class="ftitle" href="{url}">{inline(feat["title"])}</a> →{dek}</div>{pic}</aside>\n')
+
+
+FEATURED_SHOWN = 3   # Dec 22: the articles index's Featured card holds up to this many pieces
+
+
+def featured_top(articles, n=FEATURED_SHOWN, today=None, series=None):
+    """Dec 22: the articles index's Featured card. The n items with the newest featured: dates on or before today,
+    newest first, by the same rule as featured_pick (whose first choice is this list's first). So the card is steered
+    as before, by dates: a later date on a piece puts it in the lead and moves the others down one. An article is left
+    out when its own series is already ahead of it in the card."""
+    from datetime import datetime, timezone
+    today = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    items = list(articles) + list(SERIES if series is None else series)
+    past = [a for a in items if re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.get("featured", "")) and a["featured"] <= today]
+    past.sort(key=lambda a: (a["featured"], a.get("kind") == "series", a["date"]), reverse=True)
+    out = []
+    for a in past:        # a part of a series already in the card isn't listed beside it (Eyeglasses under its own series)
+        own = SERIES_OF.get(a.get("slug")) if a.get("kind") != "series" else None
+        if own and any(f is own[0] for f in out):
+            continue
+        out.append(a)
+        if len(out) == n:
+            break
+    return out
+
+
+def featured_set_html(feats):
+    """One card for two or three featured pieces: the first with its whole dek, the others under it with a line each
+    (titles only on phones, by site.css). A series is its title, to its own page, tagged with its part count."""
+    def url(f):
+        return f'{(f.get("landing") or f["parts"][0]["slug"]) if f.get("kind") == "series" else f["slug"]}.html'
+    def tag(f):
+        return f' <span class="series-tag">Series · {len(f["parts"])} parts</span>' if f.get("kind") == "series" else ""
+    lead = feats[0]
+    out = ('<aside class="featured featured-set" aria-label="Featured"><div class="ctext"><span class="flabel">Featured</span>'
+           f'<a class="ftitle" href="{url(lead)}">{inline(lead["title"])}</a> →{tag(lead)}'
+           + (f'<p class="fdek">{inline(lead["dek"])}</p>' if lead.get("dek") else ""))
+    for f in feats[1:]:
+        out += (f'<div class="fitem"><a class="ftitle" href="{url(f)}">{inline(f["title"])}</a> →{tag(f)}'
+                + (f'<p class="fsub">{inline(f["dek"])}</p>' if f.get("dek") else "") + '</div>')
+    return out + '</div></aside>\n'
 
 
 def chart_prompt_pick(path=os.path.join("articles", "chart-prompts.json"), today=None):
@@ -950,18 +1133,28 @@ def menu_for(a):
 
 
 # Nov 22 (batch o): a compact signup form high on every article and tool page, replacing the one-line link that jumped
-# to the box at the bottom (most readers never got that far: 7 subscribers in four weeks). The bottom box stays. Presses
-# of either Subscribe button are counted (signup-top, signup-bottom); the footer and How This Site Is Paid For say so.
-DIGEST_FORM = ('<form class="dsub" action="https://buttondown.com/api/emails/embed-subscribe/EconomyInContext" method="post" '
-               'aria-label="Weekly digest" data-pagefind-ignore>'
-               '<p class="dsub-t"><b>Get the weekly digest.</b> One short email on Monday mornings: the week\'s new articles and charts, '
-               'and what comes out next. No ads.</p>'
-               '<div class="dsub-row"><label class="sr-only" for="dsub-email">Email address</label>'
-               '<input type="email" id="dsub-email" name="email" autocomplete="email" placeholder="Email address" required>'
-               '<button type="submit" data-goatcounter-click="signup-top" data-goatcounter-title="Weekly digest: Subscribe (top of page)">Subscribe</button></div>'
-               '<input type="hidden" name="embed" value="1"></form>\n')
+# to the box at the bottom (most readers never got that far: 7 subscribers in four weeks).
+# Dec 22: one form per article, where the text ends. In its first four weeks the form at the top was pressed once and
+# the box at the bottom three times, and it sat ahead of the article for a reader who had not yet
+# read a word of the site. It now follows the Read next block (read_next), opens with a line on what the site is, and
+# replaces both the form after the opening section and the box above the footer on articles. Tool pages start with the
+# tool again and keep the box above the footer, as do the pages that never had the top form (kind: page). Presses are
+# counted as signup-end (articles) and signup-bottom (the box); the footer and How This Site Is Paid For say that
+# presses of the Subscribe buttons are counted. The home page (index.html) keeps its own two forms.
+DIGEST_END = ('<form class="dsub dsub-end" action="https://buttondown.com/api/emails/embed-subscribe/EconomyInContext" method="post" '
+              'aria-label="Weekly digest" data-pagefind-ignore>'
+              '<p class="dsub-t"><b>New here?</b> This site explains the economy in plain words and links its numbers to their sources. '
+              'No ads, and no agenda beyond putting the numbers in context. <b>Get the weekly digest:</b> one short email on Monday '
+              'mornings with the week\'s new articles and charts, and what comes out next.</p>'
+              '<div class="dsub-row"><label class="sr-only" for="dsub-email">Email address</label>'
+              '<input type="email" id="dsub-email" name="email" autocomplete="email" placeholder="Email address" required>'
+              '<button type="submit" data-goatcounter-click="signup-end" data-goatcounter-title="Weekly digest: Subscribe (end of article)">Subscribe</button></div>'
+              '<input type="hidden" name="embed" value="1">'
+              '<p class="dsub-meta"><a href="https://buttondown.com/EconomyInContext/archive/">Past issues</a>'
+              '<span class="sep" aria-hidden="true">·</span><a href="how-this-site-is-paid-for.html#the-weekly-email">How addresses are kept</a></p>'
+              '</form>\n')
 
-FOOT = """
+_FOOT_SIGNUP = """
 <div class="wrap signup-wrap">
   <section class="signup" id="weekly" aria-labelledby="weekly-h">
     <h2 id="weekly-h">The weekly digest</h2>
@@ -973,7 +1166,8 @@ FOOT = """
     </form>
     <p class="smeta"><a href="https://buttondown.com/EconomyInContext/archive/">Past issues</a><span class="sep" aria-hidden="true">·</span><a href="how-this-site-is-paid-for.html#the-weekly-email">How addresses are kept</a></p>
   </section>
-</div>
+</div>"""
+_FOOT_REST = """
 <footer class="about">
   <div class="wrap">
     <p>Articles on this site aim to lay out what the figures show, what is settled, what is argued about and by whom. Every number links to its source where one exists, and corrections are noted on the article. The charts are live from the almanac and update as agencies publish.</p>
@@ -990,6 +1184,8 @@ FOOT = """
 </body>
 </html>
 """
+FOOT = _FOOT_SIGNUP + _FOOT_REST          # every page but an article that carries the form at its end (Dec 22)
+FOOT_NO_SIGNUP = _FOOT_REST
 
 
 
@@ -1112,7 +1308,7 @@ CARD_MISSING = []
 # index pages and Spanish pages carry no body and so are not indexed. Chart pages are marked in tools/chart_pages.py.
 # ---------------------------------------------------------------------------
 SEARCH_LOW = {"about", "how-this-site-is-paid-for", "for-teachers", "teaching-with-money-traps"}   # weight 0.5
-_SEARCH_IGNORE = re.compile(r'<(p class="dateline"|nav class="series"|p class="digest-nudge"|nav class="series-next"|'
+_SEARCH_IGNORE = re.compile(r'<(p class="dateline"|nav class="series"|p class="digest-nudge"|nav class="read-next"|'
                             r'section class="share-end"|ul class="sources"|h2 id="sources"|nav class="more-tools"|figure(?=[\s>]))')
 
 
@@ -1233,12 +1429,9 @@ def render_article(a):
     TOOL_BOX_FROM = a["slug"]
     body = md_to_html(a["body"])
     TOOL_BOX_FROM = ""
-    if a.get("kind") != "page":                   # Nov 8: the digest, after the opening section (a compact form since Nov 22)
-        first = body.find("<h2")                  # (In one sentence / The short version / The question ...), since most
-        second = body.find("<h2", first + 1) if first != -1 else -1   # phone readers never reach the box at the bottom.
-        if second != -1:                          # Template only: no article's date, updated: line, feed or sitemap entry changes.
-            body = body[:second] + DIGEST_FORM + body[second:]
-    nxt = series_next(a["slug"]) + share_end(a)  # Nov 11: the share row follows Next in this series
+    form_here = a.get("kind") != "page"          # Dec 22: one digest form, where the text ends (was after the opening section,
+    nxt = read_next(a) + (DIGEST_END if form_here else "") + share_end(a)   # Nov 8 and Nov 22, plus the box above the footer);
+                                                  # the share row follows. Template only: no date, feed or sitemap entry changes.
     for anchor in ('<h2 id="see-also">', '<h2 id="sources">'):
         if anchor in body:
             body = body.replace(anchor, nxt + anchor, 1)
@@ -1253,7 +1446,7 @@ def render_article(a):
         page += '<script src="../assets/tables.js' + asset_stamp("assets/tables.js") + '"></script>\n'
     page += '<script src="../assets/share.js' + asset_stamp("assets/share.js") + '"></script>\n'
     page = search_ignore(page)
-    page += FOOT
+    page += FOOT_NO_SIGNUP if form_here else FOOT
     return clean_chart_links(page, CHART_IDS) if clean_chart_links else page
 
 
@@ -1542,7 +1735,6 @@ def render_tool(a, by_href=None, more=None, groups=None):
         page += f'<div class="wrap article article-head">\n<h1>{inline(a["title"])}</h1>\n'
         if a.get("dek"):
             page += f'<p class="dek">{inline(a["dek"])}</p>\n'
-        page += DIGEST_FORM                                      # Nov 22: the digest in the first screen
         page += ('</div>\n<nav class="secnav" aria-label="On this page"><div class="wrap"><span class="secnav-label" aria-hidden="true">On this page</span>'
                  '<a class="to-top" href="#top" aria-label="Back to the top of the page">↑ Top</a><ul class="sections-nav" id="nav">'
                  + "".join(f'<li><a href="#{re.sub(r"[^a-z0-9]+", "-", g.lower()).strip("-")}">{inline(g)}</a></li>' for g, _ in groups) + '</ul></div></nav>\n')
@@ -1554,7 +1746,7 @@ def render_tool(a, by_href=None, more=None, groups=None):
         page += f'<h1>{inline(a["title"])}{chip}</h1>\n'
         if a.get("dek"):
             page += f'<p class="dek">{inline(a["dek"])}</p>\n'
-        page += DIGEST_FORM                                      # Nov 22: the digest above the tool (Tom's call)
+                                                                # Dec 22: the tool comes first again (the Nov 22 form above it is gone)
     body = a["body"]
     if name == "index":                                         # Nov 19: the chip on each Tools page entry, inside its link;
         by_href = by_href or {}                                 # the title in span.t carries the underline, so it stops at the title
@@ -1774,7 +1966,15 @@ def render_map():
             'loop\u2019s output.</figcaption></figure>')
 
 
-LATEST_SHOWN = 6     # newest pieces listed in full; older ones fold under "Earlier"
+LATEST_SHOWN = 5     # newest pieces listed under Latest; older ones fold under "Earlier" (6 full entries until Dec 22)
+
+# Dec 22: the household paths on the articles index, by the home page's own labels and in its order (index.html,
+# HOME_PATHS). Keep the two in step; a path missing here is listed after these by its title.
+PATH_LABELS = [("you-rent", "Renting"), ("you-are-buying-a-home", "Buying a home"),
+               ("you-own-with-a-fixed-mortgage", "Owning with a mortgage"), ("you-work-for-a-wage", "Working for a wage"),
+               ("you-are-looking-for-work", "Looking for work"), ("you-are-retired-on-a-fixed-income", "Retired on a fixed income"),
+               ("you-run-a-small-business", "Running a small business"), ("you-run-a-farm", "Running a farm"),
+               ("you-are-helping-a-young-person-with-money", "Helping a young person with money")]
 
 
 def tile_ids(a):
@@ -1801,43 +2001,28 @@ def load_tiles():
 
 
 def render_index(articles):
+    """The articles index. Dec 22: organized by reader topic (articles/topics.json, load_topics) instead of the site's
+    own kinds (Plain words: the numbers, the ideas, the series). In order: the search box; the On this page bar; the
+    Featured card (up to FEATURED_SHOWN pieces) beside Latest (LATEST_SHOWN compact rows, the rest folded); the
+    household paths as a grid of the home page's labels; then one band per topic, each article once and each series
+    as one row that opens its own page. The Make your own chart card and the indicator-loop diagram (render_map) are
+    no longer on this page; the card stays on the home page."""
     page = HEAD.format(title="Articles", desc="Longer reads on the U.S. economy: what the figures show, what is settled and what is argued about.",
                        canonical=f"{SITE}/articles/", css_v=asset_stamp("assets/site.css"), menu=site_menu("articles", page=True))
     page += '<div class="wrap article article-head">\n<h1>Articles</h1>\n<p class="dek">Longer reads on what the figures show, what is settled, and what is argued about.</p>\n'
     page += search_form("ix-q", "sform-ix") + '</div>\n'
     # the section bar sits between the title and the lead items, as the almanac's does, and the rest is main
     page += "{SECNAV}"
-    page += '<main class="wrap article" id="main">\n'
-    feat, _ = featured_pick(articles)
-    lead = (featured_html(feat) if feat else "") + chart_prompt_html(CHART_PROMPT, "../")
-    if lead:                                                # the two lead cards side by side (stacked on phones)
-        page += '<div class="lead">\n' + lead + '</div>\n'
+    page += '<main class="wrap article ix" id="main">\n'
 
-    def updated_note(a):
-        return (f'<span class="when">Updated {fmt_date(a["updated"])}</span>'
-                if a.get("updated") and a["updated"] != a["date"] else "")
-
-    def listing(items, dated):
-        # Full entries: title, dek, and the date for timely pieces. Evergreen pages show a
-        # date only once they have been updated, so a list of identical launch dates never reads as stale.
-        out = '<ul class="article-list">\n'
-        for a in items:
-            out += (f'<li><a href="{a["slug"]}.html"><span class="t">{inline(a["title"])}</span>{fresh_label(a)}</a>'
-                    + (f'<span class="d">{inline(a["dek"])}</span>' if a.get("dek") else "")
-                    + (f'<span class="when">{fmt_date(a["date"])}</span>' if dated else updated_note(a)) + "</li>\n")
-        return out + "</ul>\n"
-
-    def compact(items):
-        # One line each: the short name, then the hook. Page titles stay as they are for search.
+    def dated(items):
+        # Latest: one row each, the title and its date
         out = '<ul class="compact-list">\n'
         for a in items:
-            label, hook = a.get("label") or a["title"], a.get("hook") or ("" if a.get("label") else a.get("dek", ""))
-            out += (f'<li><a href="{a["slug"]}.html">{inline(label)}</a>{fresh_label(a)}'
-                    + (f'<span class="h"><span class="sep" aria-hidden="true"> — </span>{inline(hook)}</span>' if hook else "")
-                    + updated_note(a) + "</li>\n")
+            out += (f'<li><a href="{a["slug"]}.html">{inline(a["title"])}</a>{fresh_label(a)}'
+                    f'<span class="when">{fmt_date(a["date"])}</span></li>\n')
         return out + "</ul>\n"
 
-    timely = [a for a in articles if a.get("kind") not in ("concept", "path", "page")]    # newest first (main() sorts)
     # Latest is everything new that isn't a reference page: timely pieces and the idea pages (Plain words with
     # no tile: line). A series shows once, as its first part. Indicator pages and paths stay in their sections.
     latest = [a for a in articles if a.get("kind") not in ("concept", "path", "page") or (a.get("kind") == "concept" and not tile_ids(a))]
@@ -1853,63 +2038,41 @@ def render_index(articles):
         merged.append(a)
     latest = merged
     latest.sort(key=lambda a: (a["date"], a["title"]), reverse=True)
-    paths = sorted((a for a in articles if a.get("kind") == "path"), key=lambda a: (sort_order(a, 9), a["title"]))
-    concepts = [a for a in articles if a.get("kind") == "concept"]
-    numbers = [a for a in concepts if tile_ids(a)]
-    ideas = sorted((a for a in concepts if not tile_ids(a)), key=lambda a: (sort_order(a), a["title"]))
+    by_slug = {a["slug"]: a for a in articles}
+    paths = [(by_slug[slug], label) for slug, label in PATH_LABELS if slug in by_slug and by_slug[slug].get("kind") == "path"]
+    named = {a["slug"] for a, _ in paths}
+    paths += [(a, a["title"]) for a in sorted((a for a in articles if a.get("kind") == "path" and a["slug"] not in named),
+                                               key=lambda a: (sort_order(a, 9), a["title"]))]
 
-    in_series = [a for a in ideas if a["slug"] in SERIES_OF]          # Dec 20: the series have their own section and bar item
-    ideas = [a for a in ideas if a["slug"] not in SERIES_OF]
-    jump = [("#latest", "Latest", latest), ("#household-paths", "Your situation", paths),
-            ("#the-numbers", "The numbers", numbers), ("#the-ideas", "The ideas", ideas), ("#the-series", "The series", in_series)]
+    jump = ([("#latest", "Latest")] if latest else []) + ([("#household-paths", "Your situation")] if paths else []) \
+        + [("#" + t["id"], t["title"]) for t in TOPICS]
     secnav = ('<nav class="secnav" aria-label="On this page"><div class="wrap"><span class="secnav-label" aria-hidden="true">On this page</span><a class="to-top" href="#top" aria-label="Back to the top of the page">↑ Top</a>'
-              '<ul class="sections-nav" id="nav">' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t, items in jump if items)
+              '<ul class="sections-nav" id="nav">' + "".join(f'<li><a href="{h}">{inline(t)}</a></li>' for h, t in jump)
               + '</ul></div></nav>\n')
     page = page.replace("{SECNAV}", secnav, 1)
-    page += '<p class="feed-link">New and updated articles by feed reader: <a href="feed.xml">the Atom feed</a>.</p>\n'
 
+    feats = featured_top(articles)
+    card = featured_set_html(feats) if len(feats) > 1 else (featured_html(feats[0]) if feats else "")
+    late = ""
     if latest:
-        page += '<h2 id="latest">Latest</h2>\n' + listing(latest[:LATEST_SHOWN], dated=True)
+        late = '<h2 id="latest">Latest</h2>\n' + dated(latest[:LATEST_SHOWN])
         if len(latest) > LATEST_SHOWN:
-            page += (f'<details class="earlier"><summary><span class="more">Show {len(latest) - LATEST_SHOWN} earlier pieces ↓</span>'
+            late += (f'<details class="earlier"><summary><span class="more">Show {len(latest) - LATEST_SHOWN} earlier pieces ↓</span>'
                      f'<span class="less">Hide the earlier pieces ↑</span></summary>\n'
-                     + listing(latest[LATEST_SHOWN:], dated=True) + "</details>\n")
+                     + dated(latest[LATEST_SHOWN:]) + "</details>\n")
+    late += '<p class="feed-link">New and updated articles by feed reader: <a href="feed.xml">the Atom feed</a>.</p>\n'
+    page += ('<div class="ix-top">\n' + (f'<div class="ix-feat">\n{card}</div>\n' if card else "")
+             + f'<div class="ix-latest">\n{late}</div>\n</div>\n')
     if paths:
-        page += '<h2 id="household-paths">Start from your situation</h2>\n<p class="dek">Which of the numbers reach you, in what order, and how long they take. One page per kind of household.</p>\n'
-        page += listing(paths, dated=False)
-    if concepts:
-        page += '<h2 id="plain-words">Plain words</h2>\n<p class="dek">What each number is, how it reaches your household, and where the usual analogies break. Evergreen; updated when the facts change.</p>\n'
-    if numbers:
-        tiles = load_tiles()
-        position = {tid: i for i, (tid, _) in enumerate(tiles)}
-        section_of = dict(tiles)
-        numbers.sort(key=lambda a: (position.get(tile_ids(a)[0], len(tiles)), a["title"]))
-        groups = []                              # [(almanac section, [pages])], in the almanac's order
-        for a in numbers:
-            sec = section_of.get(tile_ids(a)[0], "More numbers" if tiles else "")
-            if groups and groups[-1][0] == sec:
-                groups[-1][1].append(a)
-            else:
-                groups.append((sec, [a]))
-        page += '<h3 id="the-numbers">The numbers</h3>\n<p class="lede">Pages for the numbers on the almanac, grouped as they are there.</p>\n'
-        page += render_map() + "\n"
-        for sec, items in groups:
-            page += '<section class="num-group">' + (f"<h4>{html.escape(sec)}</h4>" if sec else "") + compact(items) + "</section>\n"
-    if ideas:
-        page += '<h3 id="the-ideas">The ideas</h3>\n<p class="lede">The handful of ideas that untangle most arguments about the numbers.</p>\n'
-        page += compact(ideas)
-    if in_series:
-        # Dec 20: until now each series sat among the ideas, where its first part would fall. They are a section of their
-        # own, newest first (as on articles/series.html), each group keeping its id (series-<id>) and its parts in order.
-        by_slug = {a["slug"]: a for a in articles}
-        groups = {SERIES_OF[a["slug"]][0]["slug"]: SERIES_OF[a["slug"]][0] for a in in_series}
-        page += ('<h3 id="the-series">The series</h3>\n<p class="lede">Sets of pages meant to be read in order. Each title opens that '
-                 f'series\' own page, and <a href="{SERIES_INDEX}.html">every series is on one page</a>.</p>\n')
-        for s in sorted(groups.values(), key=lambda s: s["date"], reverse=True):
-            parts = [by_slug[p["slug"]] for p in s["parts"]]
-            title = (f'<a href="{s["landing"]}.html">{inline(s["title"])}</a>' if s.get("landing") else inline(s["title"]))
-            page += (f'<section class="num-group series-group" id="series-{s["slug"]}"><h4><span class="series-label">Series</span> '
-                     f'{title}</h4>' + compact(parts) + "</section>\n")
+        page += ('<h2 id="household-paths">Start from your situation</h2>\n<p class="lede">Which of the numbers reach you, in what order, '
+                 'and how long they take. One page per kind of household.</p>\n<ul class="paths-grid">\n'
+                 + "".join(f'<li><a href="{a["slug"]}.html">{inline(label)}</a>{fresh_label(a)}</li>\n' for a, label in paths) + "</ul>\n")
+    if TOPICS:
+        page += '<h2 id="by-topic">By topic</h2>\n<div class="topics">\n'
+        for t in TOPICS:
+            page += (f'<section class="num-group" id="{t["id"]}"><h4>{inline(t["title"])}</h4><ul class="compact-list">\n'
+                     + "".join(row_html(r) for r in t["rows"]) + "</ul>\n</section>\n")
+        page += "</div>\n"
     page += ('</main>\n<script src="../assets/secnav.js' + asset_stamp("assets/secnav.js") + '"></script>\n'
              '<script src="/assets/search.js' + asset_stamp("assets/search.js") + '" defer></script>\n' + FOOT)
     return page
@@ -2083,6 +2246,7 @@ def main():
                 spanish.append(a)
     articles.sort(key=lambda a: a["date"], reverse=True)
     load_series(articles)
+    load_topics(articles)                                   # Dec 22: the index's topics, and each article's Read next rows
     fixes = collect_corrections(articles)                   # the About page's log: <!--corrections--> on a line of its own
     for a in articles:
         if "<!--corrections-->" in a["body"]:
