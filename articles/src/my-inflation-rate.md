@@ -4,6 +4,7 @@ title_tag: Personal Inflation Calculator: What's My Own Inflation Rate?
 dek: What you spend each month, line by line: how much your own prices rose over the past year, next to the figure for prices overall, and the raise it would take to keep up.
 date: 2026-11-19
 kind: tool
+also: my inflation rate, household inflation
 ---
 
 <div class="mr-mount" data-tool="myrate"><p class="rb-noscript">This tool needs JavaScript. The section How it's worked out, below, explains the arithmetic, and Sources links to the figures.</p></div>

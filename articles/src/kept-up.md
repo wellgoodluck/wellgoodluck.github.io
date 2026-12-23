@@ -4,6 +4,7 @@ title_tag: Inflation Calculator: Has Your Pay Kept Up With Prices?
 dek: Put your pay, a benefit, your rent or any other amount next to what prices did over the same years.
 date: 2026-11-08
 kind: tool
+also: what was a dollar worth, adjust for inflation, then and now
 ---
 
 <div class="ku-mount" data-src="/data/tool-prices.json"><p class="rb-noscript">This tool needs JavaScript. The section How it's worked out, below, explains the arithmetic, and Sources links to the figures.</p></div>

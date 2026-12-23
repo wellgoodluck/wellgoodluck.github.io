@@ -858,8 +858,10 @@ def read_next(a, picks=()):
     The label is an h2 so the block can be reached by heading; the nav is always named "Read next"."""
     slug = a["slug"]
     arrow = ' <span aria-hidden="true">→</span>'
-    def wrap(body, cls=""):
-        return f'<nav class="read-next{cls}" aria-label="Read next">\n{body}</nav>\n'
+    count = (f' data-goatcounter-click="next/{slug}"'              # Dec 22: a tap on any link in the block counts as next/<this
+             f' data-goatcounter-title="{html.escape("Read next: " + plain(a["title"]), quote=True)}"')   # page's slug>, the way try/ and share/ do
+    def wrap(body, cls=""):                                         # (the footers and How This Site Is Paid For say so)
+        return f'<nav class="read-next{cls}" aria-label="Read next">\n{body.replace("<a href=", "<a" + count + " href=")}</nav>\n'
     def head(text):
         return f'<h2 class="series-label" id="rn-h">{text}</h2>\n'
     if slug in SERIES_OF:
@@ -1244,9 +1246,9 @@ def menu_for(a):
 DIGEST_END = ('<h2 class="sr-only">The weekly digest</h2>'
               '<form class="dsub dsub-end" action="https://buttondown.com/api/emails/embed-subscribe/EconomyInContext" method="post" '
               'aria-label="Weekly digest" data-pagefind-ignore>'
-              '<p class="dsub-t"><b>New here?</b> This site explains the economy in plain words and links its numbers to their sources. '
-              'No ads, and no agenda beyond putting the numbers in context. <b>Get the weekly digest:</b> one short email on Monday '
-              'mornings with the week\'s new articles and charts, and what comes out next.</p>'
+              '<p class="dsub-t">This site explains the economy in plain words and links its numbers to their sources. '
+              'No ads. <b>Get the weekly digest:</b> one email on Monday mornings with the week\'s new articles and charts, '
+              'and what comes out next. No tracking of opens or clicks.</p>'
               '<div class="dsub-row"><label class="sr-only" for="dsub-email">Email address</label>'
               '<input type="email" id="dsub-email" name="email" autocomplete="email" placeholder="Email address" required>'
               '<button type="submit" data-goatcounter-click="signup-end" data-goatcounter-title="Weekly digest: Subscribe (end of article)">Subscribe</button></div>'
@@ -1273,7 +1275,7 @@ _FOOT_REST = """
   <div class="wrap">
     <p>Articles on this site aim to lay out what the figures show, what is settled, what is argued about and by whom. Every number links to its source where one exists, and corrections are noted on the article. The charts are live from the almanac and update as agencies publish.</p>
     <p class="reuse">Free to reuse with credit: Economy in Context (economyincontext.org). The charts and writing here are licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>. Credit the data to its source, named on each chart.</p>
-    <p>This site has no ads and no agenda beyond putting the numbers in context. It explains how things work. It is not tax, legal or financial advice. It sets no cookies and keeps nothing that identifies you; it does count page views, clicks on a few links on the home page, presses of the Subscribe buttons (never the address typed), and uses of the share, copy and print buttons and the Try it with your own numbers links on articles. The optional weekly email is sent through Buttondown, which keeps the addresses for that and nothing else. It is paid for by the person who runs it, out of pocket; <a href="how-this-site-is-paid-for.html">here is how</a>, how visits are counted, and how to chip in if you want to. Questions and corrections: <a href="mailto:hello@economyincontext.org">hello@economyincontext.org</a>.</p>
+    <p>This site has no ads and no agenda beyond putting the numbers in context. It explains how things work. It is not tax, legal or financial advice. It sets no cookies and keeps nothing that identifies you; it does count page views, clicks on a few links on the home page, presses of the Subscribe buttons (never the address typed), and uses of the share, copy and print buttons, the Try it with your own numbers links and the Read next links on articles. The optional weekly email is sent through Buttondown, which keeps the addresses for that and nothing else. It is paid for by the person who runs it, out of pocket; <a href="how-this-site-is-paid-for.html">here is how</a>, how visits are counted, and how to chip in if you want to. Questions and corrections: <a href="mailto:hello@economyincontext.org">hello@economyincontext.org</a>.</p>
     <p class="about-link"><a href="/search/">Search every article, chart and tool →</a></p>
     <p class="about-link"><a href="/tools/">Tools: put your own figures next to the national numbers →</a></p>
     <p class="about-link"><a href="for-teachers.html">For teachers: free lessons built on these numbers →</a></p>
@@ -1448,9 +1450,12 @@ def search_open(a):
         return "<article>"
     lab = search_label(a)
     low = a["slug"] in SEARCH_LOW or a["slug"].startswith("lesson-")
+    also = a.get("also", "")
+    if a.get("kind") == "tool" and a.get("title_tag"):     # Dec 22: a tool's name in search engines ("Inflation Calculator: …",
+        also = a["title_tag"].split(":")[0] + (", " + also if also else "")   # its title_tag) is what readers type here too
     return ("<article data-pagefind-body" + (' data-pagefind-weight="0.5"' if low else "")
             + (f' data-pagefind-meta="kind:{html.escape(lab, quote=True)}"' if lab else "") + ">"
-            + search_also_meta(a.get("also", "")))
+            + search_also_meta(also))
 
 
 def search_ignore(page):
@@ -1841,9 +1846,12 @@ def render_tool(a, by_href=None, more=None, groups=None):
         page += ('</div>\n<nav class="secnav" aria-label="On this page"><div class="wrap"><span class="secnav-label" aria-hidden="true">On this page</span>'
                  '<a class="to-top" href="#top" aria-label="Back to the top of the page">↑ Top</a><ul class="sections-nav" id="nav">'
                  + "".join(f'<li><a href="#{re.sub(r"[^a-z0-9]+", "-", g.lower()).strip("-")}">{inline(g)}</a></li>' for g, _ in groups) + '</ul></div></nav>\n')
-        page += '<main class="wrap article tool-page" id="main">\n<article>\n'
+        # Dec 22: the Tools page is in the search index, so "tools" and "calculator" find the list. Its h1 sits above
+        # the article, so the title is given to the index here.
+        page += ('<main class="wrap article tool-page" id="main">\n' + search_open(a)
+                 + f'<span hidden data-pagefind-meta="title">{html.escape(plain(a["title"]))}</span>\n')
     else:
-        page += '<main class="wrap article tool-page" id="main">\n' + ("<article>" if name == "index" else search_open(a)) + '\n'
+        page += '<main class="wrap article tool-page" id="main">\n' + search_open(a) + '\n'
         # Nov 19: a new tool's chip after its title, as on chart pages; kept out of the search index so results never say "New"
         chip = "" if name == "index" else fresh_label(a, TOOL_LABEL_START, " data-pagefind-ignore")
         page += f'<h1>{inline(a["title"])}{chip}</h1>\n'

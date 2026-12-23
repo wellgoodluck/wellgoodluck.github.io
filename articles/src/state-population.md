@@ -5,6 +5,7 @@ dek: A map of where each state gained and lost people in the latest year. Pick a
 date: 2026-11-22
 updated: 2026-12-20
 kind: tool
+also: which states are growing, population by state, state migration
 more_tools: kept-up, my-inflation-rate
 ---
 

@@ -4,6 +4,7 @@ title_tag: Lead Cost Calculator: Does Paying for Leads Pay for Itself?
 dek: Lead services charge a small business for each customer request, a set amount a month or each click on an ad. What counts is what each job you book costs in leads, and what's left to pay you for the work.
 date: 2026-12-13
 kind: tool
+also: cost per lead, lead calculator, lead generation
 more_tools: take-home-per-hour, car-ownership-cost
 ---
 

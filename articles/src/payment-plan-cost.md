@@ -4,6 +4,7 @@ title_tag: Payment Plan Cost Calculator: The True Yearly Rate
 dek: Rent-to-own, a payday loan, pay in 4 or any plan of equal payments: the total you'd pay, the extra over the price, and the yearly rate it works out to.
 date: 2026-11-09
 kind: tool
+also: buy now pay later calculator, apr calculator, installment plan
 ---
 
 <div class="mt-mount" data-tool="plan"><p class="rb-noscript">This tool needs JavaScript. The section How it's worked out, below, explains the arithmetic.</p></div>

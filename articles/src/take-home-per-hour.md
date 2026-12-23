@@ -4,6 +4,7 @@ title_tag: Real Hourly Wage Calculator: What Do I Take Home per Hour?
 dek: Your take-home pay, your hours and your commute: what you keep for each hour you give to work, and what something costs in hours of it.
 date: 2026-11-19
 kind: tool
+also: take home pay calculator, paycheck calculator, hourly wage calculator
 ---
 
 <div class="mt-mount" data-tool="hour"><p class="rb-noscript">This tool needs JavaScript. The section How it's worked out, below, explains the arithmetic.</p></div>

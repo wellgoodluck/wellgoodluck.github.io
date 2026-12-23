@@ -4,6 +4,7 @@ title_tag: Car Loan Length Calculator: 4, 5, 6 or 7 Years
 dek: The same car on a four-, five-, six- or seven-year loan: the monthly payment, the interest, and what you'd still owe along the way.
 date: 2026-11-09
 kind: tool
+also: car loan calculator, auto loan calculator, car payment calculator
 ---
 
 <div class="mt-mount" data-tool="car"><p class="rb-noscript">This tool needs JavaScript. The section How it's worked out, below, explains the arithmetic.</p></div>

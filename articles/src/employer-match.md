@@ -4,6 +4,7 @@ title_tag: 401(k) Match Calculator: Are You Getting the Full Match?
 dek: Your pay, your employer's match formula and what you put in: the match you get, the match you leave behind, and what it could grow to.
 date: 2026-11-09
 kind: tool
+also: 401k match calculator, employer match calculator
 more_tools: take-home-per-hour
 ---
 

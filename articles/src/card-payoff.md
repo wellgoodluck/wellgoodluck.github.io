@@ -4,6 +4,7 @@ title_tag: Credit Card Payoff Calculator: How Long Will It Take?
 dek: Your balance, your card's rate and what you can pay each month, against paying only the minimum.
 date: 2026-11-09
 kind: tool
+also: minimum payment calculator, credit card calculator
 ---
 
 <div class="mt-mount" data-tool="card"><p class="rb-noscript">This tool needs JavaScript. The section How it's worked out, below, explains the arithmetic.</p></div>
