@@ -91,8 +91,8 @@ Anything under `## Sources`, up to the next heading, is rendered as a sources li
 Topics (articles/topics.json, Dec 22): the articles index lists everything under reader topics, in the order written
 in that file; each item is an article ({"slug": ...}) or a series ({"series": ...}, one row that opens the series'
 page). A new article needs a line there: one in no topic is listed under a last band, "More", with a WARNING in the
-build log. An article outside any series ends with the pages its own See also names ("Read next"); the topic's
-order supplies those rows only when its See also names none. Optional per item: "also": true (a second listing under
+build log. An article outside any series, and each household path, ends with the pages its own See also names
+("Read next"); the topic's order supplies an article's rows only when its See also names none. Optional per item: "also": true (a second listing under
 another topic) and, on a series, "parts": true (name its pages under its row).
 
 Series (articles/series.json, optional): a series lists its parts in reading order by slug, each with a short
@@ -822,7 +822,7 @@ def promote_see_also(a):
     Items of any other shape (two links, a chart, a tool) stay where they are. No See also, or none that qualifies:
     (the body as written, [])."""
     slug = a["slug"]
-    if slug in SERIES_OF or a.get("kind") in ("page", "path", "tool") or a.get("generated"):
+    if slug in SERIES_OF or a.get("kind") in ("page", "tool") or a.get("generated"):    # household paths too (Dec 22, later)
         return a["body"], []
     m = re.search(r"^## See also[ \t]*\n(.*?)(?=^## |\Z)", a["body"], re.S | re.M)
     if not m:
@@ -853,7 +853,8 @@ def read_next(a, picks=()):
     an unnumbered set (series_word): the same block headed "More in <set>", with no part numbers, wrapping at the end.
     Any other listed article: the pages its own See also names (picks, from promote_see_also); with none, up to
     ALSO_SHOWN rows from its topic on the index, the ones after it; then a link to that topic when it holds more than
-    was just shown. Nothing for pages or household paths, or an article with neither picks nor a topic.
+    was just shown. A household path: its See also picks and a link to the list of paths on the index. Nothing for
+    pages, a path with no picks, or an article with neither picks nor a topic.
     The label is an h2 so the block can be reached by heading; the nav is always named "Read next"."""
     slug = a["slug"]
     arrow = ' <span aria-hidden="true">→</span>'
@@ -885,7 +886,8 @@ def read_next(a, picks=()):
         else:
             body = head('Earlier in this series') + rows(parts[:-1][:ALSO_SHOWN])
         return wrap(body + every)
-    if a.get("kind") in ("page", "path"):
+    path = a.get("kind") == "path"                  # a household path ends with its own See also picks, like an article,
+    if a.get("kind") == "page" or (path and not picks):   # and a link to the other paths; it sits in no topic
         return ""
     t = TOPIC_OF.get(slug)
     if picks:
@@ -906,8 +908,12 @@ def read_next(a, picks=()):
         return ""
     if not lis:
         return ""
-    more = (f'<p class="rn-all"><a href="./#{t["id"]}">More in {inline(t["title"])}</a>{arrow}</p>\n'
-            if t and len(t["rows"]) > ALSO_SHOWN + 1 else "")       # a topic of four rows or fewer has nothing more to show
+    if path:
+        n = sum(1 for x in BY_SLUG.values() if x.get("kind") == "path")
+        more = f'<p class="rn-all"><a href="./#household-paths">All {n} situations</a>{arrow}</p>\n'
+    else:
+        more = (f'<p class="rn-all"><a href="./#{t["id"]}">More in {inline(t["title"])}</a>{arrow}</p>\n'
+                if t and len(t["rows"]) > ALSO_SHOWN + 1 else "")   # a topic of four rows or fewer has nothing more to show
     return wrap(head('Read next') + '<ul class="compact-list">\n' + lis + "</ul>\n" + more, cls)
 
 
@@ -2178,6 +2184,9 @@ def render_index(articles):
         if SERIES and SERIES_INDEX in by_slug:       # the list of every series, which the old index's own section gave
             page += (f'<p class="rn-all ix-series"><a href="{SERIES_INDEX}.html">All {len(SERIES)} series</a>'
                      ' <span aria-hidden="true">→</span></p>\n')
+        # the tools, beside the topics: the menu drops Tools below 900px, which left the footer as the only way there
+        page += ('<p class="rn-all ix-series ix-tools"><a href="/tools/">Tools: put your own figures next to the national numbers</a>'
+                 '&nbsp;<span aria-hidden="true">→</span></p>\n')
     page += ('</main>\n<script src="../assets/secnav.js' + asset_stamp("assets/secnav.js") + '"></script>\n'
              '<script src="/assets/search.js' + asset_stamp("assets/search.js") + '" defer></script>\n' + FOOT)
     return page

@@ -110,7 +110,9 @@ a.brand:hover .nm { text-decoration: underline; text-decoration-thickness: 1px; 
 .figure .v { font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
 .figure .stack { display: flex; gap: 2px; height: 28px; }
 .figure .seg { display: flex; align-items: center; min-width: 0; overflow: hidden; padding: 0 6px; border-radius: 4px; background: var(--series); color: #fff; }
-.figure .seg.s4 { color: var(--page); }
+.figure .seg.s3 { color: var(--ink); }    /* Dec 22: a label takes the text color that reads on its own segment, 4.5:1 or better in both */
+.figure .seg.s4 { color: var(--page); }   /* schemes. White on the ochre segment was 3.0:1; in the dark scheme white on teal and on orange */
+@media screen and (prefers-color-scheme: dark) { .figure .seg { color: var(--page); } .figure .seg.s3 { color: var(--ink); } }   /* was 2.6:1 and 2.5:1 */
 .figure .seg .v { color: inherit; font-weight: 600; font-size: 12.5px; }
 .figure .legend { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .figure .legend li { margin: 0; }
@@ -905,6 +907,8 @@ ol.s-results > li:last-child { border-bottom: 1px solid var(--hairline); }
 /* the list of every series, under the topics */
 .ix .ix-series { margin: 14px 0 0; font-size: 15px; }
 .ix .ix-series a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.ix .ix-series.ix-tools { margin-top: 4px; }   /* the way to the tools, under it: the menu shows Tools only from 900px */
+.ix .ix-series.ix-tools a { display: inline; padding: 10px 0; }   /* a sentence that wraps on a phone: inline, so the arrow stays with its last word */
 /* the bar on the articles index: one row at every width. Topics one by one on a phone, "By topic" once where they sit in columns */
 .sections-nav li.sn-narrow { display: none; }
 @media (max-width: 760px) {

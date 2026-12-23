@@ -50,9 +50,9 @@
         {"slug": "nine-of-ten-prescriptions"},
         {"slug": "the-locked-pod"},
         {"slug": "what-sets-the-price-of-gas"},
-        {"slug": "who-makes-money-on-a-gallon"},
+        {"slug": "who-makes-money-on-a-gallon", "hook": "why the extra profit in 2026 is in refining, not in pumping crude, and the argument over gouging"},
         {"slug": "what-sets-grocery-prices"},
-        {"slug": "why-everything-costs-30-percent-more"},
+        {"slug": "why-everything-costs-30-percent-more", "hook": "the shocks that raised prices since 2019, and why none will put them back"},
         {"slug": "four-prices-inside-inflation"},
         {"slug": "who-referees-the-marketplace"}
       ]
@@ -65,8 +65,8 @@
         {"slug": "what-is-the-unemployment-rate"},
         {"slug": "what-are-jobless-claims"},
         {"slug": "what-is-hourly-pay"},
-        {"slug": "the-frozen-job-market"},
-        {"slug": "growth-without-hiring"}
+        {"slug": "the-frozen-job-market", "hook": "few layoffs and little hiring at the same time, and what that has meant before"},
+        {"slug": "growth-without-hiring", "hook": "how the economy can grow fast while adding few jobs"}
       ]
     },
     {
@@ -80,7 +80,7 @@
         {"slug": "what-is-the-10-year-yield"},
         {"slug": "what-are-retail-sales"},
         {"slug": "what-is-a-recession"},
-        {"slug": "is-this-1973"}
+        {"slug": "is-this-1973", "hook": "where the 2026 oil shock matches the one that began the 1970s, and where it doesn't"}
       ]
     },
     {
@@ -114,9 +114,9 @@
         {"slug": "revisions-and-vintages"},
         {"slug": "supply-vs-demand"},
         {"slug": "how-a-true-number-can-mislead"},
-        {"slug": "what-the-first-print-got-wrong"},
-        {"slug": "indexed-to-inauguration"},
-        {"slug": "what-technology-does-to-the-numbers"}
+        {"slug": "what-the-first-print-got-wrong", "hook": "seventy years of jobs reports, each compared with the number it became"},
+        {"slug": "indexed-to-inauguration", "hook": "comparing presidents on the economy, and how much the method decides"},
+        {"slug": "what-technology-does-to-the-numbers", "hook": "why steam, electricity, computers and AI each took years to show up in productivity"}
       ]
     }
   ]
