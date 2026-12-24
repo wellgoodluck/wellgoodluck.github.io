@@ -250,6 +250,10 @@
         {
           "slug": "solar-loan-dealer-fees",
           "label": "Solar loans"
+        },
+        {
+          "slug": "unused-gift-cards",
+          "label": "Gift cards"
         }
       ],
       "featured": "2026-11-09"

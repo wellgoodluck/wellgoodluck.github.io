@@ -37,6 +37,7 @@ The store owner knows her December. The agencies estimate it, from a few years o
 - [Revisions and vintages](revisions-and-vintages.html): the other reason a published number changes after publication.
 - [Jobless claims](what-are-jobless-claims.html): the weekly number where the calendar bites hardest.
 - [The jobs report](what-is-the-jobs-report.html): the January benchmark and seasonal recalculation.
+- [December, unadjusted](december-unadjusted.html): the holiday hiring and January layoffs in the raw counts.
 
 ## Sources
 

@@ -42,6 +42,7 @@ Each page also has a picture drawn for the site. The statements, pay stubs and p
 {{after 2026-11-24}}
 - [Does Prime Pay for Itself?](does-prime-pay-for-itself.html): the math on a shipping membership, and the spending it leaves out.
 {{/after}}
+- [The Card in the Drawer](unused-gift-cards.html): where the money on an unused gift card ends up, and the rules on expiration, fees and cashing out.
 
 ## Borrowing
 

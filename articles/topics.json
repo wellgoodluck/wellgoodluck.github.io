@@ -54,7 +54,9 @@
         {"slug": "what-sets-grocery-prices"},
         {"slug": "why-everything-costs-30-percent-more", "hook": "the shocks that raised prices since 2019, and why none will put them back"},
         {"slug": "four-prices-inside-inflation"},
-        {"slug": "who-referees-the-marketplace"}
+        {"slug": "who-referees-the-marketplace"},
+        {"slug": "where-returns-go"},
+        {"slug": "why-toys-got-cheaper"}
       ]
     },
     {
@@ -101,7 +103,8 @@
       "title": "Farming",
       "items": [
         {"slug": "who-will-farm-next"},
-        {"slug": "farm-crisis-1980s"}
+        {"slug": "farm-crisis-1980s"},
+        {"slug": "the-christmas-tree-crop"}
       ]
     },
     {
@@ -111,6 +114,7 @@
         {"slug": "rate-vs-level"},
         {"slug": "real-vs-nominal"},
         {"slug": "seasonal-adjustment"},
+        {"slug": "december-unadjusted"},
         {"slug": "revisions-and-vintages"},
         {"slug": "supply-vs-demand"},
         {"slug": "how-a-true-number-can-mislead"},
