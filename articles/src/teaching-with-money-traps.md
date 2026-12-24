@@ -206,6 +206,14 @@ For lessons built on the almanac's own numbers (inflation, unemployment, recessi
 - **Activity:** List everything you or your family ordered online last month and mark each item "needed it fast," "could have waited," or "wouldn't have bought."
 {{/after}}
 
+## Gift cards: The Card in the Drawer
+
+[Read the page](unused-gift-cards.html)
+
+- A $50 gift card has $6.40 left on it. Name three places that money could end up.
+- Who should get money nobody spends: the store, the state, or someone else? What is each side's argument?
+- **Activity:** Find the gift cards in your household, check each balance, and add them up. Then look up whether your state lets you cash out a small balance.
+
 {{after 2026-12-01}}
 ## When cheap costs you
 

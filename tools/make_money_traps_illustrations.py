@@ -1136,6 +1136,44 @@ def prime_ledger():
           "illustration.")
 
 
+# ---------------------------------------------------------------- gift cards (Dec 24)
+def gift_card_endings():
+    """The Card in the Drawer (Dec 24): a $50 gift card with $6.40 left, and the five places that $6.40 can end up."""
+    b = []
+    b.append(T(0, 16, "$6.40 left on a $50 gift card", "h"))
+    b.append(T(0, 36, "Five ways it can end, and who gets the money", "s i2"))
+    # the card
+    y = 52
+    b.append(R(0.5, y + 0.5, W - 1, 92, "sheet", rx=8))
+    b.append(tag(12, y + 12, 86, 22, "GIFT CARD"))
+    b.append(T(W - 12, y + 29, "$50.00", "m", "end"))
+    b.append(L(12, y + 44, W - 12, y + 44, "rule"))
+    b.append(T(12, y + 63, "Spent on the first visit", "s"))
+    b.append(T(W - 12, y + 63, money(-43.60), "s", "end"))
+    b.append(T(12, y + 83, "Left on the card", "s b"))
+    b.append(T(W - 12, y + 83, money(6.40), "s b", "end"))
+    y += 108
+    rows = [("You ask for it in cash", "California: any balance under $15", "You"),
+            ("You go back and spend it", "It can't expire for five years", "You"),
+            ("A monthly fee starts", "After a year unused, at $2.50 a month", "The issuer"),
+            ("Never used; the state claims cards", "Sent to unclaimed property", "The state"),
+            ("Never used; the state exempts cards", "Counted as the company's income", "The store")]
+    for i, (head, sub, who) in enumerate(rows):
+        b.append(R(0.5, y + 0.5, W - 1, 52, "sheet", rx=4))
+        b.append(T(12, y + 22, tx(head), "s b"))
+        b.append(T(12, y + 41, tx(sub), "xs i2"))
+        w = 74
+        b.append(tag(W - 12 - w, y + 15, w, 22, who))
+        y += 60
+    b.append(fictional(W, y + 14))
+    write("gift-card-endings", y + 22, b, "A $50 gift card with $6.40 left, and where the $6.40 can end up",
+          "A gift card bought for $50.00; $43.60 spent on the first visit; $6.40 left. Five endings. You ask for it in "
+          "cash (California: any balance under $15): you get it. You go back and spend it (it can't expire for five "
+          "years): you get it. A monthly fee starts after a year unused, at $2.50 a month: the issuer gets it. Never "
+          "used, and the state claims gift cards: it is sent to the state's unclaimed property office. Never used, and "
+          "the state exempts gift cards: the store counts it as income. Fictional, for illustration.")
+
+
 # ---------------------------------------------------------------- 24. when cheap costs you (Nov 14)
 def receipt_shape(x, y, w, h, teeth=9):
     """A paper receipt with a torn (zigzag) bottom edge."""
@@ -1476,7 +1514,7 @@ for fn in (credit_score_factors, overdraft_statement, overdraft_optin, card_mini
            subs_statement, finfluencer_post, one_percent_curve, two_savers, pay_stub, student_balance, worry_ad,
            four_borrowers, betting_cost, gig_payouts, scam_texts, cosigner_notice, statement_marked, cushion_costs,
            one_name_reach, creep_bars, stub_split, two_balances, budget_bar, rate_gap, both_ways, prime_ledger,
-           ride_receipt, three_calls, loan_amounts):
+           ride_receipt, three_calls, loan_amounts, gift_card_endings):
     fn()
 
 LANG = "es"

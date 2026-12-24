@@ -41,6 +41,8 @@ A $50 gift card to a chain store. The purchases, the leftover and the fee are ma
 
 You spend $43.60 on the first visit. The card now holds $6.40, too little to buy much, so it goes in a drawer.
 
+{{illustration name=gift-card-endings caption="The same $6.40, five ways. Which ending applies depends on the state, the kind of card, and whether anyone asks."}}
+
 - **In California**, $6.40 is under $15, so the store has to give it to you in cash if you ask.
 - **In a state with no cash-out rule**, the $6.40 waits. Under the federal rule it can't expire for at least five years.
 - **If the card carries an inactivity fee**, the fee can't start until twelve months without use. At a made-up $2.50 a month, $6.40 is gone in the third month of fees.

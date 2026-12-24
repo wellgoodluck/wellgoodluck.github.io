@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 482" role="img" aria-labelledby="gift-card-endings-t gift-card-endings-d"><title id="gift-card-endings-t">A $50 gift card with $6.40 left, and where the $6.40 can end up</title><desc id="gift-card-endings-d">A gift card bought for $50.00; $43.60 spent on the first visit; $6.40 left. Five endings. You ask for it in cash (California: any balance under $15): you get it. You go back and spend it (it can&#x27;t expire for five years): you get it. A monthly fee starts after a year unused, at $2.50 a month: the issuer gets it. Never used, and the state claims gift cards: it is sent to the state&#x27;s unclaimed property office. Never used, and the state exempts gift cards: the store counts it as income. Fictional, for illustration.</desc>
+<text x="0" y="16" class="h">$6.40 left on a $50 gift card</text>
+<text x="0" y="36" class="s i2">Five ways it can end, and who gets the money</text>
+<rect x="0.5" y="52.5" width="359" height="92" rx="8" class="sheet"/>
+<rect x="12" y="64" width="86" height="22" rx="3" class="ink-fill"/><text x="55" y="79.5" text-anchor="middle" class="xs rev">GIFT CARD</text>
+<text x="348" y="81" text-anchor="end" class="m">$50.00</text>
+<line x1="12" y1="96" x2="348" y2="96" class="rule"/>
+<text x="12" y="115" class="s">Spent on the first visit</text>
+<text x="348" y="115" text-anchor="end" class="s">−$43.60</text>
+<text x="12" y="135" class="s b">Left on the card</text>
+<text x="348" y="135" text-anchor="end" class="s b">$6.40</text>
+<rect x="0.5" y="160.5" width="359" height="52" rx="4" class="sheet"/>
+<text x="12" y="182" class="s b">You ask for it in cash</text>
+<text x="12" y="201" class="xs i2">California: any balance under $15</text>
+<rect x="274" y="175" width="74" height="22" rx="3" class="ink-fill"/><text x="311" y="190.5" text-anchor="middle" class="xs rev">You</text>
+<rect x="0.5" y="220.5" width="359" height="52" rx="4" class="sheet"/>
+<text x="12" y="242" class="s b">You go back and spend it</text>
+<text x="12" y="261" class="xs i2">It can&#x27;t expire for five years</text>
+<rect x="274" y="235" width="74" height="22" rx="3" class="ink-fill"/><text x="311" y="250.5" text-anchor="middle" class="xs rev">You</text>
+<rect x="0.5" y="280.5" width="359" height="52" rx="4" class="sheet"/>
+<text x="12" y="302" class="s b">A monthly fee starts</text>
+<text x="12" y="321" class="xs i2">After a year unused, at $2.50 a month</text>
+<rect x="274" y="295" width="74" height="22" rx="3" class="ink-fill"/><text x="311" y="310.5" text-anchor="middle" class="xs rev">The issuer</text>
+<rect x="0.5" y="340.5" width="359" height="52" rx="4" class="sheet"/>
+<text x="12" y="362" class="s b">Never used; the state claims cards</text>
+<text x="12" y="381" class="xs i2">Sent to unclaimed property</text>
+<rect x="274" y="355" width="74" height="22" rx="3" class="ink-fill"/><text x="311" y="370.5" text-anchor="middle" class="xs rev">The state</text>
+<rect x="0.5" y="400.5" width="359" height="52" rx="4" class="sheet"/>
+<text x="12" y="422" class="s b">Never used; the state exempts cards</text>
+<text x="12" y="441" class="xs i2">Counted as the company&#x27;s income</text>
+<rect x="274" y="415" width="74" height="22" rx="3" class="ink-fill"/><text x="311" y="430.5" text-anchor="middle" class="xs rev">The store</text>
+<text x="360" y="474" text-anchor="end" class="cap">FICTIONAL · FOR ILLUSTRATION</text>
+</svg>
