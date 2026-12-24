@@ -79,6 +79,12 @@
    "title": "Debt: four kinds of borrower, and why Washington isn't a household",
    "v": "1"
   },
+  "december-unadjusted": {
+   "file": "december-unadjusted.724e6fba.png",
+   "label": "In plain words",
+   "title": "December, Unadjusted: The Holiday Hiring and the January Layoffs the Headlines Leave Out",
+   "v": "1"
+  },
   "does-prime-pay-for-itself": {
    "file": "does-prime-pay-for-itself.43ff5fcb.png",
    "label": "Money Traps · Part 23",
@@ -176,9 +182,9 @@
    "v": "1"
   },
   "health-care": {
-   "file": "health-care.1d08ec09.png",
+   "file": "health-care.2d11462a.png",
    "label": "A series",
-   "title": "Health care: what it costs, who gains, who lobbies",
+   "title": "Health care: what it costs, who gains, who lobbies, what it buys",
    "v": "1"
   },
   "hearing-aids-otc": {
@@ -553,6 +559,12 @@
    "title": "The Cable Franchise: How One Cable Company per Town Became the Rule",
    "v": "1"
   },
+  "the-christmas-tree-crop": {
+   "file": "the-christmas-tree-crop.bc2fa3e2.png",
+   "label": "In plain words",
+   "title": "A Crop That Takes Ten Years: The Economics of the Christmas Tree",
+   "v": "1"
+  },
   "the-co-ops-wire-the-countryside": {
    "file": "the-co-ops-wire-the-countryside.6de06301.png",
    "label": "Who Owns the Wires · Part 10",
@@ -581,6 +593,12 @@
    "file": "the-frozen-job-market.0eb0e8a7.png",
    "label": "October 28, 2026",
    "title": "The Frozen Job Market",
+   "v": "1"
+  },
+  "unused-gift-cards": {
+   "file": "unused-gift-cards.085929dd.png",
+   "label": "Money Traps · Part 27",
+   "title": "The Card in the Drawer: Where Unspent Gift Card Money Goes",
    "v": "1"
   },
   "what-a-town-gets-from-a-drive-thru": {
@@ -620,8 +638,8 @@
    "v": "1"
   },
   "what-health-insurance-costs": {
-   "file": "what-health-insurance-costs.038f7a95.png",
-   "label": "Health care: what it costs, who gains, who lobbies · Part 1",
+   "file": "what-health-insurance-costs.cbb0c8c7.png",
+   "label": "Health care: what it costs, who gains, who lobbies, what it buys · Part 1",
    "title": "What Health Insurance Costs, and Why the CPI Can Say It Fell",
    "v": "1"
   },
@@ -745,6 +763,12 @@
    "title": "Where Americans Are Moving",
    "v": "1"
   },
+  "where-returns-go": {
+   "file": "where-returns-go.5705f856.png",
+   "label": "In plain words",
+   "title": "Where the Return Goes: What Happens to the Things We Send Back",
+   "v": "1"
+  },
   "where-the-money-goes": {
    "file": "where-the-money-goes.07bfedf1.png",
    "label": "Who Owns Main Street · Part 9",
@@ -752,8 +776,8 @@
    "v": "1"
   },
   "who-gains-and-who-pays-in-health-care": {
-   "file": "who-gains-and-who-pays-in-health-care.19cc7d3a.png",
-   "label": "Health care: what it costs, who gains, who lobbies · Part 2",
+   "file": "who-gains-and-who-pays-in-health-care.b88435cc.png",
+   "label": "Health care: what it costs, who gains, who lobbies, what it buys · Part 2",
    "title": "Who Gains and Who Pays: Health Care as It Is, Single Payer, and the Options Between",
    "v": "1"
   },
@@ -776,8 +800,8 @@
    "v": "1"
   },
   "who-lobbies-on-health-care": {
-   "file": "who-lobbies-on-health-care.5fdbb9b0.png",
-   "label": "Health care: what it costs, who gains, who lobbies · Part 3",
+   "file": "who-lobbies-on-health-care.e0332d43.png",
+   "label": "Health care: what it costs, who gains, who lobbies, what it buys · Part 3",
    "title": "Who Lobbies on Health Care, How Much, and on What",
    "v": "1"
   },
@@ -899,6 +923,12 @@
    "file": "why-hoa-dues-go-up.575d3769.png",
    "label": "How Your Town Works",
    "title": "Why HOA Dues Keep Going Up",
+   "v": "1"
+  },
+  "why-toys-got-cheaper": {
+   "file": "why-toys-got-cheaper.9c5d0731.png",
+   "label": "In plain words",
+   "title": "Why Toys Got Cheaper for a Generation, and Why They Cost More This Year",
    "v": "1"
   },
   "wiring-the-last-mile": {
