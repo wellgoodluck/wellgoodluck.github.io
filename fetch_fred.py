@@ -182,6 +182,26 @@ TILES = [
                     "unit": "percentage points"},
         "note": "The three-month average unemployment rate minus its lowest three-month average of the prior 12 months, using each month's figures as first published. It reached 0.50 within four months of the start of every recession since 1970, and twice without one: for a month in late 1976, and in 2024. It describes the job market now; it is not a forecast.",
     },
+    {
+        # Dec 25: the federal minimum wage, a monthly Labor Department series on FRED. A price-style tile (adjust "cpi"):
+        # the headline and chart are the wage as set, the range and the sentence its buying power in today's dollars.
+        # Soft: if FRED drops or renames the series the tile is skipped, not the run. FRED posts each month about a
+        # month late, so the latest reading trails the calendar; the rate itself has not changed since July 2009.
+        "id": "min_wage",
+        "added": "2026-12-25",
+        "soft": True,
+        "agency": "Labor Department",
+        "section": "Jobs",
+        "more": True,
+        "title": "Federal minimum wage",
+        "subtitle": "The lowest hourly pay federal law allows for most jobs, monthly",
+        "series": "FEDMINNFRWG",
+        "params": {"observation_start": "1938-10-01"},
+        "freq": "m",
+        "display": {"scale": 1, "decimals": 2, "prefix": "$", "signed": False, "unit": "dollars an hour",
+                    "adjust": "cpi", "as_word": "as set", "noun": "the minimum wage"},
+        "note": "Not seasonally adjusted. The Labor Department's rate for nonfarm workers covered by the Fair Labor Standards Act, in force at the end of each month; it has been $7.25 since July 24, 2009. Most states set a higher minimum, and where a state and the federal rate both apply the higher one governs. Tipped workers, some farm workers and a few other groups can legally be paid less. The chart shows the wage as set; the range and the comparison above it are adjusted for inflation.",
+    },
     # ---- Prices -----------------------------------------------------------
     {
         "id": "cpi",
@@ -1426,6 +1446,17 @@ COMPANIONS = [
     {"id": "broadcast_jobs", "label": "Radio and TV broadcasting", "for": ["newspaper_jobs"],
      "series": "IPUJN5151W200000000", "params": {"observation_start": "1987-01-01"}, "freq": "a",
      "why": "Everyone employed by radio and TV stations and networks, counted the same way as the newspaper line: newsrooms, but also entertainment programming, ad sales and engineering. Cable networks such as CNN are not included."},
+    # The minimum wage chart (Dec 25): how many hourly workers are paid the federal minimum or less, yearly since 1979.
+    {
+        "id": "min_wage_share",
+        "label": "Hourly workers paid the federal minimum or less",
+        "for": ["min_wage"],
+        "series": "LEU0203127200A",
+        "params": {"observation_start": "1979-01-01"},
+        "freq": "a",
+        "why": "The share of workers paid by the hour whose reported hourly pay was at or below the federal minimum, from the Bureau of Labor Statistics' household survey, yearly since 1979. It peaked at 15.1% in 1980 and 1981. Tips, overtime and commissions are not counted, so many of those below the minimum are tipped workers. Workers in states with a higher minimum are mostly above the federal one. Different scale: percent of hourly-paid workers.",
+        "panel": "own", "panel_title": "Share of hourly-paid workers", "display": {"scale": 1, "decimals": 1, "suffix": "%"},
+    },
 ]
 
 # Derived series, computed here from the fetched data so the page never has to
@@ -1797,6 +1828,18 @@ def household_lines(tiles_out, companions_out, extras):
             lines["social_security"] = (txt, [
                 {"series": "SSA COLA table", "url": "https://www.ssa.gov/oact/cola/colaseries.html"},
                 {"series": "CMS Part B premium", "url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles"}])
+    except Exception: pass
+
+    # The federal minimum wage (Dec 25): a full-time year's pay beside the latest poverty lines in the typed table.
+    try:
+        w = cur("min_wage")
+        y = max(POVERTY_THRESHOLDS)
+        one, four = POVERTY_THRESHOLDS[y][0], POVERTY_THRESHOLDS[y][3]
+        lines["min_wage"] = (
+            f"A full-time year at {cents(w)} an hour, 2,080 hours, pays {money(FULL_TIME_HOURS * w)} before taxes. "
+            f"The poverty line in {y} was {money(one)} for one person under 65 and {money(four)} for a family of four.",
+            [{"series": "Census poverty thresholds",
+              "url": "https://www.census.gov/data/tables/time-series/demo/income-poverty/historical-poverty-thresholds.html"}])
     except Exception: pass
 
     # Openings per job seeker (Nov 3): the two counts behind the ratio, the ratio per 10 job seekers, the same month
@@ -2670,6 +2713,34 @@ DERIVED = [
         "why": "The middle income among people 15 and older who have any income (Census Bureau, MEPAINUSA672N), in the same inflation-adjusted dollars, as an index. Households have gotten smaller, and more women have incomes of their own, so a household's income and a person's can grow at different speeds. Different scale: 1984 = 100.",
         "panel": "group:income_1984", "display": {"scale": 1, "decimals": 0, "suffix": ""},
     },
+    # The minimum wage against the poverty line (Dec 25): three lines in one shared sub-panel on the minimum wage chart.
+    {
+        "id": "min_wage_pov1",
+        "label": "One person: a full-time year as a share of the poverty line",
+        "for": ["min_wage"],
+        "op": "pct_of_poverty", "a": "min_wage", "size": 1, "freq": "a",
+        "why": "2,080 hours (40 hours a week for 52 weeks) at the federal minimum, averaged over the calendar year and before taxes and tax credits, divided by the Census Bureau's weighted average poverty threshold for one person under 65 that year. At 100% the year's pay equals the poverty line. Thresholds begin in 1959. Many minimum-wage workers are part-time, and the official poverty measure counts cash income before taxes, so the Earned Income Tax Credit and food assistance are not in it. Different scale: percent of the poverty line.",
+        "panel": "group:min_wage_poverty", "panel_title": "A full-time year at the minimum wage, as a share of the poverty line",
+        "display": {"scale": 1, "decimals": 0, "suffix": "%"},
+    },
+    {
+        "id": "min_wage_pov2",
+        "label": "Family of two: a full-time year as a share of the poverty line",
+        "for": ["min_wage"],
+        "op": "pct_of_poverty", "a": "min_wage", "size": 2, "freq": "a",
+        "why": "2,080 hours (40 hours a week for 52 weeks) at the federal minimum, averaged over the calendar year and before taxes and tax credits, divided by the Census Bureau's weighted average poverty threshold for two people with a householder under 65 that year. At 100% the year's pay equals the poverty line. Thresholds begin in 1959. Many minimum-wage workers are part-time, and the official poverty measure counts cash income before taxes, so the Earned Income Tax Credit and food assistance are not in it. Different scale: percent of the poverty line.",
+        "panel": "group:min_wage_poverty", "panel_title": "A full-time year at the minimum wage, as a share of the poverty line",
+        "display": {"scale": 1, "decimals": 0, "suffix": "%"},
+    },
+    {
+        "id": "min_wage_pov4",
+        "label": "Family of four: a full-time year as a share of the poverty line",
+        "for": ["min_wage"],
+        "op": "pct_of_poverty", "a": "min_wage", "size": 4, "freq": "a",
+        "why": "2,080 hours (40 hours a week for 52 weeks) at the federal minimum, averaged over the calendar year and before taxes and tax credits, divided by the Census Bureau's weighted average poverty threshold for four people that year. At 100% the year's pay equals the poverty line. Thresholds begin in 1959. Many minimum-wage workers are part-time, and the official poverty measure counts cash income before taxes, so the Earned Income Tax Credit and food assistance are not in it. Different scale: percent of the poverty line.",
+        "panel": "group:min_wage_poverty", "panel_title": "A full-time year at the minimum wage, as a share of the poverty line",
+        "display": {"scale": 1, "decimals": 0, "suffix": "%"},
+    },
 ]
 # Each price tile also gets its inflation-adjusted line on the detail page: the same
 # history the tile's range and "higher than" sentence are computed from.
@@ -3131,6 +3202,57 @@ def update_first_prints(path, tiles_by_id):
     return out
 
 
+# The Census Bureau's weighted average poverty thresholds, dollars a year (Dec 25), for the minimum wage chart's
+# "share of the poverty line" lines: 1 = one person under 65, 2 = two people (householder under 65), 3 = three
+# people, 4 = four people. From Census historical poverty Table 1, "Weighted Average Poverty Thresholds for Families
+# of Specified Size: 1959 to 2025" (hstpov1.xlsx, read Dec 25, 2026), which rounds to $10 from 2005 on.
+# https://www.census.gov/data/tables/time-series/demo/income-poverty/historical-poverty-thresholds.html
+# Add one line each September when the Census Bureau publishes the year before.
+POVERTY_THRESHOLDS = {
+    1959: (1503, 1952, 2324, 2973), 1960: (1526, 1982, 2359, 3022), 1961: (1545, 2005, 2383, 3054),
+    1962: (1562, 2027, 2412, 3089), 1963: (1581, 2052, 2442, 3128), 1964: (1601, 2079, 2473, 3169),
+    1965: (1626, 2114, 2514, 3223), 1966: (1674, 2175, 2588, 3317), 1967: (1722, 2238, 2661, 3410),
+    1968: (1797, 2333, 2774, 3553), 1969: (1893, 2458, 2924, 3743), 1970: (2010, 2604, 3099, 3968),
+    1971: (2098, 2716, 3229, 4137), 1972: (2168, 2808, 3339, 4275), 1973: (2307, 2984, 3548, 4540),
+    1974: (2562, 3312, 3936, 5038), 1975: (2797, 3617, 4293, 5500), 1976: (2959, 3826, 4540, 5815),
+    1977: (3152, 4072, 4833, 6191), 1978: (3392, 4383, 5201, 6662), 1979: (3778, 4878, 5784, 7412),
+    1980: (4290, 5537, 6565, 8414), 1981: (4729, 6111, 7250, 9287), 1982: (5019, 6487, 7693, 9862),
+    1983: (5180, 6697, 7938, 10180), 1984: (5400, 6983, 8277, 10610), 1985: (5593, 7231, 8573, 10990),
+    1986: (5701, 7372, 8737, 11200), 1987: (5909, 7641, 9056, 11610), 1988: (6155, 7958, 9435, 12090),
+    1989: (6451, 8343, 9885, 12670), 1990: (6800, 8794, 10420, 13360), 1991: (7086, 9165, 10860, 13920),
+    1992: (7299, 9443, 11190, 14340), 1993: (7518, 9728, 11520, 14760), 1994: (7710, 9976, 11820, 15140),
+    1995: (7929, 10260, 12160, 15570), 1996: (8163, 10560, 12520, 16040), 1997: (8350, 10810, 12800, 16400),
+    1998: (8480, 10970, 13000, 16660), 1999: (8667, 11210, 13290, 17030), 2000: (8959, 11590, 13740, 17600),
+    2001: (9214, 11920, 14130, 18100), 2002: (9359, 12110, 14350, 18390), 2003: (9573, 12380, 14680, 18810),
+    2004: (9827, 12710, 15070, 19310), 2005: (10160, 13150, 15580, 19970), 2006: (10490, 13570, 16080, 20610),
+    2007: (10790, 13950, 16530, 21200), 2008: (11200, 14490, 17160, 22030), 2009: (11160, 14440, 17100, 21950),
+    2010: (11340, 14680, 17370, 22320), 2011: (11700, 15140, 17920, 23020), 2012: (11950, 15450, 18280, 23490),
+    2013: (12120, 15680, 18550, 23840), 2014: (12320, 15930, 18850, 24230), 2015: (12330, 15950, 18870, 24260),
+    2016: (12490, 16150, 19110, 24560), 2017: (12750, 16490, 19520, 25090), 2018: (13060, 16890, 19990, 25700),
+    2019: (13300, 17200, 20340, 26170), 2020: (13470, 17410, 20590, 26500), 2021: (14100, 18230, 21560, 27740),
+    2022: (15230, 19680, 23280, 29950), 2023: (15850, 20490, 24230, 31200), 2024: (16320, 21100, 24950, 32130),
+    2025: (16750, 21650, 25590, 32970),
+}
+FULL_TIME_HOURS = 2080   # 40 hours a week, 52 weeks
+
+
+def pct_of_poverty(wage, size):
+    """A full-time year at an hourly wage as a percent of the poverty threshold for a family of `size` (1-4): for
+    each calendar year with all twelve months of `wage` [(date, dollars an hour)] and a threshold, 2,080 hours at
+    the year's average wage over that year's threshold, dated January 1. [(date, percent)]"""
+    by_year = {}
+    for d, v in wage:
+        by_year.setdefault(int(d[:4]), []).append(v)
+    out = []
+    for y in sorted(by_year):
+        th = POVERTY_THRESHOLDS.get(y)
+        if th and len(by_year[y]) == 12:
+            out.append((f"{y}-01-01", 100.0 * FULL_TIME_HOURS * mean(by_year[y]) / th[size - 1]))
+    if len(out) < 3:
+        raise RuntimeError("inputs do not overlap")
+    return out
+
+
 def month_key(d):
     return d[:7]
 
@@ -3215,6 +3337,9 @@ def derive(spec, by_id):
     if spec["op"] == "minus_part_b":
         # Dec 10: the check with the standard Part B premium taken out (part_b_paid)
         return [(d, v - p) for (d, v), (_, p) in zip(a, part_b_paid(a))]
+    if spec["op"] == "pct_of_poverty":
+        # Dec 25: a full-time year at wage a against the poverty line for a family of spec["size"]
+        return pct_of_poverty(a, spec["size"])
     if spec["op"] == "cola_index":
         # typed COLAs (SS_COLA), on a monthly grid ending with input a's latest month
         return cola_index(a[-1][0], spec["base_start"], spec["base_end"])
