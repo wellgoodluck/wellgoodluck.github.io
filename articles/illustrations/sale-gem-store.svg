@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 398" role="img" aria-labelledby="sale-gem-store-t sale-gem-store-d"><title id="sale-gem-store-t">In this game store an 800-gem costume takes a $9.99 pack and leaves 400 gems over</title><desc id="sale-gem-store-d">A made-up in-game store. Dollars buy gems: a pack of 500 gems for $4.99, a pack of 1,200 gems for $9.99. Gems buy items: a costume for 800 gems, skipping a 4-hour wait for 150 gems. To buy the costume, the smallest pack that covers 800 gems costs $9.99, and 400 gems are left over, not enough for a second costume. Fictional, for illustration.</desc>
+<text x="0" y="16" class="h">Two price lists that never line up</text>
+<text x="0" y="36" class="s i2">A made-up in-game store</text>
+<rect x="0.5" y="52.5" width="359" height="92" rx="6" class="sheet"/>
+<rect x="12" y="64" width="176" height="22" rx="3" class="ink-fill"/><text x="100" y="79.5" text-anchor="middle" class="xs rev">DOLLARS BUY GEMS</text>
+<text x="12" y="110" class="s">Pack of 500 gems</text>
+<text x="348" y="110" text-anchor="end" class="s">$4.99</text>
+<text x="12" y="130" class="s">Pack of 1,200 gems</text>
+<text x="348" y="130" text-anchor="end" class="s">$9.99</text>
+<line x1="180" y1="152" x2="180" y2="163" class="ink-line"/>
+<path d="M175,161 L180,168 L185,161" class="ink-line"/>
+<rect x="0.5" y="176.5" width="359" height="92" rx="6" class="sheet"/>
+<rect x="12" y="188" width="164" height="22" rx="3" class="ink-fill"/><text x="94" y="203.5" text-anchor="middle" class="xs rev">GEMS BUY ITEMS</text>
+<text x="12" y="234" class="s">Costume</text>
+<text x="348" y="234" text-anchor="end" class="s">800 gems</text>
+<text x="12" y="254" class="s">Skip a 4-hour wait</text>
+<text x="348" y="254" text-anchor="end" class="s">150 gems</text>
+<rect x="0.5" y="280.5" width="359" height="90" rx="6" class="well"/>
+<text x="12" y="302" class="cap">TO BUY THE COSTUME</text>
+<text x="12" y="322" class="s b">Smallest pack that covers 800 gems</text>
+<text x="348" y="322" text-anchor="end" class="s b">$9.99</text>
+<text x="12" y="341" class="s">Gems left over</text>
+<text x="348" y="341" text-anchor="end" class="s">400</text>
+<text x="12" y="360" class="xs i2">Not enough for a second costume</text>
+<text x="360" y="390" text-anchor="end" class="cap">FICTIONAL · FOR ILLUSTRATION</text>
+</svg>

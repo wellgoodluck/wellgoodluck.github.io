@@ -22,6 +22,10 @@ Consumer protection in the United States is not one agency; it's a hundred years
 
 **The private route, narrowed.** The laws above also let consumers sue. But most financial and subscription contracts now route disputes to individual arbitration, which the Supreme Court [upheld in 2011](https://www.oyez.org/cases/2010/09-893); class actions are often unavailable. That makes the public referees matter more, not less.
 
+{{after 2027-02-16}}
+The selling techniques these rules were written to answer, one to a page, are in [The Science of the Sale](the-science-of-the-sale.html).
+{{/after}}
+
 ## Who does what today
 
 **The FTC** covers most advertising, pricing and sales practices by companies that aren't banks: hidden fees, fake reviews, subscription traps, scams. Complaints go to [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/).

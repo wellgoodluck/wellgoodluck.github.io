@@ -57,7 +57,7 @@ Meanwhile, [an older federal law still requires online sellers](https://www.law.
 
 **Opponents** argue that a broad rule would impose costs on every subscription business to stop a minority of bad actors, that existing law already covers deceptive practices, and that retention offers can be legitimately useful to customers.
 
-These rules may change. This page reflects federal law as of November 8, 2026. Who enforces subscription rules now — federal and state — is covered in [Who Referees the Marketplace?](who-referees-the-marketplace.html).
+These rules may change. This page reflects federal law as of November 8, 2026. Who enforces subscription rules now — federal and state — is covered in [Who Referees the Marketplace?](who-referees-the-marketplace.html).{{after 2027-02-16}} How subscriptions came to be easy to start and hard to stop, from the Book-of-the-Month Club on, is in [Until You Cancel](until-you-cancel.html).{{/after}}
 
 ## Sources
 

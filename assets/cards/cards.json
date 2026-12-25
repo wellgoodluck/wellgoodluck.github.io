@@ -1,6 +1,12 @@
 {
  "note": "Written by tools/make_cards.py: the label and title each card was drawn with. tools/build_articles.py uses a card only when they match the article.",
  "cards": {
+  "a-dollar-down": {
+   "file": "a-dollar-down.401f7d4f.png",
+   "label": "The Science of the Sale · Part 1",
+   "title": "A Dollar Down: How the Payment Replaced the Price",
+   "v": "1"
+  },
   "a-first-budget": {
    "file": "a-first-budget.7a729c77.png",
    "label": "Money Basics · Part 3",
@@ -163,6 +169,12 @@
    "title": "Four Prices Inside Inflation, and Why Each Keeps Its Own Clock",
    "v": "1"
   },
+  "free-to-play": {
+   "file": "free-to-play.14b63133.png",
+   "label": "The Science of the Sale · Part 8",
+   "title": "Free to Play: The Game Is Free. The Exit Is Not.",
+   "v": "1"
+  },
   "gig-work-taxes": {
    "file": "gig-work-taxes.b1c7785a.png",
    "label": "Money Traps · Part 17",
@@ -173,6 +185,12 @@
    "file": "government-is-not-a-household.3244c551.png",
    "label": "Debt: four kinds of borrower, and why Washington isn't a household · Part 2",
    "title": "Why the Government Is Not a Household, and What It Is Instead",
+   "v": "1"
+  },
+  "green-stamps": {
+   "file": "green-stamps.71f36d68.png",
+   "label": "The Science of the Sale · Part 2",
+   "title": "Green Stamps: Loyalty Was Always the Product",
    "v": "1"
   },
   "growth-without-hiring": {
@@ -547,6 +565,12 @@
    "title": "Teaching With Money Traps",
    "v": "1"
   },
+  "the-ask-at-the-register": {
+   "file": "the-ask-at-the-register.33d8b2b6.png",
+   "label": "The Science of the Sale · Part 4",
+   "title": "The Ask at the Register: Where the Profit Actually Is",
+   "v": "1"
+  },
   "the-bundle": {
    "file": "the-bundle.19415b8a.png",
    "label": "Who Owns the Wires · Part 3",
@@ -571,6 +595,12 @@
    "title": "The Co-ops Wire the Countryside: How Farmers' Utilities Became Rural Fiber Builders",
    "v": "1"
   },
+  "the-default-option": {
+   "file": "the-default-option.a22c4648.png",
+   "label": "The Science of the Sale · Part 7",
+   "title": "The Default Option: The Power of the Box Already Checked",
+   "v": "1"
+  },
   "the-eyeglass-rule": {
    "file": "the-eyeglass-rule.8894cc15.png",
    "label": "When Competition Shows Up · Part 1",
@@ -593,6 +623,42 @@
    "file": "the-frozen-job-market.0eb0e8a7.png",
    "label": "October 28, 2026",
    "title": "The Frozen Job Market",
+   "v": "1"
+  },
+  "the-list-knows-you": {
+   "file": "the-list-knows-you.728cdbec.png",
+   "label": "The Science of the Sale · Part 3",
+   "title": "The List Knows You: How Sellers Learned Your Name",
+   "v": "1"
+  },
+  "the-price-that-knows-you": {
+   "file": "the-price-that-knows-you.af9419bc.png",
+   "label": "The Science of the Sale · Part 10",
+   "title": "The Price That Knows You: A Price Set for One Buyer",
+   "v": "1"
+  },
+  "the-price-that-moves": {
+   "file": "the-price-that-moves.6986e345.png",
+   "label": "The Science of the Sale · Part 9",
+   "title": "The Price That Moves: From the Empty Seat to the Digital Shelf",
+   "v": "1"
+  },
+  "the-resort-fee": {
+   "file": "the-resort-fee.46faffc3.png",
+   "label": "The Science of the Sale · Part 5",
+   "title": "The Resort Fee: The Number Nobody Pays",
+   "v": "1"
+  },
+  "the-science-of-the-sale": {
+   "file": "the-science-of-the-sale.2801a271.png",
+   "label": "A series",
+   "title": "The Science of the Sale",
+   "v": "1"
+  },
+  "until-you-cancel": {
+   "file": "until-you-cancel.47ea4340.png",
+   "label": "The Science of the Sale · Part 6",
+   "title": "Until You Cancel: Easy In, Hard Out",
    "v": "1"
   },
   "unused-gift-cards": {

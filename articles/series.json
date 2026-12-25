@@ -457,6 +457,54 @@
           "slug": "how-to-read-an-hoa-budget"
         }
       ]
+    },
+    "science-of-the-sale": {
+      "title": "The Science of the Sale",
+      "dek": "How selling got better at finding the most a buyer will pay: one technique to a page, from the installment plan and the loyalty stamp to the hidden fee, the subscription that won't end and the price set for one person, each with what it gave buyers, what it took and the rules written to answer it.",
+      "landing": "the-science-of-the-sale",
+      "teaser": "a century of selling techniques, and the rules that answered them",
+      "parts": [
+        {
+          "slug": "a-dollar-down",
+          "label": "A dollar down"
+        },
+        {
+          "slug": "green-stamps",
+          "label": "Green Stamps"
+        },
+        {
+          "slug": "the-list-knows-you",
+          "label": "The mailing list"
+        },
+        {
+          "slug": "the-ask-at-the-register",
+          "label": "The add-on"
+        },
+        {
+          "slug": "the-resort-fee",
+          "label": "The resort fee"
+        },
+        {
+          "slug": "until-you-cancel",
+          "label": "Until you cancel"
+        },
+        {
+          "slug": "the-default-option",
+          "label": "The default option"
+        },
+        {
+          "slug": "free-to-play",
+          "label": "Free to play"
+        },
+        {
+          "slug": "the-price-that-moves",
+          "label": "The price that moves"
+        },
+        {
+          "slug": "the-price-that-knows-you",
+          "label": "The price that knows you"
+        }
+      ]
     }
   }
 }

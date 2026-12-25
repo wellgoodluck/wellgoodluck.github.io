@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 390" role="img" aria-labelledby="sale-two-phones-t sale-two-phones-d"><title id="sale-two-phones-t">Two buyers see different prices for the same item and neither can see the other&#x27;s</title><desc id="sale-two-phones-d">One made-up item on two buyers&#x27; phones at the same store in the same minute. Buyer A&#x27;s screen: running shoes, $84.00. Buyer B&#x27;s screen: running shoes, $97.00. Neither buyer can see the other screen. Fictional, for illustration.</desc>
+<text x="0" y="16" class="h">The price you weren&#x27;t shown</text>
+<text x="0" y="36" class="s i2">One made-up item, on two buyers&#x27; phones</text>
+<rect x="0.5" y="52.5" width="167" height="213" rx="16" class="sheet"/>
+<rect x="64" y="62" width="40" height="5" rx="2.5" class="range-fill"/>
+<rect x="14" y="82" width="140" height="74" rx="6" class="well"/>
+<text x="84" y="124" text-anchor="middle" class="s i2">Running shoes</text>
+<text x="84" y="190" text-anchor="middle" class="big">$84.00</text>
+<rect x="24" y="208" width="120" height="30" rx="6" class="ink-fill"/>
+<text x="84" y="228" text-anchor="middle" class="s rev">Buy now</text>
+<rect x="44" y="276" width="80" height="22" rx="3" class="ink-fill"/><text x="84" y="291.5" text-anchor="middle" class="xs rev">BUYER A</text>
+<rect x="192.5" y="52.5" width="167" height="213" rx="16" class="sheet"/>
+<rect x="256" y="62" width="40" height="5" rx="2.5" class="range-fill"/>
+<rect x="206" y="82" width="140" height="74" rx="6" class="well"/>
+<text x="276" y="124" text-anchor="middle" class="s i2">Running shoes</text>
+<text x="276" y="190" text-anchor="middle" class="big">$97.00</text>
+<rect x="216" y="208" width="120" height="30" rx="6" class="ink-fill"/>
+<text x="276" y="228" text-anchor="middle" class="s rev">Buy now</text>
+<rect x="236" y="276" width="80" height="22" rx="3" class="ink-fill"/><text x="276" y="291.5" text-anchor="middle" class="xs rev">BUYER B</text>
+<rect x="0.5" y="310.5" width="359" height="52" rx="6" class="well"/>
+<text x="12" y="332" class="s">Same item, same store, same minute.</text>
+<text x="12" y="351" class="s">Neither buyer can see the other screen.</text>
+<text x="360" y="382" text-anchor="end" class="cap">FICTIONAL · FOR ILLUSTRATION</text>
+</svg>

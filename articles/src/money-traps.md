@@ -97,5 +97,8 @@ For economics classes, [For Teachers](for-teachers.html) has five one-period les
 ## See also
 
 - [Money Basics](money-basics.html): five short pages on how money works before anything goes wrong.
+{{after 2027-02-16}}
+- [The Science of the Sale](the-science-of-the-sale.html): the selling techniques behind the traps, one to a page, from the installment plan to the price set for one buyer.
+{{/after}}
 - [Why the Government Is Not a Household, and What It Is Instead](government-is-not-a-household.html): how debt works differently for a family and for the federal government.
 - [Has It Kept Up With Prices?](/tools/kept-up.html): check whether a paycheck, a benefit or a rent has kept pace with inflation.

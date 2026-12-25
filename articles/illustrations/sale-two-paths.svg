@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 392" role="img" aria-labelledby="sale-two-paths-t sale-two-paths-d"><title id="sale-two-paths-t">Joining this subscription takes one step and leaving it takes six</title><desc id="sale-two-paths-d">A made-up subscription. To join, one step: tap Start free trial. To leave, six steps: find Manage account in settings; read Call us to cancel; call during business hours; wait on hold; decline the first offer, then the second; ask for a confirmation number. Fictional, for illustration.</desc>
+<text x="0" y="16" class="h">One step in, six steps out</text>
+<text x="0" y="36" class="s i2">A made-up subscription, joining and leaving</text>
+<rect x="0.5" y="52.5" width="359" height="72" rx="6" class="sheet"/>
+<rect x="12" y="64" width="76" height="22" rx="3" class="ink-fill"/><text x="50" y="79.5" text-anchor="middle" class="xs rev">TO JOIN</text>
+<circle cx="24" cy="106" r="10" class="teal-fill"/>
+<text x="24" y="110.5" text-anchor="middle" class="xs rev">1</text>
+<text x="44" y="110.5" class="s">Tap “Start free trial”</text>
+<rect x="0.5" y="136.5" width="359" height="226" rx="6" class="sheet"/>
+<rect x="12" y="148" width="86" height="22" rx="3" class="ink-fill"/><text x="55" y="163.5" text-anchor="middle" class="xs rev">TO LEAVE</text>
+<line x1="24" y1="192" x2="24" y2="342" class="lead"/>
+<circle cx="24" cy="192" r="10" class="ink-fill"/>
+<text x="24" y="196.5" text-anchor="middle" class="xs rev">1</text>
+<text x="44" y="196.5" class="s">Find “Manage account” in settings</text>
+<circle cx="24" cy="222" r="10" class="ink-fill"/>
+<text x="24" y="226.5" text-anchor="middle" class="xs rev">2</text>
+<text x="44" y="226.5" class="s">Read “Call us to cancel”</text>
+<circle cx="24" cy="252" r="10" class="ink-fill"/>
+<text x="24" y="256.5" text-anchor="middle" class="xs rev">3</text>
+<text x="44" y="256.5" class="s">Call during business hours</text>
+<circle cx="24" cy="282" r="10" class="ink-fill"/>
+<text x="24" y="286.5" text-anchor="middle" class="xs rev">4</text>
+<text x="44" y="286.5" class="s">Wait on hold</text>
+<circle cx="24" cy="312" r="10" class="ink-fill"/>
+<text x="24" y="316.5" text-anchor="middle" class="xs rev">5</text>
+<text x="44" y="316.5" class="s">Decline the first offer, then the second</text>
+<circle cx="24" cy="342" r="10" class="ink-fill"/>
+<text x="24" y="346.5" text-anchor="middle" class="xs rev">6</text>
+<text x="44" y="346.5" class="s">Ask for a confirmation number</text>
+<text x="360" y="384" text-anchor="end" class="cap">FICTIONAL · FOR ILLUSTRATION</text>
+</svg>

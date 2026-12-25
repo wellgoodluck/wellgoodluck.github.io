@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 304" role="img" aria-labelledby="sale-seat-prices-t sale-seat-prices-d"><title id="sale-seat-prices-t">The same seat on the same flight costs $129, $219 or $389 depending on the day</title><desc id="sale-seat-prices-d">Seat 14C on one made-up flight, priced at three moments. Six weeks before: $129. One week before: $219. The day before: $389. Same seat, same flight, same airline. The day-before price is three times the first. Fictional, for illustration.</desc>
+<text x="0" y="16" class="h">One seat, three prices</text>
+<text x="0" y="36" class="s i2">Seat 14C on one made-up flight, by when the buyer looked</text>
+<text x="0" y="68" class="s m">Six weeks before</text>
+<text x="360" y="68" text-anchor="end" class="s b">$129</text>
+<rect x="0" y="78" width="360" height="16" rx="3" class="well"/>
+<rect x="0" y="78" width="119.383" height="16" rx="3" class="teal-fill"/>
+<line x1="0" y1="104" x2="360" y2="104" class="rule"/>
+<text x="0" y="124" class="s m">One week before</text>
+<text x="360" y="124" text-anchor="end" class="s b">$219</text>
+<rect x="0" y="134" width="360" height="16" rx="3" class="well"/>
+<rect x="0" y="134" width="202.674" height="16" rx="3" class="teal-fill"/>
+<line x1="0" y1="160" x2="360" y2="160" class="rule"/>
+<text x="0" y="180" class="s m">The day before</text>
+<text x="360" y="180" text-anchor="end" class="s b">$389</text>
+<rect x="0" y="190" width="360" height="16" rx="3" class="well"/>
+<rect x="0" y="190" width="360" height="16" rx="3" class="teal-fill"/>
+<rect x="0.5" y="224.5" width="359" height="52" rx="6" class="well"/>
+<text x="12" y="246" class="s">Same seat, same flight, same airline.</text>
+<text x="12" y="265" class="s">The day-before price is three times the first.</text>
+<text x="360" y="296" text-anchor="end" class="cap">FICTIONAL · FOR ILLUSTRATION</text>
+</svg>

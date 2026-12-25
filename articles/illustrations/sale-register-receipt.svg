@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 362" role="img" aria-labelledby="sale-register-receipt-t sale-register-receipt-d"><title id="sale-register-receipt-t">On this receipt the add-ons offered after the sale add 35% to the price</title><desc id="sale-register-receipt-d">A made-up receipt. Television, $499.00: the price the buyer shopped around for. Offered after the yes: 3-year protection plan $89.99, premium cable $34.99, setup service $49.99. Total $673.97. Added at the register: $174.97, which is 35% on top of the price that was compared. Fictional, for illustration.</desc>
+<text x="0" y="16" class="h">What was compared, and what was added</text>
+<text x="0" y="36" class="s i2">A made-up receipt from an electronics counter</text>
+<rect x="0.5" y="52.5" width="359" height="214" rx="6" class="sheet"/>
+<rect x="12" y="64" width="86" height="22" rx="3" class="ink-fill"/><text x="55" y="79.5" text-anchor="middle" class="xs rev">RECEIPT</text>
+<text x="12" y="112" class="m">Television</text>
+<text x="348" y="112" text-anchor="end" class="m">$499.00</text>
+<text x="12" y="130" class="xs i2">The price the buyer shopped around for</text>
+<line x1="12" y1="144" x2="348" y2="144" class="rule dashed"/>
+<text x="12" y="164" class="cap">OFFERED AFTER THE YES</text>
+<text x="12" y="186" class="s">3-year protection plan</text>
+<text x="348" y="186" text-anchor="end" class="s">$89.99</text>
+<text x="12" y="206" class="s">Premium cable</text>
+<text x="348" y="206" text-anchor="end" class="s">$34.99</text>
+<text x="12" y="226" class="s">Setup service</text>
+<text x="348" y="226" text-anchor="end" class="s">$49.99</text>
+<line x1="12" y1="238" x2="348" y2="238" class="rule"/>
+<text x="12" y="257" class="s b">Total</text>
+<text x="348" y="257" text-anchor="end" class="s b">$673.97</text>
+<rect x="0.5" y="282.5" width="359" height="52" rx="6" class="well"/>
+<text x="12" y="304" class="s b">Added at the register</text>
+<text x="348" y="304" text-anchor="end" class="s b">$174.97</text>
+<text x="12" y="323" class="xs i2">35% on top of the price that was compared</text>
+<text x="360" y="354" text-anchor="end" class="cap">FICTIONAL · FOR ILLUSTRATION</text>
+</svg>
