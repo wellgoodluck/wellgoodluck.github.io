@@ -2725,7 +2725,7 @@ DERIVED = [
     },
     {
         "id": "min_wage_pov2",
-        "label": "Family of two: a full-time year as a share of the poverty line",
+        "label": "Two people (householder under 65): a full-time year as a share of the poverty line",
         "for": ["min_wage"],
         "op": "pct_of_poverty", "a": "min_wage", "size": 2, "freq": "a",
         "why": "2,080 hours (40 hours a week for 52 weeks) at the federal minimum, averaged over the calendar year and before taxes and tax credits, divided by the Census Bureau's weighted average poverty threshold for two people with a householder under 65 that year. At 100% the year's pay equals the poverty line. Thresholds begin in 1959. Many minimum-wage workers are part-time, and the official poverty measure counts cash income before taxes, so the Earned Income Tax Credit and food assistance are not in it. Different scale: percent of the poverty line.",
