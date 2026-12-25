@@ -32,6 +32,12 @@ This page measures each state's minimum wage against four yardsticks that come f
 
 Nothing you pick is saved or sent anywhere. A link carries your state only if you copy one with it.
 
+{{after 2027-01-07}}
+## Read more
+
+- [How Many Americans Can't Make Ends Meet?](../articles/how-many-americans-cant-make-ends-meet.html): four ways of counting who falls short, and why they disagree.
+
+{{/after}}
 ## Sources
 
 - [Labor Department, Changes in Basic Minimum Wages in Non-Farm Employment Under State Law: Selected Years 1968 to 2024](https://www.dol.gov/agencies/whd/state/minimum-wage/history)
