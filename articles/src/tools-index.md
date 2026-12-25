@@ -55,4 +55,7 @@ out: index
 <ul class="tools-list">
 <li><a href="/chart/">Make Your Own Chart</a><span class="th">Any number on the site over any years, with presidents, the Fed and events alongside. Copy it or download it.</span></li>
 <li><a href="/tools/state-population.html">Your State's Population, and Where It's Changing</a><span class="th">A map of where each state gained and lost people. Pick one for its population back to 1900 and whether its recent change came from births, other countries or other states.</span></li>
+{{after 2027-01-05}}
+<li><a href="/tools/minimum-wage-by-state.html">What the Minimum Wage Buys, State by State</a><span class="th">A map of every state's minimum wage. Pick one for what it has been worth since 1968, and how a full-time year compares with the poverty line, local prices and household income.</span></li>
+{{/after}}
 </ul>

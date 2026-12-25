@@ -647,6 +647,27 @@ h1, h2, h3, h4, .dek { text-wrap: balance; }
   .sp .sp-u1 { --f: #33968d; --t: #1a1a19; } .sp .sp-u2 { --f: #52b0a6; --t: #1a1a19; } .sp .sp-u3 { --f: #7fcbc1; --t: #1a1a19; } .sp .sp-u4 { --f: #a0dfd6; --t: #1a1a19; }
   .sp .sp-d1 { --f: #b3822f; --t: #1a1a19; } .sp .sp-d2 { --f: #c99a48; --t: #1a1a19; } .sp .sp-d3 { --f: #e2ad5a; --t: #1a1a19; } .sp .sp-d4 { --f: #f7c25f; --t: #1a1a19; }
 }
+/* What the Minimum Wage Buys, State by State (Jan 2027): the population tool's box and map, with a one-hue scale of
+   amount (five teal steps, lowest to highest; in dark mode the steps run the other way in lightness, as the population
+   map's do, and the key names its ends in words). Not a direction scale: no brown arm and no gray middle. */
+.mw .mw-t0 { --f: #b5ddd6; --t: #1b1b1a; } .mw .mw-t1 { --f: #6cbdb1; --t: #1b1b1a; } .mw .mw-t2 { --f: #3d9c92; --t: #1b1b1a; } .mw .mw-t3 { --f: #1a746d; --t: #ffffff; } .mw .mw-t4 { --f: #0a4f4b; --t: #ffffff; }
+@media screen and (prefers-color-scheme: dark) {
+  .mw .mw-t0 { --f: #236d66; --t: #f0efec; } .mw .mw-t1 { --f: #33968d; --t: #1a1a19; } .mw .mw-t2 { --f: #52b0a6; --t: #1a1a19; } .mw .mw-t3 { --f: #7fcbc1; --t: #1a1a19; } .mw .mw-t4 { --f: #a0dfd6; --t: #1a1a19; }
+}
+.mw .mw-bar { grid-template-columns: repeat(5, 1fr); }
+.mw h3.sp-ct { line-height: 1.35; text-transform: none; letter-spacing: normal; }
+.mw .mw-pick { margin: 14px 0 10px; }
+.mw .mw-fed { fill: none; stroke: var(--c1); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }   /* the federal minimum: a companion line in its own slot color, solid (dashes stay with reference lines) */
+.mw .sp-key .sw.k-st { background: var(--series); } .mw .sp-key .sw.k-fed { background: var(--c1); }
+.mw .mw-rulers th[scope="row"] { padding: 7px 0; border-bottom: 1px solid var(--hairline); text-align: left; font-size: inherit; font-weight: 400; color: var(--ink); white-space: normal; vertical-align: top; }
+.mw .mw-rulers .rb-tsub { font-weight: 400; }
+.mw .sp-mlist summary { padding: 12px 0; }
+.mw .rb-act { min-height: 44px; }
+@media (max-width: 619px) {
+  .mw .sp-mseg button { min-height: 44px; }
+  .mw .sp-mchip { min-width: 44px; min-height: 44px; }
+}
+
 
 @media print {
   :root { --page: #fff; --surface: #fff; }
