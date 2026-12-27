@@ -1,5 +1,5 @@
 /* The Money Traps tools (Nov 9, 2026; revised after review), the payment tool (Nov 11), the savings tool (Nov 19), the
-   take-home tool (Nov 19) and the leads tool (Dec 13): one script for eight calculators, each mounted on <div class="mt-mount" data-tool="card|car|plan|match|rate|save|hour|leads">. Nothing the reader types is stored or sent; the page makes no
+   take-home tool (Nov 19), the leads tool (Dec 13) and the gig-hour tool (Dec 26): one script for nine calculators, each mounted on <div class="mt-mount" data-tool="card|car|plan|match|rate|save|hour|leads|gig">. Nothing the reader types is stored or sent; the page makes no
    requests. A link with the numbers is built only when the reader asks for one, and it carries them after "#", which
    browsers never send to a server. Styles: the shared calculator box (.rb, .ku layout) in assets/site.css, plus .mt. */
 (function () {
@@ -646,6 +646,101 @@
         sum = (even ? "Even after leads" : net > 0 ? money(net) + " a month left" : money(-net) + " a month short") + " · with repeat work, " + money(Math.abs(yr)) + (yr >= 0 ? " ahead" : " behind") + " over a year";
       }
       return { lead: lead, sum: sum, res: '<dl class="rb-res">' + rows + "</dl>", spoken: lead, soft: soft };
+    }
+  };
+
+  /* 9. What a gig hour pays (Dec 26, 2026; mocked and reviewed Dec 25). The IRS business mileage rate
+     comes from the mount (data-rate, in cents; data-ratep, the months it covers) so the build can keep it current. */
+  var GRATE = Number(mount.getAttribute("data-rate")) || 76, GRATEP = mount.getAttribute("data-ratep") || "July to December 2026";
+  /* hours typed as 37.5, 37:30 or 37h 30m */
+  function hm(raw) {
+    var s = String(raw == null ? "" : raw).trim().toLowerCase(); if (s === "") return null;
+    var m = s.match(/^(\d+)\s*:\s*(\d{0,2})$/) || s.match(/^(\d+)\s*h(?:ours?|rs?)?\s*(?:(\d{1,2})\s*m(?:in(?:utes?|s)?)?)?$/);
+    if (m) { var mins = Number(m[2] || 0); return mins < 60 ? Number(m[1]) + mins / 60 : NaN; }
+    return parse(s);
+  }
+  T.gig = {
+    h: "Work out what one week left for each hour",
+    maxNames: 2,
+    shareHint: "The link carries your pay, tips, hours and miles, so anyone who opens it will see them.",
+    fields: [
+      { id: "mt-gp", key: "p", label: "What the apps paid you for the week, before tips", pre: "$", ex: 620, name: "the pay", cls: "rb-wide", hint: "Fares, delivery pay, bonuses and promotions, from the app's weekly summary. Add your apps together." },
+      { id: "mt-gt", key: "t", label: "Tips for the week", pre: "$", ex: 180, name: "the tips", cls: "rb-wide", hint: "In the app and in cash. Enter 0 if there were none." },
+      { id: "mt-gh", key: "h", label: "Hours online", ex: 38, name: "the hours online", hint: "All the time you were logged in and available, waiting included. If two apps were open at once, count the hour once. 37:30 or 37.5 both work." },
+      { id: "mt-gx", key: "x", label: "Hours on a trip or delivery", ex: null, name: "the hours on trips", optional: true, hint: "Apps often call this active or engaged time. Leave it blank if you don't have it." },
+      { id: "mt-gm", key: "m", label: "Miles driven for the work", ex: 520, name: "the miles", hint: "From leaving for your first pickup to your last drop-off, the miles between trips included. If you only have the app's trip miles, the miles between trips aren't in them. Enter 0 for a bicycle or on foot." },
+      { id: "mt-gc", key: "c", label: "What a mile costs you", post: "¢", ex: null, name: "your cost per mile", optional: true, hint: "In cents. Left blank, this uses the IRS rate for " + GRATEP + ", " + num(GRATE) + " cents, which stands in for gas, upkeep, insurance and the car's loss of value. The tax line uses the IRS rate either way." },
+      { id: "mt-go", key: "o", label: "Other costs of the work for the week", pre: "$", ex: null, name: "the other costs", optional: true, cls: "rb-wide", hint: "Tolls and parking the app didn't pay back, and the work's share of your phone bill. Leave out anything already in your cost per mile." }
+    ],
+    form: function () {
+      var F = this.fields;
+      return '<div class="rb-pair mt-pair2">' + field(F[0]) + field(F[1]) + "</div>" +
+        '<div class="rb-pair mt-pair2">' + field(F[2]) + field(F[3]) + "</div>" + field(F[4]) +
+        '<details id="mt-more"><summary>More detail: your own cost per mile and other costs</summary>' + field(F[5]) + field(F[6]) + "</details>";
+    },
+    notes: '<p class="rb-note">This uses one week. It leaves out federal and state income tax, which depend on the rest of your household\'s income, and any time the work takes that the app doesn\'t log. A wage at a job is quoted before the worker\'s own Social Security and Medicare tax of 7.65%, and the employer pays for its miles and costs, so these figures are not a direct match for an hourly wage. Entering a slow week and a busy week shows the range.</p>',
+    init: function (calc) {
+      ["mt-gh", "mt-gx"].forEach(function (id) {                   /* 37:30 becomes 37.5 once the reader leaves the box, so links and the example line can read it */
+        $(id).addEventListener("change", function () { var raw = $(id).value, x = hm(raw); if (/[:hm]/i.test(raw) && x != null && !isNaN(x)) { $(id).value = String(Math.round(x * 100) / 100); calc(); } });
+      });
+    },
+    post: function () { var m = $("mt-more"); if (m && !m.open && (($("mt-gc").value || "").trim() || ($("mt-go").value || "").trim())) m.open = true; },
+    run: function (v) {
+      var pay = v["mt-gp"], tips = v["mt-gt"], H = hm($("mt-gh").value), X = hm($("mt-gx").value), mi = v["mt-gm"], cpm = v["mt-gc"], oth = v["mt-go"], soft = null;
+      var fmt = function (x) { return money(x, true); };
+      if (pay == null || isNaN(pay) || pay < 0) return { err: "Enter what the apps paid you for the week, in dollars, or 0.", f: "mt-gp" };
+      if (pay > 20000) return { err: "This tool takes up to $20,000 for a week.", f: "mt-gp" };
+      if (tips == null) tips = 0;                                  /* a blank tips box is no tips */
+      if (isNaN(tips) || tips < 0) return { err: "Enter the week's tips in dollars, or 0.", f: "mt-gt" };
+      if (tips > 20000) return { err: "This tool takes up to $20,000 in tips for a week.", f: "mt-gt" };
+      if (H == null || isNaN(H) || !(H > 0)) return { err: "Enter the hours you were online that week as a number, like 37.5 or 37:30.", f: "mt-gh" };
+      if (H > 168) return { err: "A week has 168 hours. Enter the hours you were online in one week.", f: "mt-gh" };
+      if (mi == null || isNaN(mi) || mi < 0) return { err: "Enter the miles you drove for the work, or 0.", f: "mt-gm" };
+      if (mi > 10000) return { err: "This tool takes up to 10,000 miles for a week.", f: "mt-gm" };
+      if (X != null && (isNaN(X) || X <= 0)) { soft = { err: "Enter the hours on a trip as a number, like 24 or 24:15, or leave it blank. The result leaves them out for now.", f: "mt-gx" }; X = null; }
+      else if (X != null && X > H) { soft = { err: num(X) + " hours on a trip is more than the " + num(H) + " hours online. The result leaves the trip hours out for now.", f: "mt-gx" }; X = null; }
+      var own = GRATE / 100, yours = false;
+      if (cpm != null) {
+        if (isNaN(cpm) || cpm < 0 || cpm > 500) soft = soft || { err: "Enter your cost per mile in cents, like 45, or leave it blank. The result uses the IRS rate for now.", f: "mt-gc", open: true };
+        else { own = cpm / 100; yours = true; }
+      }
+      if (isNaN(oth) || (oth != null && (oth < 0 || oth > 20000))) { soft = soft || { err: "Enter your other costs in dollars, up to $20,000, or leave it blank. The result leaves them out for now.", f: "mt-go", open: true }; oth = null; }
+      oth = oth || 0;
+      var total = pay + tips, mile = mi * own, base = Math.max(0, total - mi * GRATE / 100 - oth), se = base * 0.9235 * 0.153;
+      var costs = mile + oth + se, net = total - costs;
+      if (Math.abs(net) < 0.005 || Math.abs(net / H) < 0.005) net = 0;   /* within half a cent of even, for the week or for an hour, is even */
+      var perH = net / H, perX = X ? net / X : null, grossH = total / H, off = [];
+      if (mile >= 0.005) off.push("the miles");
+      if (oth) off.push("your other costs");
+      if (se >= 0.005) off.push("self-employment tax");
+      var lead, sum;
+      if (total === 0 && costs < 0.005) { lead = "Nothing came in that week and no costs were entered."; sum = "Nothing in, nothing out"; }
+      else if (total === 0) { lead = "Nothing came in that week, and the costs came to " + fmt(costs) + "."; sum = fmt(costs) + " in costs, nothing in"; }
+      else if (net === 0) { lead = "The week's costs came to the same as what it brought in. Nothing was left for the hours."; sum = "Nothing left for the hours"; }
+      else if (net < 0) {
+        lead = "The week's costs came to " + fmt(-net) + " more than it brought in. That is " + fmt(-perH) + " short for each hour online.";
+        sum = fmt(-net) + " short for the week";
+      } else {
+        lead = (off.length ? "After " + andList(off) + ", the week left about " : "The week left about ") + fmt(perH) + " for each hour online" + (perX != null ? " and " + fmt(perX) + " for each hour on a trip" : "") + "." +
+          (off.length ? " Before " + (off.length > 1 ? "those were" : "that was") + " taken off, it was " + fmt(grossH) + (perX != null ? " and " + fmt(total / X) : "") + "." : "");
+        sum = "about " + fmt(perH) + " an hour online" + (perX != null ? " · " + fmt(perX) + " an hour on a trip" : "");
+      }
+      var tipPc = total > 0 ? Math.round(100 * tips / total) : 0;
+      var rows = row("Left for each hour online", fmt(perH), X != null ? "all " + num(H) + " hours online, waiting included" : "Counted over all " + num(H) + " hours online, waiting included. Add your hours on trips above to see it counted that way too.");
+      if (perX != null) rows += row("Left for each hour on a trip", fmt(perX), num(X) + " of your " + num(H) + " hours online (" + Math.round(100 * X / H) + "%)");
+      rows += row("Left for the week", fmt(net), "of " + fmt(total) + " in pay and tips");
+      if (mi > 0) rows += row("Left for each mile driven", fmt(Math.abs(net / mi) < 0.005 ? 0 : net / mi), "pay and tips came to " + fmt(total / mi) + " a mile");
+      rows += row("Pay and tips for each hour online, before costs", fmt(grossH), (perX != null ? fmt(total / X) + " for each hour on a trip" : "") + (perX != null && tips > 0 ? " · " : "") + (tips > 0 ? "tips were " + tipPc + "% of the week's " + fmt(total) : ""));
+      if (mi > 0) rows += row("Cost of the miles", "−" + fmt(mile), num(mi) + " miles at " + num(own * 100) + "¢ a mile, " + (yours ? "your figure" : "the IRS rate. Your own cost may be lower or higher; enter it under More detail"));
+      if (oth) rows += row("Other costs", "−" + fmt(oth));
+      rows += row("Self-employment tax (Social Security and Medicare)", se >= 0.005 ? "−" + fmt(se) : "$0.00", base > 0
+        ? "About 14.1% of " + fmt(base) + ": the week's pay and tips" + (mi > 0 || oth ? ", less " + andList([mi > 0 ? "the miles at the IRS rate" : "", oth ? "your other costs" : ""].filter(Boolean)) : "")
+        : total === 0 ? "None: nothing came in" : "None. " + (mi > 0 ? "At the IRS rate of " + num(GRATE) + "¢ the miles" + (oth ? " and your other costs" : "") : "Your other costs") + " come to at least what the week brought in, so no tax is figured");
+      if (se >= 0.005 && (mile >= 0.005 || oth)) rows += row("Left for each hour online, before self-employment tax", fmt((net + se) / H), "a wage at a job is quoted before the worker's share of this tax");
+      var w = yours && cpm > 0 && cpm < 5 ? "Check: " + num(cpm) + " is read as " + num(cpm) + " cents a mile. For " + num(cpm * 100) + " cents, type " + num(cpm * 100) + "."
+        : H < 1 ? "Check: under an hour is too short for a steady hourly figure." : "";
+      var extra = "Whether waiting time counts as work is disputed." + (perX != null ? " Both ways of counting the hours are shown above." : " This tool shows the week both ways when you enter both kinds of hours.");
+      return { lead: lead, sum: sum, res: '<dl class="rb-res">' + rows + "</dl>", warn: w, spoken: lead, extra: extra, soft: soft };
     }
   };
 

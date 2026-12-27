@@ -13,6 +13,9 @@ out: index
 <li><a href="/tools/kept-up.html">Has It Kept Up With Prices?</a><span class="th">Your pay, a benefit, your rent or any amount, then and now, against what prices did.</span></li>
 <li><a href="/tools/my-inflation-rate.html">What's My Own Inflation Rate?</a><span class="th">What you spend each month, line by line: how much your own prices rose over the past year, next to the figure for prices overall.</span></li>
 <li><a href="/tools/take-home-per-hour.html">What Do I Take Home per Hour?</a><span class="th">Your take-home pay, hours and commute: what you keep for each hour given to work, and what something costs in hours of it.</span></li>
+{{after 2027-01-22}}
+<li><a href="/tools/gig-hour-pay.html">What Does a Gig Hour Pay?</a><span class="th">One week of driving or delivering for an app: what was left for each hour after the miles and self-employment tax.</span></li>
+{{/after}}
 </ul>
 
 ## A small business

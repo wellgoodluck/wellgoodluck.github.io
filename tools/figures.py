@@ -1438,6 +1438,33 @@ def hour_tool_inputs(D):
     return {"pay": half_up(v, 2), "pay_month": month_year(d)}
 
 
+# The IRS business standard mileage rate, typed by hand from the IRS's own notices (it is not on FRED): the first day
+# each rate applies, the rate in cents, the months it covers in words, and the notice. The gig-hour tool
+# (data-tool="gig") uses the newest rate in force on the day of the build. Add a line when the IRS announces a rate,
+# usually in the last days of December, and when it changes one mid-year (2022, 2026).
+IRS_MILEAGE = [
+    ("2026-01-01", "72.5", "January to June 2026", "Notice 2026-10"),
+    ("2026-07-01", "76", "July to December 2026", "Announcement 2026-11"),
+]
+IRS_MILEAGE_URL = "https://www.irs.gov/tax-professionals/standard-mileage-rates"
+
+
+def gig_tool_inputs(D=None, today=None):
+    """The mileage rate in force today for What Does a Gig Hour Pay?: cents (as printed) and the months it covers."""
+    day = today or (getattr(D, "asof", None) if D is not None else None) or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    rows = [r for r in IRS_MILEAGE if r[0] <= str(day)[:10]] or IRS_MILEAGE[:1]
+    start, cents, months, notice = rows[-1]
+    return {"rate": cents, "months": months, "notice": notice}
+
+
+def fig_gig_rate(D):
+    return gig_tool_inputs(D)["rate"] + " cents", [IRS_MILEAGE_URL]
+
+
+def fig_gig_rate_months(D):
+    return gig_tool_inputs(D)["months"], []
+
+
 def fig_hour_pay(D):
     return "$" + hour_tool_inputs(D)["pay"], ["https://fred.stlouisfed.org/series/CEU0500000008"]
 
@@ -1495,6 +1522,7 @@ FIGS = {
     "cpi12_month": fig_cpi12_month, "cpi12": fig_cpi12, "myrate_month": fig_myrate_month,
     "car_gas": fig_car_gas, "car_gas_week": fig_car_gas_week, "car_elec": fig_car_elec, "car_elec_month": fig_car_elec_month,
     "car_apr": fig_car_apr, "car_apr_month": fig_car_apr_month, "hour_pay": fig_hour_pay, "hour_pay_month": fig_hour_pay_month,
+    "gig_rate": fig_gig_rate, "gig_rate_months": fig_gig_rate_months,
 }
 VALUES = {      # usable on the left of a check as fig:<name>
     "claims_rule_last": val_claims_rule_last,

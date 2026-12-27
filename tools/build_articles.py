@@ -1712,8 +1712,23 @@ def hour_tool_attrs():
     return f' data-pay="{x["pay"]}" data-paym="{x["pay_month"]}"'
 
 
+def gig_tool_attrs():
+    """Dec 26: the IRS business mileage rate in force today, for What Does a Gig Hour Pay? Typed in tools/figures.py
+    (IRS_MILEAGE). Fail-soft: without it the tool falls back to the rate written into assets/moneytools.js."""
+    fg, D = _tool_figures()
+    if not fg:
+        return ""
+    try:
+        x = fg.gig_tool_inputs(D)
+    except Exception as e:                                      # noqa: BLE001
+        print(f"tools: WARNING gig-hour tool has no mileage rate ({e})")
+        return ""
+    print(f"tools: gig-hour tool: IRS mileage rate {x['rate']} cents ({x['months']})")
+    return f' data-rate="{x["rate"]}" data-ratep="{x["months"]}"'
+
+
 TOOL_ATTRS = {"rate": rate_tool_attrs, "save": save_tool_attrs, "myrate": myrate_tool_attrs, "own": car_tool_attrs,
-              "hour": hour_tool_attrs}
+              "hour": hour_tool_attrs, "gig": gig_tool_attrs}
 
 
 # Nov 22 (SEO follow-up): the state tool's first two lead sentences for every state, as plain HTML inside its mount, for
